@@ -27,31 +27,48 @@
             </div>
 
             <div class="card-body p-4 p-md-5">
-                <form action="{{ route('dosen.topik.store') }}" method="POST">
+                @if($errors->any())
+                    <div class="alert alert-danger bg-danger-subtle border-danger border-2 p-3 rounded-4 mb-4">
+                        <ul class="mb-0 ps-3 small fw-medium text-danger-emphasis">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="{{ route('dosen.topik.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <input type="hidden" name="periode_id" value="{{ $periodeAktif->periode_id }}">
 
                     <div class="mb-4">
                         <label class="form-label fw-bold text-muted small text-uppercase tracking-wide">Judul Topik / Fokus Penelitian <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control form-control-lg bg-light border-0 shadow-none" name="nama_topik" required placeholder="Contoh: Inovasi Material Kriya Tekstil Ramah Lingkungan">
+                        <input type="text" class="form-control form-control-lg bg-light border-0 shadow-none" name="nama_topik" value="{{ old('nama_topik') }}" required placeholder="Contoh: Inovasi Material Kriya Tekstil Ramah Lingkungan">
                         <div class="form-text mt-2 small text-muted"><i class="bi bi-info-circle me-1"></i> Maksimal penamaan untuk judul topik 7 kata</div>
                     </div>
 
                     <div class="mb-4">
                         <label class="form-label fw-bold text-muted small text-uppercase tracking-wide">Deskripsi Topik <span class="text-danger">*</span></label>
-                        <textarea class="form-control bg-light border-0 shadow-none" name="deskripsi" rows="5" required placeholder="Jelaskan secara detail arah penelitian, output yang diharapkan, atau ruang lingkup topik ini..."></textarea>
+                        <textarea class="form-control bg-light border-0 shadow-none" name="deskripsi" rows="5" required data-rich-text data-required="1" data-placeholder="Jelaskan secara detail arah penelitian, output yang diharapkan, atau ruang lingkup topik ini...">{{ old('deskripsi') }}</textarea>
+                        <div class="form-text mt-2 small text-muted"><i class="bi bi-info-circle me-1"></i> Gunakan toolbar untuk membuat poin, numbering, dan paragraf.</div>
                     </div>
 
                     <div class="mb-4">
                         <label class="form-label fw-bold text-muted small text-uppercase tracking-wide">Syarat / Requirement Khusus (Opsional)</label>
-                        <textarea class="form-control bg-light border-0 shadow-none" name="requirement" rows="3" placeholder="Contoh: Mahasiswa harus menguasai software 3D Blender, IPK minimal 3.0, dsb..."></textarea>
+                        <textarea class="form-control bg-light border-0 shadow-none" name="requirement" rows="3" data-rich-text data-placeholder="Contoh: Mahasiswa harus menguasai software 3D Blender, IPK minimal 3.0, dsb...">{{ old('requirement') }}</textarea>
                         <div class="form-text mt-2 small text-muted"><i class="bi bi-info-circle me-1"></i> Kosongkan jika topik ini terbuka untuk semua kriteria mahasiswa.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-muted small text-uppercase tracking-wide">Slide Presentasi Topik (Opsional)</label>
+                        <input type="file" class="form-control bg-light border-0 shadow-none" name="file_presentasi" accept=".pdf,.ppt,.pptx">
+                        <div class="form-text mt-2 small text-muted"><i class="bi bi-info-circle me-1"></i> Format PDF, PPT, atau PPTX, maksimal 10 MB. Slide akan bisa dilihat mahasiswa &mdash; pastikan tidak mencantumkan nama/identitas Anda karena sistem memakai <em>blind matching</em>.</div>
                     </div>
 
                     <div class="mb-5 pb-4 border-bottom">
                         <label class="form-label fw-bold text-muted small text-uppercase tracking-wide">Target Kuota Bimbingan <span class="text-danger">*</span></label>
                         <div class="d-flex align-items-center gap-3">
-                            <input type="number" class="form-control form-control-lg bg-light border-0 shadow-none text-center fw-bold" name="limit_bimbingan" style="max-width: 120px;" min="1" value="5" required>
+                            <input type="number" class="form-control form-control-lg bg-light border-0 shadow-none text-center fw-bold" name="limit_bimbingan" style="max-width: 120px;" min="1" value="{{ old('limit_bimbingan', 5) }}" required>
                             <span class="text-muted fw-medium">Mahasiswa per periode</span>
                         </div>
                     </div>
@@ -68,3 +85,7 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+    @include('partials.rich-editor')
+@endpush

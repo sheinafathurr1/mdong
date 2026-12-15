@@ -24,4 +24,11 @@ class Periode extends Model
                      ->whereDate('end_date', '>=', now())
                      ->latest('start_date');
     }
+
+    // Periode yang dipakai untuk rekap/monitoring admin prodi: periode aktif,
+    // atau periode terbaru kalau sedang tidak ada yang aktif.
+    public static function untukRekap(): ?self
+    {
+        return static::aktif()->first() ?? static::orderByDesc('start_date')->first();
+    }
 }

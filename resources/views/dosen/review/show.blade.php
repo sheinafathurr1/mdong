@@ -98,6 +98,12 @@
                         <span class="badge bg-white text-dark rounded-pill shadow-sm">{{ $proj->tipe_proyek }}</span>
                     </div>
                     
+                    @if($proj->thumbnail_path)
+                        <a href="{{ asset('storage/' . $proj->thumbnail_path) }}" target="_blank" rel="noopener noreferrer" title="Lihat foto ukuran penuh">
+                            <img src="{{ asset('storage/' . $proj->thumbnail_path) }}" alt="Thumbnail {{ $proj->nama_proyek }}" class="w-100 object-fit-cover border-bottom" style="max-height: 320px;">
+                        </a>
+                    @endif
+
                     <div class="card-body p-4 p-md-5">
                         <div class="row g-4 mb-4 pb-4 border-bottom">
                             <div class="col-md-4">

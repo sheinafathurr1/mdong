@@ -30,15 +30,28 @@
             <div class="card-body p-4 p-md-5">
                 <div class="mb-5">
                     <h6 class="fw-bold text-muted text-uppercase tracking-wide small mb-3">Deskripsi Topik</h6>
-                    <p class="text-dark" style="line-height: 1.8;">{{ $topik->deskripsi }}</p>
+                    <div class="text-dark rich-content" style="line-height: 1.8;">{!! $topik->deskripsi_html !!}</div>
                 </div>
 
                 <div class="mb-5">
                     <h6 class="fw-bold text-muted text-uppercase tracking-wide small mb-3">Persyaratan / Kriteria</h6>
-                    <div class="bg-light p-4 rounded-4 border text-dark fw-medium" style="line-height: 1.6;">
-                        {{ $topik->requirement ?? 'Tidak ada persyaratan khusus untuk topik ini.' }}
+                    <div class="bg-light p-4 rounded-4 border text-dark fw-medium rich-content" style="line-height: 1.6;">
+                        @if($topik->requirement)
+                            {!! $topik->requirement_html !!}
+                        @else
+                            Tidak ada persyaratan khusus untuk topik ini.
+                        @endif
                     </div>
                 </div>
+
+                @if($topik->file_presentasi)
+                    <div class="mb-5">
+                        <h6 class="fw-bold text-muted text-uppercase tracking-wide small mb-3">Slide Presentasi Topik</h6>
+                        <a href="{{ asset('storage/' . $topik->file_presentasi) }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-bold">
+                            <i class="bi bi-file-earmark-slides-fill me-2"></i> Lihat Slide Presentasi ({{ strtoupper(pathinfo($topik->file_presentasi, PATHINFO_EXTENSION)) }})
+                        </a>
+                    </div>
+                @endif
 
                 <div class="row g-4 mb-5 pb-4 border-bottom">
                     <div class="col-4">

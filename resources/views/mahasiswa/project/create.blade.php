@@ -47,7 +47,7 @@
         </div>
     @endif
 
-    <form action="{{ route('mahasiswa.project.store') }}" method="POST" id="portfolioForm">
+    <form action="{{ route('mahasiswa.project.store') }}" method="POST" id="portfolioForm" enctype="multipart/form-data">
         @csrf
         
         <div class="accordion custom-accordion" id="dynamic-fields-container">
@@ -113,6 +113,12 @@
                                     </select>
                                     <label>Material Utama</label>
                                 </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold small text-muted text-uppercase">Foto Thumbnail Proyek (Opsional)</label>
+                                <input type="file" class="form-control" name="thumbnail[]" accept="image/jpeg,image/png,image/webp">
+                                <div class="form-text small text-muted">Format JPG, PNG, atau WEBP, maksimal 2 MB.</div>
                             </div>
 
                             <div class="col-12">
@@ -219,6 +225,12 @@
                                     <select class="form-select" name="material[]">${materialOptions}</select>
                                     <label>Material Utama</label>
                                 </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold small text-muted text-uppercase">Foto Thumbnail Proyek (Opsional)</label>
+                                <input type="file" class="form-control" name="thumbnail[]" accept="image/jpeg,image/png,image/webp">
+                                <div class="form-text small text-muted">Format JPG, PNG, atau WEBP, maksimal 2 MB.</div>
                             </div>
 
                             <div class="col-12">

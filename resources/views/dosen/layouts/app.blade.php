@@ -141,6 +141,12 @@
             #content-wrapper { margin-left: 0; }
             .main-content { padding: 1.5rem 1rem; }
         }
+
+        /* Konten teks berformat (deskripsi/persyaratan topik dari editor) */
+        .rich-content p { margin-bottom: 0.6rem; }
+        .rich-content p:last-child { margin-bottom: 0; }
+        .rich-content ul, .rich-content ol { padding-left: 1.4rem; margin-bottom: 0.6rem; }
+        .rich-content li { margin-bottom: 0.2rem; }
     </style>
 </head>
 <body>
@@ -194,6 +200,11 @@
                         <li class="nav-item">
                             <a href="{{ route('dosen.prodi.periode.index') }}" class="nav-link {{ request()->routeIs('dosen.prodi.periode.*') ? 'active' : '' }}">
                                 <i class="bi bi-calendar-range-fill"></i> Setting Periode
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ route('dosen.prodi.peserta.index') }}" class="nav-link {{ request()->routeIs('dosen.prodi.peserta.*') ? 'active' : '' }}">
+                                <i class="bi bi-diagram-3-fill"></i> Kelola Peserta
                             </a>
                         </li>
                     @endif

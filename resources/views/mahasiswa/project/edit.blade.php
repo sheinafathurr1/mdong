@@ -13,7 +13,17 @@
 
 <div class="card border border-light-subtle shadow-sm rounded-4">
     <div class="card-body p-4 p-md-5">
-        <form action="{{ route('mahasiswa.project.update', $project->project_id) }}" method="POST">
+        @if($errors->any())
+            <div class="alert alert-danger bg-danger-subtle border-danger border-2 p-3 rounded-4 mb-4">
+                <ul class="mb-0 ps-3 small fw-medium text-danger-emphasis">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="{{ route('mahasiswa.project.update', $project->project_id) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             
@@ -59,6 +69,25 @@
                             <option value="{{ $opsi }}" {{ old('material', $project->material) == $opsi ? 'selected' : '' }}>{{ $opsi }}</option>
                         @endforeach
                     </select>
+                </div>
+            </div>
+
+            <div class="mb-4 border-top pt-4">
+                <label class="form-label fw-bold small text-muted text-uppercase tracking-wider">Foto Thumbnail Proyek (Opsional)</label>
+                <div class="d-flex flex-column flex-md-row gap-3 align-items-md-center">
+                    @if($project->thumbnail_path)
+                        <img src="{{ asset('storage/' . $project->thumbnail_path) }}" alt="Thumbnail {{ $project->nama_proyek }}" class="rounded-3 border object-fit-cover" style="width: 160px; height: 110px;">
+                    @endif
+                    <div class="flex-grow-1">
+                        <input type="file" class="form-control bg-light border-0" name="thumbnail" accept="image/jpeg,image/png,image/webp">
+                        <div class="form-text small text-muted">Format JPG, PNG, atau WEBP, maksimal 2 MB.{{ $project->thumbnail_path ? ' Mengunggah foto baru akan menggantikan thumbnail lama.' : '' }}</div>
+                        @if($project->thumbnail_path)
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" name="hapus_thumbnail" value="1" id="hapus_thumbnail">
+                                <label class="form-check-label small text-danger fw-medium" for="hapus_thumbnail">Hapus thumbnail</label>
+                            </div>
+                        @endif
+                    </div>
                 </div>
             </div>
 

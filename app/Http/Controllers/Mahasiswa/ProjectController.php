@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Mahasiswa;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\Mahasiswa\StoreProjectRequest;
 use App\Http\Requests\Mahasiswa\UpdateProjectRequest;
 use App\Models\Project;
@@ -46,8 +47,12 @@ class ProjectController extends Controller
         }
 
         $mahasiswaId = Auth::guard('mahasiswa')->id();
+        $thumbnails = $request->file('thumbnail', []);
 
         foreach ($request->nama_proyek as $key => $nama) {
+            // Input file kosong tidak ikut terkirim, jadi index-nya tetap sejajar dengan baris proyek
+            $thumbnail = $thumbnails[$key] ?? null;
+
             Project::create([
                 'mahasiswa_id' => $mahasiswaId,
                 'nama_proyek'  => $nama,
@@ -56,6 +61,7 @@ class ProjectController extends Controller
                 'metode'       => $request->metode[$key] ?? null,
                 'material'     => $request->material[$key] ?? null,
                 'narasi'       => $request->narasi[$key],
+                'thumbnail_path' => $thumbnail ? $thumbnail->store('thumbnail-proyek', 'public') : null,
             ]);
         }
 
@@ -85,7 +91,20 @@ class ProjectController extends Controller
                           ->where('mahasiswa_id', Auth::guard('mahasiswa')->id())
                           ->firstOrFail();
 
-        $project->update($request->validated());
+        $data = $request->safe()->except(['thumbnail', 'hapus_thumbnail']);
+
+        // Ganti atau hapus thumbnail proyek
+        if ($request->hasFile('thumbnail') || $request->boolean('hapus_thumbnail')) {
+            if ($project->thumbnail_path) {
+                Storage::disk('public')->delete($project->thumbnail_path);
+            }
+
+            $data['thumbnail_path'] = $request->hasFile('thumbnail')
+                ? $request->file('thumbnail')->store('thumbnail-proyek', 'public')
+                : null;
+        }
+
+        $project->update($data);
 
         return redirect()->route('mahasiswa.project.index')->with('success', 'Proyek berhasil diperbarui!');
     }
@@ -100,6 +119,10 @@ class ProjectController extends Controller
                           ->where('mahasiswa_id', Auth::guard('mahasiswa')->id())
                           ->firstOrFail();
                           
+        if ($project->thumbnail_path) {
+            Storage::disk('public')->delete($project->thumbnail_path);
+        }
+
         $project->delete();
 
         return redirect()->route('mahasiswa.project.index')->with('success', 'Proyek berhasil dihapus dari portofolio.');

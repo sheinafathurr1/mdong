@@ -101,14 +101,29 @@
                         <div class="col-lg-8">
                             <div class="mb-4">
                                 <h6 class="text-muted fw-bold text-uppercase tracking-wide small mb-2"><i class="bi bi-body-text me-1"></i> Deskripsi Topik</h6>
-                                <p class="text-dark mb-0" style="line-height: 1.7;">{{ $topik->deskripsi }}</p>
+                                <div class="text-dark mb-0 rich-content" style="line-height: 1.7;">{!! $topik->deskripsi_html !!}</div>
                             </div>
                             
                             <div class="mb-4">
                                 <h6 class="text-muted fw-bold text-uppercase tracking-wide small mb-2"><i class="bi bi-list-check me-1"></i> Persyaratan / Kriteria Mahasiswa</h6>
-                                <div class="bg-light p-3 rounded-3 border text-dark fw-medium small" style="line-height: 1.6;">
-                                    {{ $topik->requirement ?? 'Tidak ada persyaratan khusus untuk topik ini.' }}
+                                <div class="bg-light p-3 rounded-3 border text-dark fw-medium small rich-content" style="line-height: 1.6;">
+                                    @if($topik->requirement)
+                                        {!! $topik->requirement_html !!}
+                                    @else
+                                        Tidak ada persyaratan khusus untuk topik ini.
+                                    @endif
                                 </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <h6 class="text-muted fw-bold text-uppercase tracking-wide small mb-2"><i class="bi bi-file-earmark-slides me-1"></i> Slide Presentasi</h6>
+                                @if($topik->file_presentasi)
+                                    <a href="{{ asset('storage/' . $topik->file_presentasi) }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark rounded-pill px-3 fw-bold">
+                                        <i class="bi bi-box-arrow-up-right me-1"></i> Lihat Slide ({{ strtoupper(pathinfo($topik->file_presentasi, PATHINFO_EXTENSION)) }})
+                                    </a>
+                                @else
+                                    <span class="small text-muted fst-italic">Belum ada slide yang diunggah.</span>
+                                @endif
                             </div>
 
                             <div class="pt-3 border-top mt-4">
