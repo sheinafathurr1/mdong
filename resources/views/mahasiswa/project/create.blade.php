@@ -66,13 +66,13 @@
                         <div class="row g-4">
                             <div class="col-md-8">
                                 <div class="form-floating">
-                                    <input type="text" class="form-control" name="nama_proyek[]" placeholder="Nama Proyek" required>
+                                    <input type="text" class="form-control" name="nama_proyek[0]" placeholder="Nama Proyek" required>
                                     <label>Judul / Nama Proyek <span class="text-danger">*</span></label>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-floating">
-                                    <select class="form-select" name="tipe_proyek[]" required>
+                                    <select class="form-select" name="tipe_proyek[0]" required>
                                         <option value="" selected disabled>Pilih Tipe...</option>
                                         <option value="Perancangan">Perancangan (Desain)</option>
                                         <option value="Analisa">Analisa (Kajian)</option>
@@ -83,7 +83,7 @@
                             
                             <div class="col-md-4">
                                 <div class="form-floating">
-                                    <select class="form-select" name="teknik[]">
+                                    <select class="form-select" name="teknik[0]">
                                         <option value="" selected>Pilih Teknik...</option>
                                         @foreach(\App\Models\Project::TEKNIK_OPTIONS as $opsi)
                                             <option value="{{ $opsi }}">{{ $opsi }}</option>
@@ -94,7 +94,7 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-floating">
-                                    <select class="form-select" name="metode[]">
+                                    <select class="form-select" name="metode[0]">
                                         <option value="" selected>Pilih Skill Set...</option>
                                         @foreach(\App\Models\Project::SKILL_SET_OPTIONS as $opsi)
                                             <option value="{{ $opsi }}">{{ $opsi }}</option>
@@ -105,7 +105,7 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-floating">
-                                    <select class="form-select" name="material[]">
+                                    <select class="form-select" name="material[0]">
                                         <option value="" selected>Pilih Material...</option>
                                         @foreach(\App\Models\Project::MATERIAL_OPTIONS as $opsi)
                                             <option value="{{ $opsi }}">{{ $opsi }}</option>
@@ -116,14 +116,14 @@
                             </div>
 
                             <div class="col-12">
-                                <label class="form-label fw-bold small text-muted text-uppercase">Foto Thumbnail Proyek (Opsional)</label>
-                                <input type="file" class="form-control" name="thumbnail[]" accept="image/jpeg,image/png,image/webp">
-                                <div class="form-text small text-muted">Format JPG, PNG, atau WEBP, maksimal 2 MB.</div>
+                                <label class="form-label fw-bold small text-muted text-uppercase">Foto Proyek (Opsional, maks {{ \App\Models\Project::MAX_FOTO }} foto)</label>
+                                <input type="file" class="form-control" name="photos[0][]" accept="image/jpeg,image/png,image/webp" multiple data-max-files="{{ \App\Models\Project::MAX_FOTO }}">
+                                <div class="form-text small text-muted">Bisa pilih beberapa foto sekaligus. Format JPG, PNG, atau WEBP, maksimal 5 MB per foto &mdash; foto otomatis dikecilkan saat disimpan. Foto pertama jadi sampul di kartu portofolio.</div>
                             </div>
 
                             <div class="col-12">
                                 <div class="form-floating">
-                                    <textarea class="form-control" name="narasi[]" placeholder="Ceritakan detail..." style="height: 150px; resize: none;" required></textarea>
+                                    <textarea class="form-control" name="narasi[0]" placeholder="Ceritakan detail..." style="height: 150px; resize: none;" required></textarea>
                                     <label>Narasi / Penjelasan Proyek <span class="text-danger">*</span></label>
                                 </div>
                                 <div class="form-text mt-2 small text-muted"><i class="bi bi-info-circle me-1"></i> Jelaskan latar belakang, proses, dan hasil akhir dari karya ini.</div>
@@ -193,13 +193,13 @@
                         <div class="row g-4">
                             <div class="col-md-8">
                                 <div class="form-floating">
-                                    <input type="text" class="form-control" name="nama_proyek[]" placeholder="Nama Proyek" required>
+                                    <input type="text" class="form-control" name="nama_proyek[${projectIndex}]" placeholder="Nama Proyek" required>
                                     <label>Judul / Nama Proyek <span class="text-danger">*</span></label>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-floating">
-                                    <select class="form-select" name="tipe_proyek[]" required>
+                                    <select class="form-select" name="tipe_proyek[${projectIndex}]" required>
                                         <option value="" selected disabled>Pilih Tipe...</option>
                                         <option value="Perancangan">Perancangan (Desain)</option>
                                         <option value="Analisa">Analisa (Kajian)</option>
@@ -210,32 +210,32 @@
                             
                             <div class="col-md-4">
                                 <div class="form-floating">
-                                    <select class="form-select" name="teknik[]">${teknikOptions}</select>
+                                    <select class="form-select" name="teknik[${projectIndex}]">${teknikOptions}</select>
                                     <label>Teknik Pengerjaan</label>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-floating">
-                                    <select class="form-select" name="metode[]">${skillSetOptions}</select>
+                                    <select class="form-select" name="metode[${projectIndex}]">${skillSetOptions}</select>
                                     <label>Metode / Skill Set</label>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-floating">
-                                    <select class="form-select" name="material[]">${materialOptions}</select>
+                                    <select class="form-select" name="material[${projectIndex}]">${materialOptions}</select>
                                     <label>Material Utama</label>
                                 </div>
                             </div>
 
                             <div class="col-12">
-                                <label class="form-label fw-bold small text-muted text-uppercase">Foto Thumbnail Proyek (Opsional)</label>
-                                <input type="file" class="form-control" name="thumbnail[]" accept="image/jpeg,image/png,image/webp">
-                                <div class="form-text small text-muted">Format JPG, PNG, atau WEBP, maksimal 2 MB.</div>
+                                <label class="form-label fw-bold small text-muted text-uppercase">Foto Proyek (Opsional, maks {{ \App\Models\Project::MAX_FOTO }} foto)</label>
+                                <input type="file" class="form-control" name="photos[${projectIndex}][]" accept="image/jpeg,image/png,image/webp" multiple data-max-files="{{ \App\Models\Project::MAX_FOTO }}">
+                                <div class="form-text small text-muted">Bisa pilih beberapa foto sekaligus. Format JPG, PNG, atau WEBP, maksimal 5 MB per foto &mdash; foto otomatis dikecilkan saat disimpan. Foto pertama jadi sampul di kartu portofolio.</div>
                             </div>
 
                             <div class="col-12">
                                 <div class="form-floating">
-                                    <textarea class="form-control" name="narasi[]" placeholder="Ceritakan detail..." style="height: 150px; resize: none;" required></textarea>
+                                    <textarea class="form-control" name="narasi[${projectIndex}]" placeholder="Ceritakan detail..." style="height: 150px; resize: none;" required></textarea>
                                     <label>Narasi / Penjelasan Proyek <span class="text-danger">*</span></label>
                                 </div>
                             </div>
@@ -258,6 +258,24 @@
                 newField.style.opacity = '1';
                 newField.style.transform = 'translateY(0)';
             }, 50);
+        });
+
+        // Batasi jumlah foto per proyek langsung saat dipilih
+        document.getElementById('portfolioForm').addEventListener('change', function (event) {
+            const input = event.target;
+            if (input.type === 'file' && input.dataset.maxFiles && input.files.length > Number(input.dataset.maxFiles)) {
+                input.value = '';
+                input.classList.add('is-invalid');
+                let msg = input.parentNode.querySelector('.invalid-feedback');
+                if (!msg) {
+                    msg = document.createElement('div');
+                    msg.className = 'invalid-feedback';
+                    input.after(msg);
+                }
+                msg.textContent = 'Maksimal ' + input.dataset.maxFiles + ' foto per proyek. Silakan pilih ulang.';
+            } else if (input.type === 'file') {
+                input.classList.remove('is-invalid');
+            }
         });
 
         // Global function untuk menghapus accordion item

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Prodi\StorePeriodeRequest;
 use App\Http\Requests\Prodi\UpdatePeriodeRequest;
 use App\Models\Periode;
+use App\Support\FotoPeriode;
 
 class PeriodeController extends Controller
 {
@@ -13,7 +14,31 @@ class PeriodeController extends Controller
     {
         // Ambil semua periode, urutkan dari yang terbaru
         $periodes = Periode::orderBy('start_date', 'desc')->paginate(10);
-        return view('dosen.prodi.periode.index', compact('periodes'));
+
+        // Pemantauan penyimpanan & daftar periode yang sudah berakhir (bisa dibersihkan fotonya)
+        $penyimpanan = FotoPeriode::ukuranPenyimpanan();
+        $periodeSelesai = Periode::whereDate('end_date', '<', now())
+            ->orderByDesc('end_date')
+            ->get()
+            ->map(fn ($p) => ['periode' => $p] + FotoPeriode::ringkasan($p));
+
+        return view('dosen.prodi.periode.index', compact('periodes', 'penyimpanan', 'periodeSelesai'));
+    }
+
+    // Hapus foto proyek mahasiswa yang sudah diterima di periode yang sudah berakhir
+    public function bersihkanFoto($id)
+    {
+        $periode = Periode::findOrFail($id);
+
+        if ($periode->end_date >= now()->toDateString()) {
+            return back()->with('error', 'Foto hanya bisa dibersihkan untuk periode yang sudah berakhir.');
+        }
+
+        $hasil = FotoPeriode::bersihkan($periode);
+
+        return back()->with('success', $hasil['jumlah'] > 0
+            ? $hasil['jumlah'] . ' foto proyek periode ' . $periode->nama_kode . ' dihapus, ruang ' . FotoPeriode::formatUkuran($hasil['ukuran']) . ' dibebaskan. Data proyeknya tetap tersimpan.'
+            : 'Tidak ada foto yang perlu dibersihkan untuk periode ' . $periode->nama_kode . '.');
     }
 
     public function store(StorePeriodeRequest $request)

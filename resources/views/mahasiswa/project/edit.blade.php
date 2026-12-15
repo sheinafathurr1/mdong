@@ -73,21 +73,33 @@
             </div>
 
             <div class="mb-4 border-top pt-4">
-                <label class="form-label fw-bold small text-muted text-uppercase tracking-wider">Foto Thumbnail Proyek (Opsional)</label>
-                <div class="d-flex flex-column flex-md-row gap-3 align-items-md-center">
-                    @if($project->thumbnail_path)
-                        <img src="{{ asset('storage/' . $project->thumbnail_path) }}" alt="Thumbnail {{ $project->nama_proyek }}" class="rounded-3 border object-fit-cover" style="width: 160px; height: 110px;">
-                    @endif
-                    <div class="flex-grow-1">
-                        <input type="file" class="form-control bg-light border-0" name="thumbnail" accept="image/jpeg,image/png,image/webp">
-                        <div class="form-text small text-muted">Format JPG, PNG, atau WEBP, maksimal 2 MB.{{ $project->thumbnail_path ? ' Mengunggah foto baru akan menggantikan thumbnail lama.' : '' }}</div>
-                        @if($project->thumbnail_path)
-                            <div class="form-check mt-2">
-                                <input class="form-check-input" type="checkbox" name="hapus_thumbnail" value="1" id="hapus_thumbnail">
-                                <label class="form-check-label small text-danger fw-medium" for="hapus_thumbnail">Hapus thumbnail</label>
+                <label class="form-label fw-bold small text-muted text-uppercase tracking-wider">Foto Proyek (maks {{ \App\Models\Project::MAX_FOTO }} foto)</label>
+
+                @if($project->photos->isNotEmpty())
+                    <div class="row g-3 mb-3">
+                        @foreach($project->photos as $foto)
+                            <div class="col-6 col-md-4 col-lg-3">
+                                <div class="border rounded-3 overflow-hidden bg-white h-100">
+                                    <a href="{{ asset('storage/' . $foto->path) }}" target="_blank" rel="noopener noreferrer">
+                                        <img src="{{ asset('storage/' . $foto->path) }}" alt="Foto {{ $loop->iteration }} {{ $project->nama_proyek }}" class="w-100 object-fit-cover" style="height: 120px;">
+                                    </a>
+                                    <div class="p-2 d-flex justify-content-between align-items-center">
+                                        <span class="small text-muted">{{ $loop->first ? 'Sampul' : 'Foto ' . $loop->iteration }}</span>
+                                        <div class="form-check mb-0">
+                                            <input class="form-check-input" type="checkbox" name="hapus_foto[]" value="{{ $foto->photo_id }}" id="hapus_foto_{{ $foto->photo_id }}">
+                                            <label class="form-check-label small text-danger fw-medium" for="hapus_foto_{{ $foto->photo_id }}">Hapus</label>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                        @endif
+                        @endforeach
                     </div>
+                @endif
+
+                <input type="file" class="form-control bg-light border-0" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple>
+                <div class="form-text small text-muted">
+                    Tambah foto baru (bisa beberapa sekaligus). Format JPG, PNG, atau WEBP, maksimal 5 MB per foto &mdash; otomatis dikecilkan saat disimpan.
+                    Saat ini {{ $project->photos->count() }} dari {{ \App\Models\Project::MAX_FOTO }} foto; centang "Hapus" untuk memberi ruang foto baru.
                 </div>
             </div>
 

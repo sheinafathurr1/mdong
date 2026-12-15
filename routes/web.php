@@ -95,6 +95,7 @@ Route::middleware(['role:dosen'])
         // Route Profil Dosen
         Route::get('/profil', [DosenProfileController::class, 'index'])->name('profile.index');
         Route::put('/profil', [DosenProfileController::class, 'update'])->name('profile.update');
+        Route::put('/profil/password', [DosenProfileController::class, 'updatePassword'])->name('profile.password');
 
         // Route Topik Interest Dosen
         Route::get('/topik-interest', [TopikInterestController::class, 'index'])->name('topik.index');
@@ -125,6 +126,7 @@ Route::middleware(['role:dosen'])
                 Route::put('/periode/{id}', [PeriodeController::class, 'update'])->name('periode.update');
                 Route::patch('/periode/{id}/toggle', [PeriodeController::class, 'toggle'])->name('periode.toggle');
                 Route::delete('/periode/{id}', [PeriodeController::class, 'destroy'])->name('periode.destroy');
+                Route::post('/periode/{id}/bersihkan-foto', [PeriodeController::class, 'bersihkanFoto'])->name('periode.bersihkan-foto');
 
                 // Kelola Peserta (sebaran per topik, assign, hapus, export Excel)
                 Route::get('/peserta', [PesertaController::class, 'index'])->name('peserta.index');

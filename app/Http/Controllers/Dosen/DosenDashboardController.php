@@ -9,6 +9,7 @@ use App\Models\TopikInterest;
 use App\Models\Application;
 use App\Models\Mahasiswa;
 use App\Models\Periode;
+use App\Support\FotoPeriode;
 
 class DosenDashboardController extends Controller
 {
@@ -42,6 +43,7 @@ class DosenDashboardController extends Controller
         // 4. Khusus Admin Prodi: sebaran peserta semua topik di periode aktif (real-time dari database)
         $sebaran = null;
         $jumlahBelumDapatTopik = 0;
+        $ukuranPenyimpanan = null;
 
         if ($user->is_admin === 'YES') {
             $sebaran = $periodeAktif
@@ -53,9 +55,10 @@ class DosenDashboardController extends Controller
                 : collect();
 
             $jumlahBelumDapatTopik = Mahasiswa::whereDoesntHave('applications', fn ($q) => $q->where('status', 'APPROVED'))->count();
+            $ukuranPenyimpanan = FotoPeriode::ukuranPenyimpanan()['total'];
         }
 
         // Kirim $periodeAktif ke view agar bisa dikelola tampilannya
-        return view('dosen.dashboard', compact('user', 'topik', 'sisaLimit', 'menungguReview', 'periodeAktif', 'sebaran', 'jumlahBelumDapatTopik'));
+        return view('dosen.dashboard', compact('user', 'topik', 'sisaLimit', 'menungguReview', 'periodeAktif', 'sebaran', 'jumlahBelumDapatTopik', 'ukuranPenyimpanan'));
     }
 }

@@ -159,6 +159,7 @@
                     @if($jumlahBelumDapatTopik > 0)
                         · <span class="text-danger fw-bold">{{ $jumlahBelumDapatTopik }} mahasiswa belum dapat topik</span>
                     @endif
+                    · Penyimpanan file: <a href="{{ route('dosen.prodi.periode.index') }}" class="fw-bold text-dark">{{ \App\Support\FotoPeriode::formatUkuran($ukuranPenyimpanan) }}</a>
                 </p>
             </div>
             <div class="d-flex gap-2 flex-wrap">

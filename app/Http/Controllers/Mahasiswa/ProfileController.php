@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Mahasiswa;
 
 use App\Http\Controllers\Controller;
+use App\Support\ImageOptimizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -25,7 +26,7 @@ class ProfileController extends Controller
         $request->validate([
             'no_tlp' => 'nullable|string|max:20',
             'url_sosmed' => 'nullable|url|max:255',
-            'photo' => 'nullable|image|max:2048',
+            'photo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         // Simpan pembaruan ke database
@@ -46,7 +47,7 @@ class ProfileController extends Controller
                 Storage::disk('public')->delete($user->visual_path);
             }
 
-            $user->visual_path = $request->file('photo')->store('profil-mahasiswa', 'public');
+            $user->visual_path = ImageOptimizer::store($request->file('photo'), 'profil-mahasiswa');
         }
 
         $user->save();

@@ -33,16 +33,6 @@
                 <p class="text-muted mb-4">{{ $application->mahasiswa->nim }} — {{ $application->mahasiswa->program_studi }}</p>
                 
                 <div class="d-flex justify-content-center gap-2 mb-3">
-                    @if($application->mahasiswa->url_sosmed)
-                        <a href="{{ $application->mahasiswa->url_sosmed }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-bold">
-                            <i class="bi bi-link-45deg me-1"></i> Lihat Portofolio
-                        </a>
-                    @else
-                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-bold" disabled title="Mahasiswa belum menambahkan tautan portofolio">
-                            <i class="bi bi-link-45deg me-1"></i> Portofolio Kosong
-                        </button>
-                    @endif
-
                     <button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold" data-bs-toggle="modal" data-bs-target="#profilModal">
                         <i class="bi bi-person-vcard me-1"></i> Lihat Profil
                     </button>
@@ -98,10 +88,18 @@
                         <span class="badge bg-white text-dark rounded-pill shadow-sm">{{ $proj->tipe_proyek }}</span>
                     </div>
                     
-                    @if($proj->thumbnail_path)
-                        <a href="{{ asset('storage/' . $proj->thumbnail_path) }}" target="_blank" rel="noopener noreferrer" title="Lihat foto ukuran penuh">
-                            <img src="{{ asset('storage/' . $proj->thumbnail_path) }}" alt="Thumbnail {{ $proj->nama_proyek }}" class="w-100 object-fit-cover border-bottom" style="max-height: 320px;">
-                        </a>
+                    @if($proj->photos->isNotEmpty())
+                        <div class="p-3 bg-light border-bottom">
+                            <div class="row g-2">
+                                @foreach($proj->photos as $foto)
+                                    <div class="{{ $loop->first ? 'col-12' : 'col-6 col-md-3' }}">
+                                        <a href="{{ asset('storage/' . $foto->path) }}" target="_blank" rel="noopener noreferrer" title="Lihat foto ukuran penuh">
+                                            <img src="{{ asset('storage/' . $foto->path) }}" alt="Foto {{ $loop->iteration }} {{ $proj->nama_proyek }}" class="w-100 rounded-3 object-fit-cover" style="height: {{ $loop->first ? '320px' : '110px' }};" loading="lazy">
+                                        </a>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
                     @endif
 
                     <div class="card-body p-4 p-md-5">
@@ -111,7 +109,7 @@
                                 <div class="fw-medium text-dark">{{ $proj->teknik ?: '-' }}</div>
                             </div>
                             <div class="col-md-4">
-                                <div class="text-muted small fw-bold text-uppercase mb-1">Metode</div>
+                                <div class="text-muted small fw-bold text-uppercase mb-1">Metode / Skill Set</div>
                                 <div class="fw-medium text-dark">{{ $proj->metode ?: '-' }}</div>
                             </div>
                             <div class="col-md-4">

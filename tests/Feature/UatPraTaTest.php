@@ -159,17 +159,17 @@ class UatPraTaTest extends TestCase
 
     // ===== ROLE DOSEN 3: akses profil mahasiswa setelah diterima =====
 
-    public function test_halaman_bimbingan_menampilkan_akses_profil_dan_link_portofolio(): void
+    public function test_halaman_bimbingan_menampilkan_akses_profil_mahasiswa(): void
     {
         $dosen = $this->dosen('RKM');
         $topik = $this->topik($dosen, ['limit_applied' => 1, 'reservasi_applied' => 1]);
-        $mhs = $this->mahasiswa('2100002', ['url_sosmed' => 'https://behance.net/bunga']);
+        $mhs = $this->mahasiswa('2100002');
         $app = Application::create(['mahasiswa_id' => $mhs->mahasiswa_id, 'topik_id' => $topik->topik_id, 'status' => 'APPROVED', 'tanggal_response' => now()]);
 
         $this->actingAs($dosen, 'dosen')->get(route('dosen.bimbingan.index'))
             ->assertOk()
             ->assertSee(route('dosen.review.show', $app->application_id))
-            ->assertSee('https://behance.net/bunga');
+            ->assertDontSee('Link Portofolio');
 
         $this->actingAs($dosen, 'dosen')->get(route('dosen.review.show', $app->application_id))
             ->assertOk()
@@ -294,59 +294,5 @@ class UatPraTaTest extends TestCase
         $this->assertStringContainsString('Eco Print &amp; Batik', $sheet);
         $this->assertStringContainsString('Dewi Lestari', $sheet);
         $this->assertStringContainsString('0210008', $sheet); // NIM tetap teks, 0 di depan tidak hilang
-    }
-
-    // ===== MAHASISWA 1: thumbnail proyek =====
-
-    public function test_mahasiswa_upload_thumbnail_proyek_dengan_index_sejajar(): void
-    {
-        $mhs = $this->mahasiswa('2100009');
-
-        $this->actingAs($mhs, 'mahasiswa')->post(route('mahasiswa.project.store'), [
-            'nama_proyek' => ['Proyek Tanpa Foto', 'Proyek Dengan Foto'],
-            'tipe_proyek' => ['Perancangan', 'Analisa'],
-            'narasi' => ['Narasi 1', 'Narasi 2'],
-            'thumbnail' => [1 => UploadedFile::fake()->image('foto.jpg', 400, 300)],
-        ])->assertRedirect(route('mahasiswa.project.index'));
-
-        $tanpa = Project::where('nama_proyek', 'Proyek Tanpa Foto')->firstOrFail();
-        $dengan = Project::where('nama_proyek', 'Proyek Dengan Foto')->firstOrFail();
-        $this->assertNull($tanpa->thumbnail_path);
-        $this->assertNotNull($dengan->thumbnail_path);
-        Storage::disk('public')->assertExists($dengan->thumbnail_path);
-
-        // Ganti thumbnail
-        $lama = $dengan->thumbnail_path;
-        $this->actingAs($mhs, 'mahasiswa')->put(route('mahasiswa.project.update', $dengan->project_id), [
-            'nama_proyek' => 'Proyek Dengan Foto',
-            'tipe_proyek' => 'Analisa',
-            'narasi' => 'Narasi 2',
-            'thumbnail' => UploadedFile::fake()->image('baru.png'),
-        ])->assertRedirect(route('mahasiswa.project.index'));
-        Storage::disk('public')->assertMissing($lama);
-        $baru = $dengan->fresh()->thumbnail_path;
-        Storage::disk('public')->assertExists($baru);
-
-        $this->actingAs($mhs, 'mahasiswa')->get(route('mahasiswa.project.index'))
-            ->assertOk()
-            ->assertSee('storage/' . $baru);
-
-        // Hapus proyek ikut menghapus file thumbnail
-        $this->actingAs($mhs, 'mahasiswa')->delete(route('mahasiswa.project.destroy', $dengan->project_id));
-        Storage::disk('public')->assertMissing($baru);
-    }
-
-    public function test_thumbnail_bukan_gambar_ditolak(): void
-    {
-        $mhs = $this->mahasiswa('2100010');
-
-        $this->actingAs($mhs, 'mahasiswa')->post(route('mahasiswa.project.store'), [
-            'nama_proyek' => ['Proyek'],
-            'tipe_proyek' => ['Perancangan'],
-            'narasi' => ['Narasi'],
-            'thumbnail' => [UploadedFile::fake()->create('bukan-gambar.pdf', 10, 'application/pdf')],
-        ])->assertSessionHasErrors('thumbnail.0');
-
-        $this->assertSame(0, Project::count());
     }
 }

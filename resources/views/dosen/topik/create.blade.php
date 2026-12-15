@@ -59,6 +59,8 @@
                         <div class="form-text mt-2 small text-muted"><i class="bi bi-info-circle me-1"></i> Kosongkan jika topik ini terbuka untuk semua kriteria mahasiswa.</div>
                     </div>
 
+                    @include('dosen.topik._pilihan-teknik', ['teknikTerpilih' => old('teknik', []), 'metodeTerpilih' => old('metode', [])])
+
                     <div class="mb-4">
                         <label class="form-label fw-bold text-muted small text-uppercase tracking-wide">Slide Presentasi Topik (Opsional)</label>
                         <input type="file" class="form-control bg-light border-0 shadow-none" name="file_presentasi" accept=".pdf,.ppt,.pptx">
