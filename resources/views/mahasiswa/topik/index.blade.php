@@ -100,7 +100,7 @@
                             
                             <h5 class="fw-bold text-dark mb-3" style="line-height: 1.4;">{{ $topik->nama_topik }}</h5>
                             <p class="text-muted small mb-4 text-truncate-3" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.6;">
-                                {{ $topik->deskripsi }}
+                                {{ $topik->deskripsi_plain }}
                             </p>
                             
                             <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">

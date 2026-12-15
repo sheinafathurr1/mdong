@@ -88,6 +88,7 @@
                             <th class="px-4 py-3">Topik</th>
                             <th class="px-4 py-3">Tanggal Review</th>
                             <th class="px-4 py-3 text-center">Status Keputusan</th>
+                            <th class="px-4 py-3 text-end">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="border-top-0">
@@ -110,10 +111,15 @@
                                         <span class="badge bg-danger-subtle border border-danger text-danger px-3 py-2 rounded-pill fw-bold">Ditolak</span>
                                     @endif
                                 </td>
+                                <td class="px-4 py-3 text-end">
+                                    <a href="{{ route('dosen.review.show', $app->application_id) }}" class="btn btn-sm btn-light border rounded-pill px-3 fw-bold text-nowrap">
+                                        <i class="bi bi-eye me-1"></i> Detail
+                                    </a>
+                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="text-center py-5 text-muted">Belum ada riwayat review.</td>
+                                <td colspan="5" class="text-center py-5 text-muted">Belum ada riwayat review.</td>
                             </tr>
                         @endforelse
                     </tbody>

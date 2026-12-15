@@ -26,7 +26,17 @@
             </div>
 
             <div class="card-body p-4 p-md-5">
-                <form action="{{ route('dosen.topik.update', $topik->topik_id) }}" method="POST">
+                @if($errors->any())
+                    <div class="alert alert-danger bg-danger-subtle border-danger border-2 p-3 rounded-4 mb-4">
+                        <ul class="mb-0 ps-3 small fw-medium text-danger-emphasis">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="{{ route('dosen.topik.update', $topik->topik_id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
 
@@ -35,16 +45,32 @@
                         <input type="text" class="form-control form-control-lg bg-light border-0" name="nama_topik" value="{{ old('nama_topik', $topik->nama_topik) }}" required>
                         <div class="form-text mt-2 small text-muted"><i class="bi bi-info-circle me-1"></i> Maksimal penamaan untuk judul topik 7 kata</div>
                     </div>
-                    </div>
 
                     <div class="mb-4">
                         <label class="form-label fw-bold text-muted small text-uppercase tracking-wide">Deskripsi Topik <span class="text-danger">*</span></label>
-                        <textarea class="form-control bg-light border-0" name="deskripsi" rows="5" required>{{ old('deskripsi', $topik->deskripsi) }}</textarea>
+                        <textarea class="form-control bg-light border-0" name="deskripsi" rows="5" required data-rich-text data-required="1">{{ old('deskripsi', $topik->deskripsi) }}</textarea>
+                        <div class="form-text mt-2 small text-muted"><i class="bi bi-info-circle me-1"></i> Gunakan toolbar untuk membuat poin, numbering, dan paragraf.</div>
                     </div>
 
                     <div class="mb-4">
                         <label class="form-label fw-bold text-muted small text-uppercase tracking-wide">Syarat Khusus (Opsional)</label>
-                        <textarea class="form-control bg-light border-0" name="requirement" rows="3">{{ old('requirement', $topik->requirement) }}</textarea>
+                        <textarea class="form-control bg-light border-0" name="requirement" rows="3" data-rich-text>{{ old('requirement', $topik->requirement) }}</textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-muted small text-uppercase tracking-wide">Slide Presentasi Topik (Opsional)</label>
+                        @if($topik->file_presentasi)
+                            <div class="d-flex flex-wrap align-items-center gap-3 bg-light rounded-3 border p-3 mb-2">
+                                <i class="bi bi-file-earmark-slides-fill fs-4 text-dark"></i>
+                                <a href="{{ asset('storage/' . $topik->file_presentasi) }}" target="_blank" rel="noopener noreferrer" class="fw-bold text-decoration-none">Lihat slide saat ini</a>
+                                <div class="form-check ms-auto mb-0">
+                                    <input class="form-check-input" type="checkbox" name="hapus_file_presentasi" value="1" id="hapus_file_presentasi">
+                                    <label class="form-check-label small text-danger fw-medium" for="hapus_file_presentasi">Hapus slide</label>
+                                </div>
+                            </div>
+                        @endif
+                        <input type="file" class="form-control bg-light border-0" name="file_presentasi" accept=".pdf,.ppt,.pptx">
+                        <div class="form-text mt-2 small text-muted"><i class="bi bi-info-circle me-1"></i> Format PDF, PPT, atau PPTX, maksimal 10 MB. {{ $topik->file_presentasi ? 'Mengunggah file baru akan menggantikan slide lama.' : '' }} Pastikan slide tidak mencantumkan nama/identitas Anda karena sistem memakai <em>blind matching</em>.</div>
                     </div>
 
                     <div class="mb-5 pb-4 border-bottom">
@@ -68,3 +94,7 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+    @include('partials.rich-editor')
+@endpush

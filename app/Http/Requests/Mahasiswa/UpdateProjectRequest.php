@@ -23,6 +23,17 @@ class UpdateProjectRequest extends FormRequest
             'metode'      => ['nullable', Rule::in(Project::SKILL_SET_OPTIONS)],
             'material'    => ['nullable', Rule::in(Project::MATERIAL_OPTIONS)],
             'narasi'      => 'required|string',
+            'thumbnail'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'hapus_thumbnail' => 'nullable|boolean',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'thumbnail.image' => 'Thumbnail proyek harus berupa gambar.',
+            'thumbnail.mimes' => 'Thumbnail proyek harus berformat JPG, PNG, atau WEBP.',
+            'thumbnail.max' => 'Ukuran thumbnail proyek maksimal 2 MB.',
         ];
     }
 }

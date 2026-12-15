@@ -48,7 +48,7 @@
                                 Mahasiswa Bimbingan
                             </span>
                             
-                            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $app->mahasiswa->no_tlp ?? '') }}" target="_blank" class="btn btn-sm btn-light rounded-circle border shadow-sm d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;" title="Hubungi WA">
+                            <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $app->mahasiswa->no_tlp ?? '') }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-light rounded-circle border shadow-sm d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;" title="Hubungi WA">
                                 <i class="bi bi-whatsapp text-success fs-6"></i>
                             </a>
                         </div>
@@ -73,7 +73,22 @@
                                 {{ $app->topik->nama_topik }}
                             </div>
                         </div>
-                        
+
+                        <div class="d-flex gap-2 mt-3 pt-3 border-top">
+                            <a href="{{ route('dosen.review.show', $app->application_id) }}" class="btn btn-sm btn-dark rounded-pill fw-bold flex-fill">
+                                <i class="bi bi-person-vcard me-1"></i> Profil & Karya
+                            </a>
+                            @if($app->mahasiswa->url_sosmed)
+                                <a href="{{ $app->mahasiswa->url_sosmed }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark rounded-pill fw-bold flex-fill">
+                                    <i class="bi bi-link-45deg me-1"></i> Link Portofolio
+                                </a>
+                            @else
+                                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill fw-bold flex-fill" disabled title="Mahasiswa belum menambahkan link portofolio">
+                                    <i class="bi bi-link-45deg me-1"></i> Belum Ada Link
+                                </button>
+                            @endif
+                        </div>
+
                     </div>
                 </div>
             </div>

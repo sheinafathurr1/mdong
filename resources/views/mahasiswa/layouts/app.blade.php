@@ -139,6 +139,12 @@
             #content-wrapper { margin-left: 0; }
             .main-content { padding: 1.5rem 1rem; }
         }
+
+        /* Konten teks berformat (deskripsi/persyaratan topik dari editor) */
+        .rich-content p { margin-bottom: 0.6rem; }
+        .rich-content p:last-child { margin-bottom: 0; }
+        .rich-content ul, .rich-content ol { padding-left: 1.4rem; margin-bottom: 0.6rem; }
+        .rich-content li { margin-bottom: 0.2rem; }
     </style>
 </head>
 <body>

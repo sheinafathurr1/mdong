@@ -29,6 +29,17 @@ class StoreProjectRequest extends FormRequest
             'material.*'    => ['nullable', Rule::in(Project::MATERIAL_OPTIONS)],
             'narasi'        => 'required|array',
             'narasi.*'      => 'required|string',
+            'thumbnail'     => 'nullable|array',
+            'thumbnail.*'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'thumbnail.*.image' => 'Thumbnail proyek harus berupa gambar.',
+            'thumbnail.*.mimes' => 'Thumbnail proyek harus berformat JPG, PNG, atau WEBP.',
+            'thumbnail.*.max' => 'Ukuran thumbnail proyek maksimal 2 MB.',
         ];
     }
 }

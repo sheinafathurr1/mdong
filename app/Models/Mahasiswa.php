@@ -45,4 +45,9 @@ class Mahasiswa extends Authenticatable
     {
         return $this->hasMany(Project::class, 'mahasiswa_id', 'mahasiswa_id');
     }
+
+    public function applications()
+    {
+        return $this->hasMany(Application::class, 'mahasiswa_id', 'mahasiswa_id');
+    }
 }

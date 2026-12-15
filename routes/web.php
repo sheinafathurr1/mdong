@@ -20,6 +20,7 @@ use App\Http\Controllers\Dosen\ProfileController as DosenProfileController;
 
 //Import Controller Prodi
 use App\Http\Controllers\Prodi\PeriodeController;
+use App\Http\Controllers\Prodi\PesertaController;
 
 /*
 |--------------------------------------------------------------------------
@@ -124,6 +125,12 @@ Route::middleware(['role:dosen'])
                 Route::put('/periode/{id}', [PeriodeController::class, 'update'])->name('periode.update');
                 Route::patch('/periode/{id}/toggle', [PeriodeController::class, 'toggle'])->name('periode.toggle');
                 Route::delete('/periode/{id}', [PeriodeController::class, 'destroy'])->name('periode.destroy');
+
+                // Kelola Peserta (sebaran per topik, assign, hapus, export Excel)
+                Route::get('/peserta', [PesertaController::class, 'index'])->name('peserta.index');
+                Route::get('/peserta/export', [PesertaController::class, 'export'])->name('peserta.export');
+                Route::post('/peserta/assign', [PesertaController::class, 'assign'])->name('peserta.assign');
+                Route::delete('/peserta/{id}', [PesertaController::class, 'destroy'])->name('peserta.destroy');
 
         });
 

@@ -99,6 +99,13 @@
         @foreach($projects as $proj)
             <div class="col-lg-4 col-md-6">
                 <div class="card portfolio-card h-100 rounded-4 shadow-sm overflow-hidden">
+                    @if($proj->thumbnail_path)
+                        <img src="{{ asset('storage/' . $proj->thumbnail_path) }}" alt="Thumbnail {{ $proj->nama_proyek }}" class="w-100 object-fit-cover border-bottom" style="height: 180px;">
+                    @else
+                        <div class="w-100 bg-light d-flex align-items-center justify-content-center text-muted border-bottom" style="height: 180px;">
+                            <div class="text-center small"><i class="bi bi-image fs-2 d-block mb-1"></i>Belum ada thumbnail</div>
+                        </div>
+                    @endif
                     <div class="card-body p-4">
                         <div class="d-flex justify-content-between align-items-start mb-3">
                             <span class="type-badge {{ $proj->tipe_proyek == 'Perancangan' ? 'bg-dark text-white' : 'bg-light text-dark border' }}">

@@ -14,9 +14,12 @@ class ApplicationController extends Controller
         $mahasiswaId = Auth::guard('mahasiswa')->id();
         
         // Ambil aplikasi terbaru milik mahasiswa ini beserta relasinya
+        // Utamakan aplikasi yang masih aktif (APPROVED/APPLIED) supaya hasil assign
+        // admin tidak tertutup oleh aplikasi lama yang ditolak
         $aplikasi = Application::with(['topik.dosen'])
                                ->where('mahasiswa_id', $mahasiswaId)
-                               ->latest()
+                               ->orderByRaw("CASE status WHEN 'APPROVED' THEN 0 WHEN 'APPLIED' THEN 1 ELSE 2 END")
+                               ->latest('tanggal_submit')
                                ->first();
 
         return view('mahasiswa.application.status', compact('aplikasi'));

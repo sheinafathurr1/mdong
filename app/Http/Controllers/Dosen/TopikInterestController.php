@@ -4,10 +4,14 @@ namespace App\Http\Controllers\Dosen;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use App\Http\Requests\Dosen\StoreTopikInterestRequest;
 use App\Models\TopikInterest;
 use App\Models\Periode;
+use App\Support\RichText;
 
 class TopikInterestController extends Controller
 {
@@ -87,6 +91,7 @@ class TopikInterestController extends Controller
             'nama_topik' => $request->nama_topik,
             'deskripsi' => $request->deskripsi,
             'requirement' => $request->requirement,
+            'file_presentasi' => $request->hasFile('file_presentasi') ? $this->simpanFilePresentasi($request->file('file_presentasi')) : null,
             'limit_bimbingan' => $request->limit_bimbingan,
             'limit_applied' => 0,
         ]);
@@ -129,19 +134,51 @@ class TopikInterestController extends Controller
             return redirect()->route('dosen.topik.index')->with('error', 'Update dibatalkan. Topik ini sudah menjadi riwayat.');
         }
 
-        $request->validate([
-            'nama_topik' => 'required|string|max:255',
-            'deskripsi' => 'required|string',
-            'requirement' => 'nullable|string',
-            'limit_bimbingan' => 'required|integer|min:' . max(1, $topik->limit_applied),
-        ], [
-            'limit_bimbingan.min' => 'Kuota tidak boleh lebih kecil dari jumlah mahasiswa yang sudah diterima (' . $topik->limit_applied . ').',
+        // Bersihkan HTML dari editor rich text sebelum divalidasi & disimpan
+        $request->merge([
+            'deskripsi' => RichText::sanitize($request->input('deskripsi')),
+            'requirement' => RichText::sanitize($request->input('requirement')),
         ]);
 
-        $topik->update($request->only(['nama_topik', 'deskripsi', 'requirement', 'limit_bimbingan']));
+        $request->validate([
+            'nama_topik' => 'required|string|max:255',
+            'deskripsi' => 'required|string|max:20000',
+            'requirement' => 'nullable|string|max:20000',
+            'limit_bimbingan' => 'required|integer|min:' . max(1, $topik->limit_applied),
+            'file_presentasi' => 'nullable|file|extensions:pdf,ppt,pptx|max:10240',
+            'hapus_file_presentasi' => 'nullable|boolean',
+        ], [
+            'deskripsi.required' => 'Deskripsi topik wajib diisi.',
+            'limit_bimbingan.min' => 'Kuota tidak boleh lebih kecil dari jumlah mahasiswa yang sudah diterima (' . $topik->limit_applied . ').',
+            'file_presentasi.extensions' => 'File presentasi harus berformat PDF, PPT, atau PPTX.',
+            'file_presentasi.max' => 'Ukuran file presentasi maksimal 10 MB.',
+        ]);
+
+        $data = $request->only(['nama_topik', 'deskripsi', 'requirement', 'limit_bimbingan']);
+
+        // Ganti atau hapus file slide presentasi
+        if ($request->hasFile('file_presentasi') || $request->boolean('hapus_file_presentasi')) {
+            if ($topik->file_presentasi) {
+                Storage::disk('public')->delete($topik->file_presentasi);
+            }
+
+            $data['file_presentasi'] = $request->hasFile('file_presentasi')
+                ? $this->simpanFilePresentasi($request->file('file_presentasi'))
+                : null;
+        }
+
+        $topik->update($data);
 
         return redirect()->route('dosen.topik.index')->with('success', 'Topik Interest berhasil diperbarui!');
     }
-    
 
+    // Simpan slide dengan nama acak + ekstensi yang sudah divalidasi (pdf/ppt/pptx),
+    // bukan ekstensi hasil tebakan isi file, supaya file berbahaya tidak bisa
+    // tersimpan sebagai .php di folder public.
+    private function simpanFilePresentasi(UploadedFile $file): string
+    {
+        $ext = strtolower($file->getClientOriginalExtension());
+
+        return $file->storeAs('topik-presentasi', Str::random(40) . '.' . $ext, 'public');
+    }
 }

@@ -7,7 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\TopikInterest;
 use App\Models\Application;
-use App\Models\Periode; // Pastikan import model Periode
+use App\Models\Mahasiswa;
+use App\Models\Periode;
 
 class DosenDashboardController extends Controller
 {
@@ -38,7 +39,23 @@ class DosenDashboardController extends Controller
             }
         }
 
+        // 4. Khusus Admin Prodi: sebaran peserta semua topik di periode aktif (real-time dari database)
+        $sebaran = null;
+        $jumlahBelumDapatTopik = 0;
+
+        if ($user->is_admin === 'YES') {
+            $sebaran = $periodeAktif
+                ? TopikInterest::with('dosen')
+                    ->withJumlahPeserta()
+                    ->where('periode_id', $periodeAktif->periode_id)
+                    ->orderBy('nama_topik')
+                    ->get()
+                : collect();
+
+            $jumlahBelumDapatTopik = Mahasiswa::whereDoesntHave('applications', fn ($q) => $q->where('status', 'APPROVED'))->count();
+        }
+
         // Kirim $periodeAktif ke view agar bisa dikelola tampilannya
-        return view('dosen.dashboard', compact('user', 'topik', 'sisaLimit', 'menungguReview', 'periodeAktif'));
+        return view('dosen.dashboard', compact('user', 'topik', 'sisaLimit', 'menungguReview', 'periodeAktif', 'sebaran', 'jumlahBelumDapatTopik'));
     }
 }

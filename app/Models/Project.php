@@ -55,6 +55,7 @@ class Project extends Model
         'metode', // Skill Set
         'material',
         'narasi',
+        'thumbnail_path', // Foto thumbnail proyek (opsional)
     ];
 
     // Relasi balik ke Mahasiswa
