@@ -10,6 +10,10 @@
     .topik-accordion .accordion-item { border: 1px solid #e2e8f0; border-radius: 16px !important; margin-bottom: 0.75rem; overflow: hidden; }
     .topik-accordion .accordion-button { padding: 1rem 1.25rem; box-shadow: none; }
     .topik-accordion .accordion-button:not(.collapsed) { background: #f8fafc; color: #0f172a; }
+    @media (max-width: 575.98px) {
+        .page-header { padding: 1.5rem; border-radius: 20px; margin-bottom: 1.5rem; }
+        .page-header .btn { width: 100%; }
+    }
 </style>
 
 <div class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
@@ -128,7 +132,7 @@
                                 <div class="p-4 text-muted small fst-italic">Belum ada mahasiswa yang diterima di topik ini.</div>
                             @else
                                 <div class="table-responsive">
-                                    <table class="table align-middle mb-0">
+                                    <table class="table align-middle mb-0 table-stack">
                                         <thead class="bg-light small text-muted text-uppercase">
                                             <tr>
                                                 <th class="px-4 py-2">Nama Mahasiswa</th>
@@ -141,9 +145,9 @@
                                             @foreach($topik->applications as $app)
                                                 <tr>
                                                     <td class="px-4 fw-bold">{{ $app->mahasiswa->nama }}</td>
-                                                    <td class="px-4">{{ $app->mahasiswa->nim }}</td>
-                                                    <td class="px-4">{{ $app->mahasiswa->kelas ?? '-' }}</td>
-                                                    <td class="px-4 text-end">
+                                                    <td class="px-4 stack-inline" data-label="NIM">{{ $app->mahasiswa->nim }}</td>
+                                                    <td class="px-4 stack-inline" data-label="Kelas">{{ $app->mahasiswa->kelas ?? '-' }}</td>
+                                                    <td class="px-4 text-end stack-actions">
                                                         <form action="{{ route('dosen.prodi.peserta.destroy', $app->application_id) }}" method="POST" class="d-inline"
                                                               onsubmit="return confirmSubmit(this, { title: 'Hapus dari Bimbingan?', message: {{ Js::from($app->mahasiswa->nama . ' akan dihapus dari topik ' . $topik->nama_topik . '. Kuota topik dikembalikan dan mahasiswa bisa mendaftar topik lagi.') }}, confirmText: 'Ya, Hapus', icon: 'bi-person-x-fill' })">
                                                             @csrf
@@ -187,7 +191,7 @@
 
     <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
         <div class="table-responsive">
-            <table class="table align-middle mb-0">
+            <table class="table align-middle mb-0 table-stack">
                 <thead class="bg-light small text-muted text-uppercase">
                     <tr>
                         <th class="px-4 py-3">Mahasiswa</th>
@@ -204,8 +208,8 @@
                                 <div class="fw-bold text-dark">{{ $mhs->nama }}</div>
                                 <div class="small text-muted">{{ $mhs->nim }}</div>
                             </td>
-                            <td class="px-4">{{ $mhs->kelas ?? '-' }}</td>
-                            <td class="px-4 small">
+                            <td class="px-4 stack-inline" data-label="Kelas">{{ $mhs->kelas ?? '-' }}</td>
+                            <td class="px-4 small" data-label="Status Saat Ini">
                                 @if($pending)
                                     <span class="badge bg-warning-subtle text-warning-emphasis border border-warning rounded-pill">Menunggu review</span>
                                     <div class="text-muted mt-1">{{ $pending->topik->nama_topik ?? '-' }}</div>
@@ -213,7 +217,7 @@
                                     <span class="badge bg-light text-secondary border rounded-pill">Belum mendaftar</span>
                                 @endif
                             </td>
-                            <td class="px-4">
+                            <td class="px-4" data-label="Assign ke Topik">
                                 @if($isPeriodeAktif && $topikTersedia->isNotEmpty())
                                     <form action="{{ route('dosen.prodi.peserta.assign') }}" method="POST" class="d-flex gap-2"
                                           onsubmit="return confirmSubmit(this, { title: 'Assign Mahasiswa?', message: {{ Js::from($mhs->nama . ' akan langsung diterima (APPROVED) di topik yang dipilih. Pengajuan lain yang masih menunggu akan dibatalkan.') }}, confirmText: 'Ya, Assign', confirmClass: 'btn-dark', icon: 'bi-person-check-fill', iconWrapClass: 'bg-success-subtle text-success' })">

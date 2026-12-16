@@ -15,6 +15,10 @@
     /* Inactive State Styling */
     .accordion-inactive { opacity: 0.8; background-color: #f8fafc !important; }
     .accordion-inactive .accordion-button { color: #64748b; }
+    @media (max-width: 575.98px) {
+        .custom-accordion .accordion-button { padding: 1rem; gap: 0.5rem; }
+        .custom-accordion .accordion-button > div { padding-right: 0 !important; }
+    }
 </style>
 
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5 gap-3">
@@ -63,18 +67,18 @@
             <h2 class="accordion-header" id="heading-{{ $topik->topik_id }}">
                 <button class="accordion-button {{ $isOpen ? '' : 'collapsed' }}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ $topik->topik_id }}" aria-expanded="{{ $isOpen ? 'true' : 'false' }}" aria-controls="collapse-{{ $topik->topik_id }}">
                     
-                    <div class="d-flex align-items-center justify-content-between w-100 pe-3">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="bg-white rounded-circle d-flex align-items-center justify-content-center border shadow-sm" style="width: 42px; height: 42px;">
+                    <div class="d-flex align-items-center justify-content-between w-100 pe-3" style="min-width: 0;">
+                        <div class="d-flex align-items-center gap-3" style="min-width: 0;">
+                            <div class="bg-white rounded-circle d-flex align-items-center justify-content-center border shadow-sm flex-shrink-0" style="width: 42px; height: 42px;">
                                 <i class="bi {{ $isAktif ? 'bi-journal-check text-success' : 'bi-archive-fill text-muted' }} fs-5"></i>
                             </div>
                             
-                            <div>
+                            <div style="min-width: 0;">
                                 <h5 class="fw-bold mb-1 {{ $isAktif ? 'text-dark' : 'text-muted' }} m-0" style="line-height: 1.2;">
                                     {{ $topik->nama_topik }}
                                 </h5>
-                                <div class="mt-1 d-flex align-items-center gap-2">
-                                    <span class="badge {{ $isAktif ? 'bg-dark' : 'bg-secondary' }} rounded-pill" style="font-size: 0.65rem;">
+                                <div class="mt-1 d-flex flex-wrap align-items-center gap-1 gap-sm-2">
+                                    <span class="badge {{ $isAktif ? 'bg-dark' : 'bg-secondary' }} rounded-pill text-wrap text-start" style="font-size: 0.65rem;">
                                         Periode: {{ $topik->periode->nama_kode ?? 'Tidak Diketahui' }}
                                     </span>
                                     @if($isAktif) 

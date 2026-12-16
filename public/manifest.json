@@ -1,0 +1,34 @@
+{
+    "id": "./",
+    "name": "Pra-TA Kriya – Telkom University",
+    "short_name": "Pra-TA Kriya",
+    "description": "Portal portofolio, pemilihan topik, dan penetapan dosen pembimbing Pra-Tugas Akhir S1 Kriya.",
+    "lang": "id",
+    "dir": "ltr",
+    "start_url": "./?source=pwa",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#f8fafc",
+    "theme_color": "#0f172a",
+    "categories": ["education", "productivity"],
+    "icons": [
+        { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+        { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ],
+    "shortcuts": [
+        {
+            "name": "Status Pengajuan (Mahasiswa)",
+            "short_name": "Status",
+            "url": "./mahasiswa/status-pengajuan",
+            "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+        },
+        {
+            "name": "Review Pengajuan (Dosen)",
+            "short_name": "Review",
+            "url": "./dosen/review-aplikasi",
+            "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+        }
+    ]
+}

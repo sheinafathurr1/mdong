@@ -76,11 +76,21 @@
     .supervisor-card:hover { border-color: #cbd5e1; transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05); }
     
     .status-badge-custom { padding: 8px 16px; border-radius: 50px; font-weight: 800; font-size: 0.75rem; letter-spacing: 0.5px; display: inline-flex; align-items: center; gap: 6px; }
+
+    /* HP: label timeline mengalir normal (tidak absolut) agar tidak saling tumpuk */
+    @media (max-width: 575.98px) {
+        .timeline-wrapper { padding: 0 !important; margin: 1rem auto 0; }
+        .timeline-step { width: 50%; }
+        .timeline-content h6, .timeline-content p { position: static; transform: none; white-space: normal; }
+        .timeline-content h6 { font-size: 0.9rem; }
+        .timeline-content p { margin: 0; font-size: 0.78rem; }
+        .status-page-title { font-size: 1.75rem !important; }
+    }
 </style>
 
 <div class="mb-5 fade-in-up">
     <span class="badge bg-dark text-white px-3 py-2 rounded-pill fw-bold shadow-sm mb-3" style="font-size: 0.7rem; letter-spacing: 1px;">TRACKING SYSTEM</span>
-    <h2 class="fw-black text-dark mb-2" style="font-size: 2.2rem;">Status Pengajuan</h2>
+    <h2 class="fw-black text-dark mb-2 status-page-title" style="font-size: 2.2rem;">Status Pengajuan</h2>
     <p class="text-muted fs-6" style="max-width: 600px;">Pantau secara *real-time* proses persetujuan portofolio dan penetapan dosen pembimbing Pra-Tugas Akhir Anda.</p>
 </div>
 
@@ -201,7 +211,7 @@
                     </div>
                     
                     @if($status === 'APPROVED')
-                        <div class="d-flex align-items-center gap-4 mb-4">
+                        <div class="d-flex align-items-center gap-3 gap-md-4 mb-4">
                             @if($aplikasi->topik->dosen->visual_path)
                                 <img src="{{ asset('storage/' . $aplikasi->topik->dosen->visual_path) }}" alt="Avatar" class="rounded-4 object-fit-cover border shadow-sm" style="width: 75px; height: 75px;">
                             @else
@@ -210,20 +220,20 @@
                                 </div>
                             @endif
 
-                            <div>
+                            <div style="min-width: 0;">
                                 <h5 class="fw-black text-dark mb-1 text-truncate" style="max-width: 250px;" title="{{ $aplikasi->topik->dosen->nama }}">{{ $aplikasi->topik->dosen->nama }}</h5>
                                 <div class="badge bg-light text-secondary border rounded-pill px-3 py-1 fw-bold">{{ $aplikasi->topik->dosen->kode ?? 'Dosen Prodi Kriya' }}</div>
                             </div>
                         </div>
                     @else
-                        <div class="d-flex align-items-center gap-4 mb-4">
-                            <div class="bg-light text-muted rounded-4 d-flex align-items-center justify-content-center border shadow-sm" style="width: 75px; height: 75px; font-size: 1.8rem;">
+                        <div class="d-flex align-items-center gap-3 gap-md-4 mb-4">
+                            <div class="bg-light text-muted rounded-4 d-flex align-items-center justify-content-center border shadow-sm flex-shrink-0" style="width: 75px; height: 75px; font-size: 1.8rem;">
                                 <i class="bi bi-incognito"></i>
                             </div>
 
-                            <div>
+                            <div style="min-width: 0;">
                                 <h5 class="fw-black text-muted mb-1">Dirahasiakan</h5>
-                                <div class="badge bg-light text-secondary border rounded-pill px-3 py-1 fw-bold">Blind Matching &mdash; identitas dosen disembunyikan sampai disetujui</div>
+                                <div class="badge bg-light text-secondary border rounded-4 px-3 py-1 fw-bold text-wrap text-start lh-base">Blind Matching &mdash; identitas dosen disembunyikan sampai disetujui</div>
                             </div>
                         </div>
                     @endif

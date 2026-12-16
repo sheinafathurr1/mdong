@@ -2,9 +2,11 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Masuk - Pra-TA Kriya</title>
     
+    @include('partials.pwa-head')
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     
@@ -130,6 +132,33 @@
             .brand-panel { width: 100%; padding: 3rem 2rem; border-radius: 24px 24px 0 0; }
             .form-panel { width: 100%; padding: 3rem 2rem; }
         }
+
+        @media (max-width: 575.98px) {
+            body { align-items: flex-start; }
+            .login-wrapper {
+                margin: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+                border-radius: 20px;
+            }
+            .brand-panel { padding: 2rem 1.5rem; border-radius: 20px 20px 0 0; }
+            .brand-panel h1 { font-size: 1.9rem !important; }
+            .brand-panel p { font-size: 1rem !important; }
+            .brand-panel .mt-5 { margin-top: 1.5rem !important; }
+            .form-panel { padding: 2rem 1.25rem; }
+            #role-selection .mb-5 { margin-bottom: 1.5rem !important; }
+            #role-selection .d-grid { gap: 1rem !important; }
+            .role-btn { padding: 1rem; gap: 1rem; border-radius: 16px; }
+            .role-btn h4 { font-size: 1.1rem; }
+            .role-icon-box { width: 48px; height: 48px; font-size: 1.4rem; border-radius: 14px; }
+            .chevron-icon { font-size: 1.2rem; }
+            .role-btn:hover { transform: none; }
+            #role-selection .mt-5 { margin-top: 2rem !important; }
+        }
+
+        .install-link {
+            display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid #e2e8f0; background: #fff;
+            border-radius: 999px; padding: 0.5rem 1rem; font-weight: 700; font-size: 0.85rem; color: #0f172a;
+        }
+        .install-link:hover { background: #f1f5f9; }
     </style>
 </head>
 <body>
@@ -195,6 +224,11 @@
                     <p class="text-muted small fw-medium mb-0">
                         <i class="bi bi-info-circle me-1"></i> Jika Anda mengalami kendala login, silakan hubungi Admin Prodi Kriya.
                     </p>
+                    <div class="mt-3" hidden data-pwa-install>
+                        <button type="button" class="install-link">
+                            <i class="bi bi-phone"></i> Pasang aplikasi di HP
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -325,5 +359,6 @@
         });
     </script>
     
+    @include('partials.pwa-script')
 </body>
 </html>
