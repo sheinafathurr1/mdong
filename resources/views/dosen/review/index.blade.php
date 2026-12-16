@@ -15,9 +15,9 @@
     </div>
 @endif
 
-<ul class="nav nav-pills mb-4 gap-2 border-bottom pb-3" id="reviewTab" role="tablist">
+<ul class="nav nav-pills mb-4 gap-2 border-bottom pb-3 nav-scroll-x" id="reviewTab" role="tablist">
     <li class="nav-item" role="presentation">
-        <button class="nav-link active rounded-pill fw-bold px-4" id="menunggu-tab" data-bs-toggle="tab" data-bs-target="#menunggu" type="button" role="tab">
+        <button class="nav-link active rounded-pill fw-bold px-3 px-sm-4" id="menunggu-tab" data-bs-toggle="tab" data-bs-target="#menunggu" type="button" role="tab">
             Menunggu Review
             @if($menunggu->total() > 0)
                 <span class="badge bg-danger ms-2 rounded-circle">{{ $menunggu->total() }}</span>
@@ -25,7 +25,7 @@
         </button>
     </li>
     <li class="nav-item" role="presentation">
-        <button class="nav-link rounded-pill fw-bold px-4" id="riwayat-tab" data-bs-toggle="tab" data-bs-target="#riwayat" type="button" role="tab">
+        <button class="nav-link rounded-pill fw-bold px-3 px-sm-4" id="riwayat-tab" data-bs-toggle="tab" data-bs-target="#riwayat" type="button" role="tab">
             Riwayat Keputusan
         </button>
     </li>
@@ -81,7 +81,7 @@
     <div class="tab-pane fade" id="riwayat" role="tabpanel">
         <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
             <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
+                <table class="table table-hover align-middle mb-0 table-stack">
                     <thead class="bg-light text-muted small text-uppercase tracking-wide">
                         <tr>
                             <th class="px-4 py-3">Nama Mahasiswa</th>
@@ -98,20 +98,20 @@
                                     <div class="fw-bold text-dark">{{ $app->mahasiswa->nama }}</div>
                                     <div class="small text-muted">{{ $app->mahasiswa->nim }}</div>
                                 </td>
-                                <td class="px-4 py-3 fw-medium text-truncate" style="max-width: 250px;">
+                                <td class="px-4 py-3 fw-medium text-truncate" style="max-width: 250px;" data-label="Topik">
                                     {{ $app->topik->nama_topik }}
                                 </td>
-                                <td class="px-4 py-3 small text-muted">
+                                <td class="px-4 py-3 small text-muted" data-label="Tanggal Review">
                                     {{ \Carbon\Carbon::parse($app->tanggal_response)->format('d M Y, H:i') }}
                                 </td>
-                                <td class="px-4 py-3 text-center">
+                                <td class="px-4 py-3 text-center stack-inline" data-label="Keputusan">
                                     @if($app->status === 'APPROVED')
                                         <span class="badge bg-success-subtle border border-success text-success px-3 py-2 rounded-pill fw-bold">Disetujui</span>
                                     @else
                                         <span class="badge bg-danger-subtle border border-danger text-danger px-3 py-2 rounded-pill fw-bold">Ditolak</span>
                                     @endif
                                 </td>
-                                <td class="px-4 py-3 text-end">
+                                <td class="px-4 py-3 text-end stack-actions">
                                     <a href="{{ route('dosen.review.show', $app->application_id) }}" class="btn btn-sm btn-light border rounded-pill px-3 fw-bold text-nowrap">
                                         <i class="bi bi-eye me-1"></i> Detail
                                     </a>

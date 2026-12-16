@@ -2,8 +2,10 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Lupa Password - Pra-TA Kriya</title>
+
+    @include('partials.pwa-head')
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -42,6 +44,10 @@
         .btn-back { font-weight: 700; color: #64748b; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 2rem; }
         .btn-back:hover { color: #0f172a; }
         .role-toggle .btn { border-radius: 12px; font-weight: 600; }
+
+        @media (max-width: 575.98px) {
+            .auth-card { padding: 2rem 1.25rem !important; margin: 1rem !important; border-radius: 20px !important; }
+        }
     </style>
 </head>
 <body>
@@ -95,5 +101,6 @@
         </form>
     </div>
 
+    @include('partials.pwa-script')
 </body>
 </html>

@@ -54,7 +54,7 @@
     </div>
 
 @elseif(!$topik)
-    <div class="prompt-card p-5 text-center mb-5 d-flex flex-column align-items-center justify-content-center">
+    <div class="prompt-card p-4 p-md-5 text-center mb-5 d-flex flex-column align-items-center justify-content-center">
         <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center mb-4 shadow-sm" style="width: 80px; height: 80px;">
             <i class="bi bi-journal-plus fs-1"></i>
         </div>
@@ -176,7 +176,7 @@
             <div class="p-5 text-center text-muted">Belum ada topik pada periode aktif.</div>
         @else
             <div class="table-responsive">
-                <table class="table align-middle mb-0">
+                <table class="table align-middle mb-0 table-stack">
                     <thead class="bg-light small text-muted text-uppercase">
                         <tr>
                             <th class="px-4 py-3">Topik</th>
@@ -190,14 +190,14 @@
                             @php $persen = $t->limit_bimbingan > 0 ? min(100, $t->jumlah_diterima / $t->limit_bimbingan * 100) : 0; @endphp
                             <tr>
                                 <td class="px-4 fw-bold text-dark">{{ $t->nama_topik }}</td>
-                                <td class="px-4 small">{{ $t->dosen->nama ?? '-' }} <span class="text-muted">({{ $t->dosen->kode ?? '-' }})</span></td>
-                                <td class="px-4">
+                                <td class="px-4 small" data-label="Dosen">{{ $t->dosen->nama ?? '-' }} <span class="text-muted">({{ $t->dosen->kode ?? '-' }})</span></td>
+                                <td class="px-4" data-label="Diterima / Kuota">
                                     <div class="small fw-bold mb-1 {{ $t->jumlah_diterima >= $t->limit_bimbingan ? 'text-danger' : 'text-dark' }}">{{ $t->jumlah_diterima }} / {{ $t->limit_bimbingan }}</div>
                                     <div class="progress rounded-pill" style="height: 6px;">
                                         <div class="progress-bar {{ $persen >= 100 ? 'bg-danger' : 'bg-dark' }}" style="width: {{ $persen }}%;"></div>
                                     </div>
                                 </td>
-                                <td class="px-4 text-center">
+                                <td class="px-4 text-center stack-inline" data-label="Menunggu Review">
                                     @if($t->jumlah_menunggu > 0)
                                         <span class="badge bg-warning text-dark rounded-pill px-3">{{ $t->jumlah_menunggu }}</span>
                                     @else
@@ -210,8 +210,8 @@
                     <tfoot class="bg-light fw-bold">
                         <tr>
                             <td class="px-4" colspan="2">Total</td>
-                            <td class="px-4">{{ $sebaran->sum('jumlah_diterima') }} / {{ $sebaran->sum('limit_bimbingan') }}</td>
-                            <td class="px-4 text-center">{{ $sebaran->sum('jumlah_menunggu') }}</td>
+                            <td class="px-4 stack-inline" data-label="Diterima / Kuota">{{ $sebaran->sum('jumlah_diterima') }} / {{ $sebaran->sum('limit_bimbingan') }}</td>
+                            <td class="px-4 text-center stack-inline" data-label="Menunggu Review">{{ $sebaran->sum('jumlah_menunggu') }}</td>
                         </tr>
                     </tfoot>
                 </table>

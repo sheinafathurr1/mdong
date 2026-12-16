@@ -7,10 +7,29 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+    // Halaman awal (juga start_url aplikasi PWA): arahkan ke dashboard jika sudah login.
+    public function home()
+    {
+        return $this->redirectJikaSudahLogin() ?? redirect()->route('login');
+    }
+
     // 1. Menampilkan Halaman Login
     public function index()
     {
-        return view('auth.login');
+        return $this->redirectJikaSudahLogin() ?? view('auth.login');
+    }
+
+    private function redirectJikaSudahLogin()
+    {
+        if (Auth::guard('mahasiswa')->check()) {
+            return redirect()->route('mahasiswa.dashboard');
+        }
+
+        if (Auth::guard('dosen')->check()) {
+            return redirect()->route('dosen.dashboard');
+        }
+
+        return null;
     }
 
     // 2. Memproses Login

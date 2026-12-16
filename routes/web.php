@@ -28,10 +28,9 @@ use App\Http\Controllers\Prodi\PesertaController;
 |--------------------------------------------------------------------------
 */
 
-// Route Default: Langsung arahkan pengunjung ke halaman login
-Route::get('/', function () {
-    return redirect()->route('login');
-});
+// Route Default: ke dashboard jika sudah login, selain itu ke halaman login.
+// Juga dipakai sebagai start_url aplikasi PWA (public/manifest.json).
+Route::get('/', [AuthController::class, 'home'])->name('home');
 
 // ==========================================
 // AREA AUTENTIKASI

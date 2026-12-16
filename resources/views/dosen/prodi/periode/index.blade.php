@@ -33,6 +33,27 @@
 
     /* Icon Buttons */
     .btn-icon { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border-radius: 10px; transition: all 0.2s; }
+
+    /* HP: header lebih ringkas & tabel periode jadi kartu (grid 2 kolom) */
+    @media (max-width: 575.98px) {
+        .page-header { padding: 1.5rem; border-radius: 20px; margin-bottom: 1.5rem; }
+        .page-header h2 { font-size: 1.6rem !important; }
+        .page-header .btn { width: 100%; }
+        .page-header > div:last-child { width: 100%; }
+
+        .table-modern { border-spacing: 0; margin-top: 0; }
+        .table-modern thead { display: none; }
+        .table-modern, .table-modern tbody { display: block; }
+        .table-modern tbody tr {
+            display: grid; grid-template-columns: 1fr auto; gap: 0.85rem 1rem; align-items: center;
+            padding: 1rem; margin-bottom: 0.85rem; border: 1px solid #f1f5f9; border-radius: 16px;
+        }
+        .table-modern tbody tr:hover { transform: none; }
+        .table-modern tbody td { display: block; padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
+        .table-modern tbody td:first-child { grid-column: 1 / -1; }
+        .table-modern tbody td:nth-child(3) { text-align: right !important; }
+        .table-modern tbody td[colspan] { grid-column: 1 / -1; }
+    }
 </style>
 
 <div class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4">
@@ -243,7 +264,7 @@
     @endif
 
     <div class="table-responsive mt-3">
-        <table class="table align-middle mb-0">
+        <table class="table align-middle mb-0 table-stack">
             <thead class="bg-light small text-muted text-uppercase">
                 <tr>
                     <th class="px-4 py-3">Periode Selesai</th>
@@ -256,9 +277,9 @@
                 @forelse($periodeSelesai as $row)
                     <tr>
                         <td class="px-4 fw-bold">{{ $row['periode']->nama_kode }}</td>
-                        <td class="px-4 small">{{ \Carbon\Carbon::parse($row['periode']->end_date)->format('d M Y') }}</td>
-                        <td class="px-4 small">{{ $row['jumlah'] }} foto &middot; {{ \App\Support\FotoPeriode::formatUkuran($row['ukuran']) }}</td>
-                        <td class="px-4 text-end">
+                        <td class="px-4 small stack-inline" data-label="Berakhir">{{ \Carbon\Carbon::parse($row['periode']->end_date)->format('d M Y') }}</td>
+                        <td class="px-4 small stack-inline" data-label="Foto diterima">{{ $row['jumlah'] }} foto &middot; {{ \App\Support\FotoPeriode::formatUkuran($row['ukuran']) }}</td>
+                        <td class="px-4 text-end stack-actions">
                             @if($row['jumlah'] > 0)
                                 <form action="{{ route('dosen.prodi.periode.bersihkan-foto', $row['periode']->periode_id) }}" method="POST" class="d-inline"
                                       onsubmit="return confirmSubmit(this, { title: 'Bersihkan Foto Periode Ini?', message: {{ Js::from($row['jumlah'] . ' foto proyek mahasiswa periode ' . $row['periode']->nama_kode . ' akan dihapus permanen. Judul, teknik, dan narasi proyek tetap tersimpan.') }}, confirmText: 'Ya, Bersihkan', icon: 'bi-trash3-fill' })">

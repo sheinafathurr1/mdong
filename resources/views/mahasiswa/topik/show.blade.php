@@ -57,18 +57,18 @@
                     </div>
                 @endif
 
-                <div class="row g-4 mb-5 pb-4 border-bottom">
+                <div class="row g-3 g-md-4 mb-5 pb-4 border-bottom">
                     <div class="col-4">
-                        <div class="text-muted small fw-bold text-uppercase mb-2">Total Kuota</div>
-                        <div class="fs-4 fw-bold text-dark">{{ $topik->limit_bimbingan }} Mahasiswa</div>
+                        <div class="text-muted small fw-bold text-uppercase mb-2" style="font-size: 0.7rem;">Total Kuota</div>
+                        <div class="fs-4 fw-bold text-dark lh-sm">{{ $topik->limit_bimbingan }} <span class="d-block d-sm-inline fs-6 fw-semibold opacity-75">Mahasiswa</span></div>
                     </div>
                     <div class="col-4">
-                        <div class="text-muted small fw-bold text-uppercase mb-2">Slot Tersedia</div>
+                        <div class="text-muted small fw-bold text-uppercase mb-2" style="font-size: 0.7rem;">Slot Tersedia</div>
                         @php $sisa = $topik->limit_bimbingan - $topik->limit_applied; @endphp
-                        <div class="fs-4 fw-bold {{ $sisa > 0 ? 'text-success' : 'text-danger' }}">{{ $sisa }} Mahasiswa</div>
+                        <div class="fs-4 fw-bold lh-sm {{ $sisa > 0 ? 'text-success' : 'text-danger' }}">{{ $sisa }} <span class="d-block d-sm-inline fs-6 fw-semibold opacity-75">Mahasiswa</span></div>
                     </div>
                     <div class="col-4">
-                        <div class="text-muted small fw-bold text-uppercase mb-2">Antrean Reservasi</div>
+                        <div class="text-muted small fw-bold text-uppercase mb-2" style="font-size: 0.7rem;">Antrean Reservasi</div>
                         <div class="fs-4 fw-bold {{ $reservasiPenuh ? 'text-danger' : 'text-dark' }}">{{ $topik->reservasi_applied }} / {{ $topik->limit_reservasi }}</div>
                     </div>
                 </div>

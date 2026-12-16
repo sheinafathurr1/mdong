@@ -2,8 +2,10 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Reset Password - Pra-TA Kriya</title>
+
+    @include('partials.pwa-head')
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -39,6 +41,10 @@
         }
         .form-floating > label { color: #94a3b8; font-weight: 600; padding-left: 1.25rem; }
         .btn-submit { padding: 1rem; border-radius: 14px; font-weight: 700; letter-spacing: 0.5px; }
+
+        @media (max-width: 575.98px) {
+            .auth-card { padding: 2rem 1.25rem !important; margin: 1rem !important; border-radius: 20px !important; }
+        }
     </style>
 </head>
 <body>
@@ -86,5 +92,6 @@
         </form>
     </div>
 
+    @include('partials.pwa-script')
 </body>
 </html>
