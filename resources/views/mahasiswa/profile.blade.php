@@ -88,7 +88,7 @@
                         </div>
 
                         <div class="col-md-6 mb-4">
-                            <label for="url_sosmed" class="form-label fw-medium small">Link Portfolio / LinkedIn / Instagram</label>
+                            <label for="url_sosmed" class="form-label fw-medium small">Link Media Sosial / LinkedIn (Opsional)</label>
                             <input type="url" class="form-control" id="url_sosmed" name="url_sosmed" value="{{ old('url_sosmed', $user->url_sosmed) }}" placeholder="https://...">
                             @error('url_sosmed') <small class="text-danger">{{ $message }}</small> @enderror
                         </div>

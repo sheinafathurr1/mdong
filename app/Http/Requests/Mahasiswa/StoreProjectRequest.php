@@ -29,17 +29,20 @@ class StoreProjectRequest extends FormRequest
             'material.*'    => ['nullable', Rule::in(Project::MATERIAL_OPTIONS)],
             'narasi'        => 'required|array',
             'narasi.*'      => 'required|string',
-            'thumbnail'     => 'nullable|array',
-            'thumbnail.*'   => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            // Galeri foto per proyek: photos[<index baris>][]
+            'photos'        => 'nullable|array',
+            'photos.*'      => 'nullable|array|max:' . Project::MAX_FOTO,
+            'photos.*.*'    => 'image|mimes:jpg,jpeg,png,webp|max:5120',
         ];
     }
 
     public function messages(): array
     {
         return [
-            'thumbnail.*.image' => 'Thumbnail proyek harus berupa gambar.',
-            'thumbnail.*.mimes' => 'Thumbnail proyek harus berformat JPG, PNG, atau WEBP.',
-            'thumbnail.*.max' => 'Ukuran thumbnail proyek maksimal 2 MB.',
+            'photos.*.max' => 'Maksimal ' . Project::MAX_FOTO . ' foto per proyek.',
+            'photos.*.*.image' => 'Foto proyek harus berupa gambar.',
+            'photos.*.*.mimes' => 'Foto proyek harus berformat JPG, PNG, atau WEBP.',
+            'photos.*.*.max' => 'Ukuran setiap foto proyek maksimal 5 MB.',
         ];
     }
 }

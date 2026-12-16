@@ -11,6 +11,8 @@ use Illuminate\Support\Str;
 use App\Http\Requests\Dosen\StoreTopikInterestRequest;
 use App\Models\TopikInterest;
 use App\Models\Periode;
+use App\Models\Project;
+use Illuminate\Validation\Rule;
 use App\Support\RichText;
 
 class TopikInterestController extends Controller
@@ -91,6 +93,8 @@ class TopikInterestController extends Controller
             'nama_topik' => $request->nama_topik,
             'deskripsi' => $request->deskripsi,
             'requirement' => $request->requirement,
+            'teknik' => $this->urutkanPilihan($request->input('teknik', []), Project::TEKNIK_OPTIONS),
+            'metode' => $this->urutkanPilihan($request->input('metode', []), Project::SKILL_SET_OPTIONS),
             'file_presentasi' => $request->hasFile('file_presentasi') ? $this->simpanFilePresentasi($request->file('file_presentasi')) : null,
             'limit_bimbingan' => $request->limit_bimbingan,
             'limit_applied' => 0,
@@ -144,6 +148,10 @@ class TopikInterestController extends Controller
             'nama_topik' => 'required|string|max:255',
             'deskripsi' => 'required|string|max:20000',
             'requirement' => 'nullable|string|max:20000',
+            'teknik' => 'nullable|array',
+            'teknik.*' => ['distinct', Rule::in(Project::TEKNIK_OPTIONS)],
+            'metode' => 'nullable|array',
+            'metode.*' => ['distinct', Rule::in(Project::SKILL_SET_OPTIONS)],
             'limit_bimbingan' => 'required|integer|min:' . max(1, $topik->limit_applied),
             'file_presentasi' => 'nullable|file|extensions:pdf,ppt,pptx|max:10240',
             'hapus_file_presentasi' => 'nullable|boolean',
@@ -155,6 +163,8 @@ class TopikInterestController extends Controller
         ]);
 
         $data = $request->only(['nama_topik', 'deskripsi', 'requirement', 'limit_bimbingan']);
+        $data['teknik'] = $this->urutkanPilihan($request->input('teknik', []), Project::TEKNIK_OPTIONS);
+        $data['metode'] = $this->urutkanPilihan($request->input('metode', []), Project::SKILL_SET_OPTIONS);
 
         // Ganti atau hapus file slide presentasi
         if ($request->hasFile('file_presentasi') || $request->boolean('hapus_file_presentasi')) {
@@ -180,5 +190,13 @@ class TopikInterestController extends Controller
         $ext = strtolower($file->getClientOriginalExtension());
 
         return $file->storeAs('topik-presentasi', Str::random(40) . '.' . $ext, 'public');
+    }
+
+    // Simpan pilihan teknik/skill set mengikuti urutan daftar baku (null kalau kosong)
+    private function urutkanPilihan(array $dipilih, array $semuaOpsi): ?array
+    {
+        $hasil = array_values(array_intersect($semuaOpsi, $dipilih));
+
+        return $hasil ?: null;
     }
 }

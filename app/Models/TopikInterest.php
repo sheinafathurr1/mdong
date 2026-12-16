@@ -9,7 +9,13 @@ class TopikInterest extends Model
 {
     protected $table = 'topik_interest';
     protected $primaryKey = 'topik_id';
-    protected $fillable = ['dosen_id', 'periode_id', 'nama_topik', 'deskripsi', 'requirement', 'file_presentasi', 'limit_bimbingan', 'limit_applied', 'reservasi_applied'];
+    protected $fillable = ['dosen_id', 'periode_id', 'nama_topik', 'deskripsi', 'requirement', 'teknik', 'metode', 'file_presentasi', 'limit_bimbingan', 'limit_applied', 'reservasi_applied'];
+
+    // Teknik & metode/skill set bisa lebih dari satu (pilihan dari Project::TEKNIK_OPTIONS & SKILL_SET_OPTIONS)
+    protected $casts = [
+        'teknik' => 'array',
+        'metode' => 'array',
+    ];
 
     // Kuota reservasi (antrean) = 2x kuota bimbingan asli, untuk menampung
     // lebih banyak pendaftar daripada slot bimbingan sebenarnya.

@@ -216,6 +216,72 @@
     {{ $periodes->links('pagination::bootstrap-5') }}
 </div>
 
+{{-- ============ PENYIMPANAN FOTO ============ --}}
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden mt-4 mb-5">
+    <div class="p-4 p-md-5 pb-md-4 border-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <h5 class="fw-bold text-dark mb-1"><i class="bi bi-hdd-stack me-2"></i>Penyimpanan File Upload</h5>
+            <p class="text-muted small mb-0">Foto otomatis dikompres saat diupload. Setelah periode selesai, foto proyek mahasiswa yang sudah diterima bisa dibersihkan untuk menghemat ruang &mdash; data proyeknya tetap tersimpan.</p>
+        </div>
+        <div class="text-md-end">
+            <div class="small text-muted fw-bold text-uppercase">Total terpakai</div>
+            <div class="fs-3 fw-bold text-dark">{{ \App\Support\FotoPeriode::formatUkuran($penyimpanan['total']) }}</div>
+        </div>
+    </div>
+
+    @if($penyimpanan['folder'])
+        <div class="px-4 px-md-5 pt-3 d-flex flex-wrap gap-2">
+            @php
+                $labelFolder = ['foto-proyek' => 'Foto proyek', 'thumbnail-proyek' => 'Foto proyek (lama)', 'profil-mahasiswa' => 'Foto profil mahasiswa', 'profil-dosen' => 'Foto profil dosen', 'topik-presentasi' => 'Slide topik'];
+            @endphp
+            @foreach($penyimpanan['folder'] as $folder => $ukuran)
+                <span class="badge bg-light text-dark border rounded-pill fw-medium px-3 py-2">
+                    {{ $labelFolder[$folder] ?? $folder }}: {{ \App\Support\FotoPeriode::formatUkuran($ukuran) }}
+                </span>
+            @endforeach
+        </div>
+    @endif
+
+    <div class="table-responsive mt-3">
+        <table class="table align-middle mb-0">
+            <thead class="bg-light small text-muted text-uppercase">
+                <tr>
+                    <th class="px-4 py-3">Periode Selesai</th>
+                    <th class="px-4 py-3">Berakhir</th>
+                    <th class="px-4 py-3">Foto Proyek Mahasiswa Diterima</th>
+                    <th class="px-4 py-3 text-end">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($periodeSelesai as $row)
+                    <tr>
+                        <td class="px-4 fw-bold">{{ $row['periode']->nama_kode }}</td>
+                        <td class="px-4 small">{{ \Carbon\Carbon::parse($row['periode']->end_date)->format('d M Y') }}</td>
+                        <td class="px-4 small">{{ $row['jumlah'] }} foto &middot; {{ \App\Support\FotoPeriode::formatUkuran($row['ukuran']) }}</td>
+                        <td class="px-4 text-end">
+                            @if($row['jumlah'] > 0)
+                                <form action="{{ route('dosen.prodi.periode.bersihkan-foto', $row['periode']->periode_id) }}" method="POST" class="d-inline"
+                                      onsubmit="return confirmSubmit(this, { title: 'Bersihkan Foto Periode Ini?', message: {{ Js::from($row['jumlah'] . ' foto proyek mahasiswa periode ' . $row['periode']->nama_kode . ' akan dihapus permanen. Judul, teknik, dan narasi proyek tetap tersimpan.') }}, confirmText: 'Ya, Bersihkan', icon: 'bi-trash3-fill' })">
+                                    @csrf
+                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold">
+                                        <i class="bi bi-trash3 me-1"></i> Bersihkan Foto
+                                    </button>
+                                </form>
+                            @else
+                                <span class="small text-muted fst-italic">Sudah bersih</span>
+                            @endif
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted small">Belum ada periode yang sudah berakhir.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
+
 <div class="modal fade" id="modalTambahPeriode" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">

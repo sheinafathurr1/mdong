@@ -78,15 +78,6 @@
                             <a href="{{ route('dosen.review.show', $app->application_id) }}" class="btn btn-sm btn-dark rounded-pill fw-bold flex-fill">
                                 <i class="bi bi-person-vcard me-1"></i> Profil & Karya
                             </a>
-                            @if($app->mahasiswa->url_sosmed)
-                                <a href="{{ $app->mahasiswa->url_sosmed }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark rounded-pill fw-bold flex-fill">
-                                    <i class="bi bi-link-45deg me-1"></i> Link Portofolio
-                                </a>
-                            @else
-                                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill fw-bold flex-fill" disabled title="Mahasiswa belum menambahkan link portofolio">
-                                    <i class="bi bi-link-45deg me-1"></i> Belum Ada Link
-                                </button>
-                            @endif
                         </div>
 
                     </div>

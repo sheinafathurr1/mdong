@@ -57,6 +57,8 @@
                         <textarea class="form-control bg-light border-0" name="requirement" rows="3" data-rich-text>{{ old('requirement', $topik->requirement) }}</textarea>
                     </div>
 
+                    @include('dosen.topik._pilihan-teknik', ['teknikTerpilih' => old('teknik', $topik->teknik ?? []), 'metodeTerpilih' => old('metode', $topik->metode ?? [])])
+
                     <div class="mb-4">
                         <label class="form-label fw-bold text-muted small text-uppercase tracking-wide">Slide Presentasi Topik (Opsional)</label>
                         @if($topik->file_presentasi)

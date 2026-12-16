@@ -99,6 +99,7 @@
                             
                             
                             <h5 class="fw-bold text-dark mb-3" style="line-height: 1.4;">{{ $topik->nama_topik }}</h5>
+                            @include('partials.topik-tags', ['topik' => $topik, 'ringkas' => true])
                             <p class="text-muted small mb-4 text-truncate-3" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.6;">
                                 {{ $topik->deskripsi_plain }}
                             </p>

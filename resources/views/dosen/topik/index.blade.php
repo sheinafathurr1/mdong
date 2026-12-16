@@ -116,6 +116,10 @@
                             </div>
 
                             <div class="mb-4">
+                                @include('partials.topik-tags', ['topik' => $topik])
+                            </div>
+
+                            <div class="mb-4">
                                 <h6 class="text-muted fw-bold text-uppercase tracking-wide small mb-2"><i class="bi bi-file-earmark-slides me-1"></i> Slide Presentasi</h6>
                                 @if($topik->file_presentasi)
                                     <a href="{{ asset('storage/' . $topik->file_presentasi) }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark rounded-pill px-3 fw-bold">

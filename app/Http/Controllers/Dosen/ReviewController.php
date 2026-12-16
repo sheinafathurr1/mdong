@@ -39,7 +39,7 @@ class ReviewController extends Controller
     // 2. Menampilkan Detail Portofolio Mahasiswa
     public function show($id)
     {
-        $application = Application::with(['mahasiswa.projects', 'topik'])->findOrFail($id);
+        $application = Application::with(['mahasiswa.projects.photos', 'topik'])->findOrFail($id);
 
         // Keamanan: Pastikan aplikasi ini melamar ke topik milik dosen yang sedang login
         abort_unless(Auth::guard('dosen')->user()->can('review', $application), 403, 'Anda tidak memiliki akses ke aplikasi ini.');

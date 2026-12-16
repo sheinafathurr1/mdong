@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests\Dosen;
 
+use App\Models\Project;
 use App\Support\RichText;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreTopikInterestRequest extends FormRequest
 {
@@ -29,6 +31,10 @@ class StoreTopikInterestRequest extends FormRequest
             'nama_topik' => 'required|string|max:255',
             'deskripsi' => 'required|string|max:20000',
             'requirement' => 'nullable|string|max:20000',
+            'teknik' => 'nullable|array',
+            'teknik.*' => ['distinct', Rule::in(Project::TEKNIK_OPTIONS)],
+            'metode' => 'nullable|array',
+            'metode.*' => ['distinct', Rule::in(Project::SKILL_SET_OPTIONS)],
             'limit_bimbingan' => 'required|integer|min:1',
             'file_presentasi' => 'nullable|file|extensions:pdf,ppt,pptx|max:10240',
         ];

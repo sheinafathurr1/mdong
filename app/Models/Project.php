@@ -55,12 +55,23 @@ class Project extends Model
         'metode', // Skill Set
         'material',
         'narasi',
-        'thumbnail_path', // Foto thumbnail proyek (opsional)
     ];
+
+    // Maksimal jumlah foto per proyek
+    const MAX_FOTO = 5;
+
+    // Folder penyimpanan foto proyek di disk public
+    const FOLDER_FOTO = 'foto-proyek';
 
     // Relasi balik ke Mahasiswa
     public function mahasiswa()
     {
         return $this->belongsTo(Mahasiswa::class, 'mahasiswa_id', 'mahasiswa_id');
+    }
+
+    // Galeri foto proyek, foto pertama = sampul di kartu portofolio
+    public function photos()
+    {
+        return $this->hasMany(ProjectPhoto::class, 'project_id', 'project_id')->orderBy('urutan')->orderBy('photo_id');
     }
 }

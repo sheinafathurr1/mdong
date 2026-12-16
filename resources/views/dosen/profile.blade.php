@@ -47,8 +47,8 @@
                         <span class="fw-medium text-dark">{{ $user->program_studi }}</span>
                     </div>
                     <div class="mb-2">
-                        <small class="text-muted fw-bold d-block text-uppercase" style="font-size: 0.7rem;">NIP</small>
-                        <span class="fw-medium text-dark">{{ $user->nip ?? '-' }}</span>
+                        <small class="text-muted fw-bold d-block text-uppercase" style="font-size: 0.7rem;">Username</small>
+                        <span class="fw-medium text-dark">{{ $user->username }}</span>
                     </div>
                     <div>
                         <small class="text-muted fw-bold d-block text-uppercase" style="font-size: 0.7rem;">Status</small>
@@ -56,29 +56,45 @@
                     </div>
                 </div>
                 <div class="small text-muted">
-                    <i class="bi bi-info-circle me-1"></i> Data akademik terhubung dengan sistem kampus dan tidak dapat diubah secara manual.
+                    <i class="bi bi-info-circle me-1"></i> Program studi & username diatur oleh Admin Prodi.
                 </div>
             </div>
         </div>
     </div>
 
     <div class="col-lg-8">
-        <div class="card border border-light-subtle shadow-sm rounded-4 h-100">
+        <div class="card border border-light-subtle shadow-sm rounded-4 mb-4">
             <div class="card-body p-4 p-md-5">
-                <h5 class="fw-bold mb-4">Informasi Kontak & Grup Bimbingan</h5>
+                <h5 class="fw-bold mb-4">Data Diri, Kontak & Grup Bimbingan</h5>
 
                 <form action="{{ route('dosen.profile.update') }}" method="POST">
                     @csrf
                     @method('PUT')
 
                     <div class="row g-3">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label fw-medium text-muted small">Email Kampus</label>
-                            <input type="email" class="form-control bg-light border-0" value="{{ $user->email }}" readonly>
+                        <div class="col-12 mb-2">
+                            <label for="nama" class="form-label fw-medium small">Nama Lengkap & Gelar <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nama" name="nama" value="{{ old('nama', $user->nama) }}" placeholder="Contoh: Dr. Rina Kusuma, M.Sn." required>
+                            @error('nama') <small class="text-danger">{{ $message }}</small> @enderror
                         </div>
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label fw-medium text-muted small">Username</label>
-                            <input type="text" class="form-control bg-light border-0" value="{{ $user->username }}" readonly>
+
+                        <div class="col-md-6 mb-2">
+                            <label for="email" class="form-label fw-medium small">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" name="email" value="{{ old('email', $user->email) }}" required>
+                            @error('email') <small class="text-danger">{{ $message }}</small> @enderror
+                            <div class="form-text small text-muted">Dipakai untuk link reset password.</div>
+                        </div>
+
+                        <div class="col-md-3 mb-2">
+                            <label for="kode" class="form-label fw-medium small">Kode Dosen <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control text-uppercase" id="kode" name="kode" value="{{ old('kode', $user->kode) }}" maxlength="10" required>
+                            @error('kode') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+
+                        <div class="col-md-3 mb-2">
+                            <label for="nip" class="form-label fw-medium small">NIP</label>
+                            <input type="text" class="form-control" id="nip" name="nip" value="{{ old('nip', $user->nip) }}" maxlength="30">
+                            @error('nip') <small class="text-danger">{{ $message }}</small> @enderror
                         </div>
 
                         <div class="col-md-6 mb-3">
@@ -100,6 +116,41 @@
                     <div class="d-flex justify-content-end border-top pt-4 mt-2">
                         <button type="submit" class="btn btn-dark px-4 py-2 fw-medium rounded-3">
                             <i class="bi bi-save me-2"></i> Simpan Perubahan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border border-light-subtle shadow-sm rounded-4">
+            <div class="card-body p-4 p-md-5">
+                <h5 class="fw-bold mb-4"><i class="bi bi-shield-lock me-2"></i>Ganti Password</h5>
+
+                <form action="{{ route('dosen.profile.password') }}" method="POST">
+                    @csrf
+                    @method('PUT')
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="password_lama" class="form-label fw-medium small">Password Lama</label>
+                            <input type="password" class="form-control" id="password_lama" name="password_lama" autocomplete="current-password" required>
+                            @error('password_lama') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+                        <div class="col-md-4">
+                            <label for="password" class="form-label fw-medium small">Password Baru</label>
+                            <input type="password" class="form-control" id="password" name="password" minlength="8" autocomplete="new-password" required>
+                            @error('password') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+                        <div class="col-md-4">
+                            <label for="password_confirmation" class="form-label fw-medium small">Ulangi Password Baru</label>
+                            <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" minlength="8" autocomplete="new-password" required>
+                        </div>
+                    </div>
+                    <div class="form-text small text-muted mt-2">Minimal 8 karakter.</div>
+
+                    <div class="d-flex justify-content-end border-top pt-4 mt-3">
+                        <button type="submit" class="btn btn-outline-dark px-4 py-2 fw-medium rounded-3">
+                            <i class="bi bi-key me-2"></i> Ganti Password
                         </button>
                     </div>
                 </form>
