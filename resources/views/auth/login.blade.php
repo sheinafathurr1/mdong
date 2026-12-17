@@ -219,6 +219,12 @@
                         <i class="bi bi-chevron-right chevron-icon"></i>
                     </button>
                 </div>
+
+                @if(config('prata.registrasi_mahasiswa'))
+                    <p class="text-center text-muted small fw-medium mt-4 mb-0">
+                        Mahasiswa belum punya akun? <a href="{{ route('register') }}" class="fw-bold text-dark">Daftar di sini</a>
+                    </p>
+                @endif
                 
                 <div class="text-center mt-5 pt-3 border-top">
                     <p class="text-muted small fw-medium mb-0">
@@ -270,6 +276,12 @@
                         </button>
                     </div>
                 </form>
+
+                @if(config('prata.registrasi_mahasiswa'))
+                    <p class="text-center text-muted small fw-medium mt-4 mb-0">
+                        Belum punya akun? <a href="{{ route('register') }}" class="fw-bold text-dark">Daftar akun mahasiswa</a>
+                    </p>
+                @endif
             </div>
 
 

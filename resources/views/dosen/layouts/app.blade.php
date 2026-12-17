@@ -76,6 +76,11 @@
                                 <i class="bi bi-diagram-3-fill"></i> Kelola Peserta
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a href="{{ route('dosen.prodi.mahasiswa.index') }}" class="nav-link {{ request()->routeIs('dosen.prodi.mahasiswa.*') ? 'active' : '' }}">
+                                <i class="bi bi-person-vcard-fill"></i> Akun Mahasiswa
+                            </a>
+                        </li>
                     @endif
                 </ul>
             </div>
