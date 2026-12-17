@@ -30,6 +30,13 @@
     .status-rejected .icon-bg { background-color: rgba(239, 68, 68, 0.2); color: #dc2626; }
 </style>
 
+@if(session('success'))
+    <div class="alert alert-success bg-success-subtle border-0 rounded-4 p-3 mb-4 d-flex align-items-start gap-2 text-success-emphasis fw-medium" role="status">
+        <i class="bi bi-check-circle-fill mt-1"></i>
+        <div>{{ session('success') }}</div>
+    </div>
+@endif
+
 <div class="welcome-banner p-4 p-md-5 mb-4 mb-xl-5">
     <div class="row align-items-center position-relative" style="z-index: 2;">
         <div class="col-md-8">
