@@ -54,4 +54,27 @@ class ProfileController extends Controller
 
         return back()->with('success', 'Profil berhasil diperbarui!');
     }
+
+    // Ganti password sendiri (misalnya setelah password direset oleh Admin Prodi)
+    public function updatePassword(Request $request)
+    {
+        $request->validate([
+            'password_lama' => 'required|current_password:mahasiswa',
+            'password' => 'required|string|min:8|max:72|confirmed|different:password_lama',
+        ], [
+            'password_lama.required' => 'Password lama wajib diisi.',
+            'password_lama.current_password' => 'Password lama tidak sesuai.',
+            'password.required' => 'Password baru wajib diisi.',
+            'password.min' => 'Password baru minimal 8 karakter.',
+            'password.max' => 'Password baru maksimal 72 karakter.',
+            'password.confirmed' => 'Konfirmasi password baru tidak sama.',
+            'password.different' => 'Password baru harus berbeda dari password lama.',
+        ]);
+
+        $user = Auth::guard('mahasiswa')->user();
+        $user->password = $request->password; // dihash otomatis lewat mutator model
+        $user->save();
+
+        return back()->with('success', 'Password berhasil diganti.');
+    }
 }

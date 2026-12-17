@@ -56,14 +56,14 @@
                     </div>
                 </div>
                 <div class="small text-muted">
-                    <i class="bi bi-info-circle me-1"></i> Data akademik terhubung dengan sistem kampus dan tidak dapat diubah secara manual.
+                    <i class="bi bi-info-circle me-1"></i> Nama, NIM, kelas, angkatan, email, dan username hanya dapat diubah oleh Admin Prodi. Hubungi admin jika ada data yang salah.
                 </div>
             </div>
         </div>
     </div>
 
     <div class="col-lg-8">
-        <div class="card border border-light-subtle shadow-sm rounded-4 h-100">
+        <div class="card border border-light-subtle shadow-sm rounded-4 mb-4">
             <div class="card-body p-4 p-md-5">
                 <h5 class="fw-bold mb-4">Informasi Kontak & Sosial</h5>
                 
@@ -97,6 +97,41 @@
                     <div class="d-flex justify-content-end border-top pt-4 mt-2">
                         <button type="submit" class="btn btn-dark px-4 py-2 fw-medium rounded-3">
                             <i class="bi bi-save me-2"></i> Simpan Perubahan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border border-light-subtle shadow-sm rounded-4" id="ganti-password">
+            <div class="card-body p-4 p-md-5">
+                <h5 class="fw-bold mb-4"><i class="bi bi-shield-lock me-2"></i>Ganti Password</h5>
+
+                <form action="{{ route('mahasiswa.profile.password') }}" method="POST">
+                    @csrf
+                    @method('PUT')
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="password_lama" class="form-label fw-medium small">Password Lama</label>
+                            <input type="password" class="form-control" id="password_lama" name="password_lama" autocomplete="current-password" required>
+                            @error('password_lama') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+                        <div class="col-md-4">
+                            <label for="password" class="form-label fw-medium small">Password Baru</label>
+                            <input type="password" class="form-control" id="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                            @error('password') <small class="text-danger">{{ $message }}</small> @enderror
+                        </div>
+                        <div class="col-md-4">
+                            <label for="password_confirmation" class="form-label fw-medium small">Ulangi Password Baru</label>
+                            <input type="password" class="form-control" id="password_confirmation" name="password_confirmation" minlength="8" maxlength="72" autocomplete="new-password" required>
+                        </div>
+                    </div>
+                    <div class="form-text small text-muted mt-2">Minimal 8 karakter. Jika password Anda baru direset oleh Admin Prodi, segera ganti di sini.</div>
+
+                    <div class="d-flex justify-content-end border-top pt-4 mt-3">
+                        <button type="submit" class="btn btn-outline-dark px-4 py-2 fw-medium rounded-3">
+                            <i class="bi bi-key me-2"></i> Ganti Password
                         </button>
                     </div>
                 </form>

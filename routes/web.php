@@ -22,6 +22,7 @@ use App\Http\Controllers\Dosen\ProfileController as DosenProfileController;
 //Import Controller Prodi
 use App\Http\Controllers\Prodi\PeriodeController;
 use App\Http\Controllers\Prodi\PesertaController;
+use App\Http\Controllers\Prodi\MahasiswaController as ProdiMahasiswaController;
 
 /*
 |--------------------------------------------------------------------------
@@ -64,6 +65,7 @@ Route::middleware(['role:mahasiswa'])
         // Route Profil Mahasiswa
         Route::get('/profil', [ProfileController::class, 'index'])->name('profile.index');
         Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
+        Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 
         // Route Portofolio Proyek
         Route::get('/portofolio', [ProjectController::class, 'index'])->name('project.index');
@@ -137,6 +139,13 @@ Route::middleware(['role:dosen'])
                 Route::get('/peserta/export', [PesertaController::class, 'export'])->name('peserta.export');
                 Route::post('/peserta/assign', [PesertaController::class, 'assign'])->name('peserta.assign');
                 Route::delete('/peserta/{id}', [PesertaController::class, 'destroy'])->name('peserta.destroy');
+
+                // Kelola akun mahasiswa (edit data, reset password, hapus akun)
+                Route::get('/mahasiswa', [ProdiMahasiswaController::class, 'index'])->name('mahasiswa.index');
+                Route::get('/mahasiswa/{id}/edit', [ProdiMahasiswaController::class, 'edit'])->name('mahasiswa.edit');
+                Route::put('/mahasiswa/{id}', [ProdiMahasiswaController::class, 'update'])->name('mahasiswa.update');
+                Route::put('/mahasiswa/{id}/password', [ProdiMahasiswaController::class, 'resetPassword'])->name('mahasiswa.password');
+                Route::delete('/mahasiswa/{id}', [ProdiMahasiswaController::class, 'destroy'])->name('mahasiswa.destroy');
 
         });
 
