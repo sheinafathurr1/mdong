@@ -14,9 +14,9 @@ class Project extends Model
 
     // Daftar pilihan dropdown, mengikuti Matrix Aplikasi Pra-TA
     const TEKNIK_OPTIONS = [
-        'REKATRAKIT UMUM',
-        'REKATRAKIT UMUM - WOVEN',
-        'REKATRAKIT UMUM - NON WOVEN',
+        'REKARAKIT UMUM',
+        'REKARAKIT UMUM - WOVEN',
+        'REKARAKIT UMUM - NON WOVEN',
         'REKALATAR UMUM',
         'REKALATAR - BATIK',
         'REKALATAR - PEWARNA ALAM',
@@ -32,10 +32,10 @@ class Project extends Model
         'KAJIAN LIFESTYLE / GAYA HIDUP',
         'KAJIAN SUSTAINABLE FASHION',
         'KAJIAN TREND FASHION',
-        'KAJIAN BATIK',
+        'KAJIAN WASTRA',
         'KAJIAN LOCAL BRAND',
         'JAHIT & POLA DASAR',
-        'ADOBE ILLUSTRATOR',
+        'DIGITAL GRAPHIC DESIGN',
         'CLO 3D',
         'BUSINESS MODEL CANVAS',
         'KOLABORASI KOMUNITAS / MITRA UMKM',

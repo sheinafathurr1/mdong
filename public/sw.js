@@ -1,5 +1,5 @@
 /*
- * Service worker Pra-TA Kriya.
+ * Service worker SIHIR KRIYA.
  *
  * Prinsip:
  * - Halaman (HTML) SELALU diambil dari jaringan karena berisi data login & token CSRF.
@@ -10,10 +10,10 @@
  *
  * Naikkan VERSION setiap kali isi PRECACHE atau logika di file ini berubah.
  */
-const VERSION = 'v1';
-const STATIC_CACHE = `prata-static-${VERSION}`;
-const RUNTIME_CACHE = `prata-runtime-${VERSION}`;
-const IMAGE_CACHE = `prata-images-${VERSION}`;
+const VERSION = 'v3';
+const STATIC_CACHE = `sihir-static-${VERSION}`;
+const RUNTIME_CACHE = `sihir-runtime-${VERSION}`;
+const IMAGE_CACHE = `sihir-images-${VERSION}`;
 const MAX_IMAGES = 80;
 
 const BASE = new URL(self.registration.scope).pathname; // biasanya "/"
@@ -24,6 +24,9 @@ const PRECACHE = [
     `${BASE}icons/icon-192.png`,
     `${BASE}icons/icon-512.png`,
     `${BASE}icons/favicon-32.png`,
+    `${BASE}brand/sihir-kriya-putih.webp`,
+    `${BASE}fonts/onest-var.woff2`,
+    `${BASE}fonts/bricolage-sihir.woff2`,
 ];
 
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
@@ -43,7 +46,8 @@ self.addEventListener('activate', (event) => {
         const keep = [STATIC_CACHE, RUNTIME_CACHE, IMAGE_CACHE];
         const names = await caches.keys();
         await Promise.all(
-            names.filter((name) => name.startsWith('prata-') && !keep.includes(name))
+            // Hapus cache versi lama, termasuk cache dari nama lama aplikasi (prata-*).
+            names.filter((name) => (name.startsWith('sihir-') || name.startsWith('prata-')) && !keep.includes(name))
                 .map((name) => caches.delete(name))
         );
         if (self.registration.navigationPreload) {

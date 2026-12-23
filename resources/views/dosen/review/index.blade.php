@@ -1,144 +1,125 @@
 @extends('dosen.layouts.app')
 
-@section('title', 'Review Aplikasi Mahasiswa')
+@section('title', 'Review Pengajuan')
+
+@push('styles')
+<style>
+    .antrean { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+    .antrean li a { display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 1.1rem 1.25rem; color: inherit; text-decoration: none; transition: border-color 0.15s ease, background-color 0.15s ease; }
+    .antrean li a:hover { border-color: var(--border-strong); background: #fffefa; }
+    .antrean li a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+    .antrean .segel-kecil { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--lav-soft); color: var(--lav-ink); font-family: var(--font-display); font-size: 1.2rem; }
+    .antrean h3 { font-size: 1.05rem; margin: 0 0 0.15rem; font-family: var(--font-sans); font-weight: 750; }
+    @media (max-width: 575.98px) {
+        .antrean li a { grid-template-columns: auto 1fr; }
+        .antrean .tindakan { grid-column: 1 / -1; }
+    }
+</style>
+@endpush
 
 @section('content')
-<div class="mb-5">
-    <h2 class="fw-extrabold text-dark mb-1">Review Aplikasi Masuk</h2>
-    <p class="text-muted">Tinjau portofolio mahasiswa yang mendaftar ke topik Anda dan tentukan keputusan bimbingan.</p>
-</div>
+<header class="page-header">
+    <span class="eyebrow mb-2">Dosen pembimbing</span>
+    <h1>Review pengajuan</h1>
+    <p>Baca portofolio mahasiswa yang mengajukan diri ke topikmu, lalu putuskan: terima atau tolak.</p>
+</header>
 
 @if(session('success'))
-    <div class="alert alert-dark bg-dark text-white border-0 p-3 rounded-4 mb-4 shadow-sm d-flex align-items-center">
-        <i class="bi bi-check-circle-fill fs-4 me-3 text-success"></i>
-        <div>{{ session('success') }}</div>
-    </div>
+    <div class="alert alert-success mb-4 d-flex gap-2 align-items-start" role="status"><i class="bi bi-check-circle mt-1"></i><div>{{ session('success') }}</div></div>
 @endif
 
-<ul class="nav nav-pills mb-4 gap-2 border-bottom pb-3 nav-scroll-x" id="reviewTab" role="tablist">
+<ul class="nav nav-pills mb-4 gap-2 nav-scroll-x" id="reviewTab" role="tablist">
     <li class="nav-item" role="presentation">
-        <button class="nav-link active rounded-pill fw-bold px-3 px-sm-4" id="menunggu-tab" data-bs-toggle="tab" data-bs-target="#menunggu" type="button" role="tab">
-            Menunggu Review
+        <button class="nav-link active" id="menunggu-tab" data-bs-toggle="tab" data-bs-target="#menunggu" type="button" role="tab" aria-controls="menunggu" aria-selected="true">
+            Menunggu review
             @if($menunggu->total() > 0)
-                <span class="badge bg-danger ms-2 rounded-circle">{{ $menunggu->total() }}</span>
+                <span class="chip chip-pink ms-1 py-0">{{ $menunggu->total() }}</span>
             @endif
         </button>
     </li>
     <li class="nav-item" role="presentation">
-        <button class="nav-link rounded-pill fw-bold px-3 px-sm-4" id="riwayat-tab" data-bs-toggle="tab" data-bs-target="#riwayat" type="button" role="tab">
-            Riwayat Keputusan
+        <button class="nav-link" id="riwayat-tab" data-bs-toggle="tab" data-bs-target="#riwayat" type="button" role="tab" aria-controls="riwayat" aria-selected="false">
+            Riwayat keputusan
         </button>
     </li>
 </ul>
 
 <div class="tab-content" id="reviewTabContent">
-    
-    <div class="tab-pane fade show active" id="menunggu" role="tabpanel">
+    <div class="tab-pane fade show active" id="menunggu" role="tabpanel" aria-labelledby="menunggu-tab">
         @if($menunggu->isEmpty())
-            <div class="card border-0 shadow-sm rounded-4 text-center py-5">
-                <div class="card-body py-4">
-                    <i class="bi bi-inbox fs-1 text-muted mb-3 d-block"></i>
-                    <h5 class="fw-bold">Antrean Kosong</h5>
-                    <p class="text-muted">Belum ada mahasiswa baru yang mendaftar ke topik Anda.</p>
-                </div>
+            <div class="kosong-state">
+                <span class="sparkle" aria-hidden="true"></span>
+                <h2 class="h4">Antrean kosong</h2>
+                <p>Belum ada mahasiswa baru yang mengajukan diri ke topikmu.</p>
             </div>
         @else
-            <div class="row g-4">
+            <ol class="antrean">
                 @foreach($menunggu as $app)
-                    <div class="col-md-6 col-xl-4">
-                        <div class="card border border-light-subtle shadow-sm rounded-4 h-100 transition-all hover-translate-y">
-                            <div class="card-body p-4">
-                                <div class="d-flex justify-content-between align-items-start mb-3">
-                                    <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold small shadow-sm">
-                                        <i class="bi bi-clock-history me-1"></i> Menunggu
-                                    </span>
-                                    <small class="text-muted fw-medium">{{ \Carbon\Carbon::parse($app->tanggal_submit)->diffForHumans() }}</small>
-                                </div>
-                                <h5 class="fw-bold text-dark mb-1">{{ $app->mahasiswa->nama }}</h5>
-                                <p class="text-muted small fw-bold mb-3">{{ $app->mahasiswa->nim }} — {{ $app->mahasiswa->program_studi }}</p>
-                                
-                                <div class="bg-light p-3 rounded-3 border mb-4">
-                                    <div class="small text-muted text-uppercase fw-bold mb-1" style="font-size: 0.7rem;">Mendaftar Topik:</div>
-                                    <div class="fw-medium text-dark text-truncate">{{ $app->topik->nama_topik }}</div>
-                                </div>
+                    <li>
+                        <a href="{{ route('dosen.review.show', $app->application_id) }}">
+                            <span class="segel-kecil" aria-hidden="true">{{ mb_strtoupper(mb_substr($app->mahasiswa->nama, 0, 1)) }}</span>
+                            <div style="min-width: 0;">
+                                <h3>{{ $app->mahasiswa->nama }}</h3>
+                                <div class="small text-muted tabular">{{ $app->mahasiswa->nim }} · {{ $app->mahasiswa->program_studi }} · masuk {{ \Carbon\Carbon::parse($app->tanggal_submit)->locale('id')->diffForHumans() }}</div>
+                                <div class="small text-muted text-truncate">Topik: {{ $app->topik->nama_topik }}</div>
                             </div>
-                            <div class="card-footer bg-white border-top-0 p-4 pt-0">
-                                <a href="{{ route('dosen.review.show', $app->application_id) }}" class="btn btn-dark w-100 rounded-pill fw-bold py-2 shadow-sm">
-                                    Tinjau Portofolio <i class="bi bi-arrow-right ms-1"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+                            <span class="tindakan btn btn-aksi btn-sm">Tinjau portofolio <i class="bi bi-arrow-right ms-1"></i></span>
+                        </a>
+                    </li>
                 @endforeach
-            </div>
-
+            </ol>
             <div class="mt-4">
                 {{ $menunggu->links('pagination::bootstrap-5') }}
             </div>
         @endif
     </div>
 
-    <div class="tab-pane fade" id="riwayat" role="tabpanel">
-        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="tab-pane fade" id="riwayat" role="tabpanel" aria-labelledby="riwayat-tab">
+        <div class="kartu p-0 overflow-hidden">
             <div class="table-responsive">
                 <table class="table table-hover align-middle mb-0 table-stack">
-                    <thead class="bg-light text-muted small text-uppercase tracking-wide">
+                    <thead>
                         <tr>
-                            <th class="px-4 py-3">Nama Mahasiswa</th>
+                            <th class="px-4 py-3">Mahasiswa</th>
                             <th class="px-4 py-3">Topik</th>
-                            <th class="px-4 py-3">Tanggal Review</th>
-                            <th class="px-4 py-3 text-center">Status Keputusan</th>
-                            <th class="px-4 py-3 text-end">Aksi</th>
+                            <th class="px-4 py-3">Tanggal keputusan</th>
+                            <th class="px-4 py-3 text-center">Keputusan</th>
+                            <th class="px-4 py-3 text-end"><span class="visually-hidden">Aksi</span></th>
                         </tr>
                     </thead>
-                    <tbody class="border-top-0">
+                    <tbody>
                         @forelse($riwayat as $app)
                             <tr>
                                 <td class="px-4 py-3">
-                                    <div class="fw-bold text-dark">{{ $app->mahasiswa->nama }}</div>
-                                    <div class="small text-muted">{{ $app->mahasiswa->nim }}</div>
+                                    <div class="fw-bold">{{ $app->mahasiswa->nama }}</div>
+                                    <div class="small text-muted tabular">{{ $app->mahasiswa->nim }}</div>
                                 </td>
-                                <td class="px-4 py-3 fw-medium text-truncate" style="max-width: 250px;" data-label="Topik">
-                                    {{ $app->topik->nama_topik }}
-                                </td>
-                                <td class="px-4 py-3 small text-muted" data-label="Tanggal Review">
-                                    {{ \Carbon\Carbon::parse($app->tanggal_response)->format('d M Y, H:i') }}
-                                </td>
+                                <td class="px-4 py-3 text-truncate" style="max-width: 260px;" data-label="Topik">{{ $app->topik->nama_topik }}</td>
+                                <td class="px-4 py-3 small text-muted" data-label="Tanggal keputusan">{{ \Carbon\Carbon::parse($app->tanggal_response)->format('d M Y, H:i') }}</td>
                                 <td class="px-4 py-3 text-center stack-inline" data-label="Keputusan">
                                     @if($app->status === 'APPROVED')
-                                        <span class="badge bg-success-subtle border border-success text-success px-3 py-2 rounded-pill fw-bold">Disetujui</span>
+                                        <span class="chip chip-hijau">Diterima</span>
                                     @else
-                                        <span class="badge bg-danger-subtle border border-danger text-danger px-3 py-2 rounded-pill fw-bold">Ditolak</span>
+                                        <span class="chip chip-pink">Ditolak</span>
                                     @endif
                                 </td>
                                 <td class="px-4 py-3 text-end stack-actions">
-                                    <a href="{{ route('dosen.review.show', $app->application_id) }}" class="btn btn-sm btn-light border rounded-pill px-3 fw-bold text-nowrap">
-                                        <i class="bi bi-eye me-1"></i> Detail
-                                    </a>
+                                    <a href="{{ route('dosen.review.show', $app->application_id) }}" class="btn btn-sm btn-light text-nowrap">Detail</a>
                                 </td>
                             </tr>
                         @empty
-                            <tr>
-                                <td colspan="5" class="text-center py-5 text-muted">Belum ada riwayat review.</td>
-                            </tr>
+                            <tr><td colspan="5" class="text-center py-5 text-muted">Belum ada riwayat keputusan.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
         </div>
-
         <div class="mt-4">
             {{ $riwayat->links('pagination::bootstrap-5') }}
         </div>
     </div>
-
 </div>
-
-<style>
-    .hover-translate-y:hover { transform: translateY(-5px); border-color: #0f172a !important; }
-    .nav-pills .nav-link.active { background-color: #0f172a; color: white; }
-    .nav-pills .nav-link:hover:not(.active) { background-color: #f1f5f9; color: #0f172a !important; }
-</style>
+@endsection
 
 @push('scripts')
 <script>
@@ -148,4 +129,3 @@
     }
 </script>
 @endpush
-@endsection

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ImportMahasiswa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -42,37 +43,40 @@ class AuthController extends Controller
             'role_type' => 'required|in:mahasiswa,dosen'
         ]);
 
-        // 2. Siapkan array kredensial
-        // PENTING: Jika di database Anda kolomnya bernama 'nim' atau 'nip', 
-        // silakan ganti kata kunci 'username' di bawah ini sesuai nama kolom database Anda.
-        $credentials = [
-            'username' => $request->username, 
-            'password' => $request->password
-        ];
+        // 2. Login mahasiswa memakai NIM (username akun hasil impor = NIM).
+        //    Akun lama yang username-nya berbeda tetap bisa masuk dengan username.
+        $identitas = trim($request->username);
 
-        // 3. Cek Role Type dan Lakukan Autentikasi ke Guard masing-masing
         if ($request->role_type === 'mahasiswa') {
-            
-            // Coba login sebagai mahasiswa
-            if (Auth::guard('mahasiswa')->attempt($credentials)) {
+            $berhasil = Auth::guard('mahasiswa')->attempt(['username' => $identitas, 'password' => $request->password])
+                || Auth::guard('mahasiswa')->attempt(['nim' => $identitas, 'password' => $request->password]);
+
+            if ($berhasil) {
                 $request->session()->regenerate();
-                return redirect()->route('mahasiswa.dashboard'); // Sesuaikan nama route dashboard Anda
+                // Ingatkan untuk mengganti password awal hasil impor (dicek dari input, tanpa query tambahan).
+                if (hash_equals(ImportMahasiswa::PASSWORD_AWAL, (string) $request->password)) {
+                    $request->session()->put('perlu_ganti_password', true);
+                }
+                return redirect()->route('mahasiswa.dashboard');
             }
 
-        } elseif ($request->role_type === 'dosen') {
-            
-            // Coba login sebagai dosen/prodi
-            if (Auth::guard('dosen')->attempt($credentials)) {
-                $request->session()->regenerate();
-                return redirect()->route('dosen.dashboard'); // Sesuaikan nama route dashboard Anda
-            }
-
+            return back()->withErrors([
+                'login_error' => 'NIM atau password tidak valid.',
+            ])->onlyInput('username', 'role_type');
         }
 
-        // 4. Jika gagal, kembalikan ke halaman login dengan pesan error
+        // 3. Dosen & Admin Prodi memakai username (kode dosen)
+        if (Auth::guard('dosen')->attempt(['username' => $identitas, 'password' => $request->password])) {
+            $request->session()->regenerate();
+            if (hash_equals(ImportMahasiswa::PASSWORD_AWAL, (string) $request->password)) {
+                $request->session()->put('perlu_ganti_password', true);
+            }
+            return redirect()->route('dosen.dashboard');
+        }
+
         return back()->withErrors([
             'login_error' => 'Username atau password tidak valid.',
-        ])->onlyInput('username');
+        ])->onlyInput('username', 'role_type');
     }
 
     // 3. Memproses Logout (Fungsi yang terlewat)

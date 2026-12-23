@@ -1,146 +1,107 @@
 @extends('mahasiswa.layouts.app')
 
-@section('title', 'Portofolio Proyek')
+@section('title', 'Portofolio Karya')
+
+@push('styles')
+<style>
+    .karya { display: flex; flex-direction: column; height: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; transition: border-color 0.15s ease; }
+    .karya:hover { border-color: var(--border-strong); }
+    .karya-foto { position: relative; aspect-ratio: 4 / 3; background: var(--surface-2); }
+    .karya-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .karya-foto .kosong { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 0.82rem; text-align: center; background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(28, 25, 34, 0.035) 10px 11px); }
+    .karya-foto .jumlah { position: absolute; right: 0.6rem; bottom: 0.6rem; }
+    .karya-isi { padding: 1.25rem 1.25rem 0.75rem; flex-grow: 1; }
+    .karya-isi h3 { font-size: 1.25rem; margin: 0.6rem 0 0.9rem; }
+    .karya-meta { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; font-size: 0.84rem; margin: 0 0 0.9rem; }
+    .karya-meta dt { color: var(--muted); font-weight: 500; }
+    .karya-meta dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+    .karya-narasi { color: var(--muted); font-size: 0.88rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
+    .karya-aksi { display: flex; gap: 0.5rem; padding: 0.75rem 1.25rem 1.25rem; }
+    .karya-aksi .btn { flex: 1; }
+</style>
+@endpush
 
 @section('content')
-<style>
-    .portfolio-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid #f1f5f9; background: #ffffff; }
-    .portfolio-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02) !important; border-color: #000; }
-    .type-badge { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 6px 12px; border-radius: 50px; }
-    .project-meta { font-size: 0.85rem; color: #64748b; display: flex; align-items: center; gap: 8px; margin-bottom: 0.5rem; }
-    .project-meta i { color: #000; }
-    .narasi-preview { color: #475569; font-size: 0.9rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-</style>
-
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+<header class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
     <div>
-        <h2 class="fw-extrabold text-dark mb-1">Portofolio Saya</h2>
-        <p class="text-muted mb-0">Total <span class="fw-bold text-dark">{{ $projects->total() }}</span> karya telah terdaftar dalam sistem.</p>
+        <span class="eyebrow mb-2">Persiapan</span>
+        <h1>Portofolio Karya</h1>
+        <p>{{ $projects->total() }} karya tersimpan. Inilah yang dibaca dosen saat kamu mengajukan topik.</p>
     </div>
-    
     @if(!$isLocked)
-        <a href="{{ route('mahasiswa.project.create') }}" class="btn btn-dark px-4 py-2 rounded-pill fw-bold shadow-sm">
-            <i class="bi bi-plus-lg me-2"></i> Susun Portofolio
-        </a>
+        <a href="{{ route('mahasiswa.project.create') }}" class="btn btn-aksi flex-shrink-0"><i class="bi bi-plus-lg me-1"></i> Tambah karya</a>
     @endif
-</div>
+</header>
 
 @if(session('success'))
-    <div class="alert alert-dark bg-dark text-white border-0 p-3 rounded-4 mb-4 shadow-sm d-flex align-items-center">
-        <i class="bi bi-check-circle-fill fs-4 me-3 text-success"></i>
+    <div class="alert alert-success mb-4 d-flex align-items-start gap-2" role="status">
+        <i class="bi bi-check-circle mt-1"></i>
         <div>{{ session('success') }}</div>
     </div>
 @endif
 
 @if(session('error'))
-    <div class="alert alert-danger border-0 p-3 rounded-4 mb-4 shadow-sm d-flex align-items-center">
-        <i class="bi bi-exclamation-octagon-fill fs-4 me-3 text-danger"></i>
-        <div class="fw-bold text-dark">{{ session('error') }}</div>
+    <div class="alert alert-danger mb-4 d-flex align-items-start gap-2" role="alert">
+        <i class="bi bi-exclamation-octagon mt-1"></i>
+        <div>{{ session('error') }}</div>
     </div>
 @endif
 
 @if($isLocked)
-    <div class="alert alert-warning bg-warning-subtle border-warning border-2 p-4 rounded-4 mb-5 shadow-sm d-flex align-items-center">
-        <i class="bi bi-lock-fill fs-1 me-4 text-warning"></i>
+    <div class="segel mb-4">
+        <span class="segel-lilin" aria-hidden="true"><i class="bi bi-lock"></i></span>
         <div>
-            <h5 class="fw-bold text-dark mb-1">Portofolio Terkunci (Read-Only)</h5>
-            <p class="mb-0 text-dark small">Anda sedang dalam proses pengajuan Topik Pra-TA atau telah disetujui. Selama masa ini, Anda tidak dapat menambah, mengubah, atau menghapus data portofolio agar dosen pembimbing dapat melakukan review dengan data yang konsisten.</p>
+            <strong>Portofolio terkunci (hanya baca)</strong>
+            <p>Kamu sedang dalam pengajuan atau sudah diterima. Selama itu karya tidak bisa ditambah, diubah, atau dihapus supaya dosen menilai data yang sama.</p>
         </div>
     </div>
 @endif
 
 @if($projects->isEmpty())
-    <div class="card border-0 shadow-sm rounded-5 py-5 text-center">
-        <div class="card-body py-5">
-            <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-4" style="width: 80px; height: 80px;">
-                <i class="bi bi-collection fs-1 text-muted"></i>
-            </div>
-            <h4 class="fw-bold text-dark">Portofolio Kosong</h4>
-            <p class="text-muted mx-auto mb-4" style="max-width: 400px;">
-                Dosen pembimbing membutuhkan data portofolio Anda untuk melakukan review. Mari tambahkan beberapa proyek terbaik Anda.
-            </p>
-            @if(!$isLocked)
-                <a href="{{ route('mahasiswa.project.create') }}" class="btn btn-dark px-4 py-2 rounded-pill fw-bold">
-                    Mulai Susun Sekarang
-                </a>
-            @endif
-        </div>
+    <div class="kosong-state">
+        <span class="sparkle" aria-hidden="true"></span>
+        <h2 class="h4">Belum ada karya</h2>
+        <p>Dosen menilai pengajuanmu dari portofolio. Unggah karya perancangan atau analisis terbaikmu, lengkap dengan foto dan narasinya.</p>
+        @if(!$isLocked)
+            <a href="{{ route('mahasiswa.project.create') }}" class="btn btn-aksi">Tambah karya pertama</a>
+        @endif
     </div>
 @else
     <div class="row g-4">
         @foreach($projects as $proj)
-            <div class="col-lg-4 col-md-6">
-                <div class="card portfolio-card h-100 rounded-4 shadow-sm overflow-hidden">
-                    @php $sampul = $proj->photos->first(); @endphp
-                    @if($sampul)
-                        <div class="position-relative">
-                            <img src="{{ asset('storage/' . $sampul->path) }}" alt="Foto {{ $proj->nama_proyek }}" class="w-100 object-fit-cover border-bottom" style="height: 180px;" loading="lazy">
+            @php $sampul = $proj->photos->first(); @endphp
+            <div class="col-xl-4 col-md-6">
+                <article class="karya">
+                    <div class="karya-foto">
+                        @if($sampul)
+                            <img src="{{ asset('storage/' . $sampul->path) }}" alt="Foto karya {{ $proj->nama_proyek }}" loading="lazy">
                             @if($proj->photos->count() > 1)
-                                <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 end-0 m-2 rounded-pill px-3 py-2">
-                                    <i class="bi bi-images me-1"></i> {{ $proj->photos->count() }} foto
-                                </span>
+                                <span class="chip chip-tinta jumlah"><i class="bi bi-images"></i> {{ $proj->photos->count() }} foto</span>
                             @endif
-                        </div>
-                    @else
-                        <div class="w-100 bg-light d-flex align-items-center justify-content-center text-muted border-bottom" style="height: 180px;">
-                            <div class="text-center small"><i class="bi bi-image fs-2 d-block mb-1"></i>Belum ada foto</div>
-                        </div>
-                    @endif
-                    <div class="card-body p-4">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <span class="type-badge {{ $proj->tipe_proyek == 'Perancangan' ? 'bg-dark text-white' : 'bg-light text-dark border' }}">
-                                {{ $proj->tipe_proyek }}
-                            </span>
-                            
-                            @if(!$isLocked)
-                                <div class="dropdown">
-                                    <button class="btn btn-link text-muted p-0" data-bs-toggle="dropdown">
-                                        <i class="bi bi-three-dots-vertical"></i>
-                                    </button>
-                                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3">
-                                        <li><a class="dropdown-item" href="{{ route('mahasiswa.project.edit', $proj->project_id) }}"><i class="bi bi-pencil me-2"></i> Edit</a></li>
-                                        <li><hr class="dropdown-divider"></li>
-                                        <li>
-                                            <form action="{{ route('mahasiswa.project.destroy', $proj->project_id) }}" method="POST" onsubmit="return confirmSubmit(this, { title: 'Hapus Proyek Ini?', message: 'Proyek yang sudah dihapus tidak dapat dikembalikan.', confirmText: 'Ya, Hapus', icon: 'bi-trash3-fill' })">
-                                                @csrf @method('DELETE')
-                                                <button type="submit" class="dropdown-item text-danger"><i class="bi bi-trash me-2"></i> Hapus</button>
-                                            </form>
-                                        </li>
-                                    </ul>
-                                </div>
-                            @endif
-                        </div>
-
-                        <h5 class="fw-bold text-dark mb-4 lh-base">{{ $proj->nama_proyek }}</h5>
-                        
-                        <div class="mb-4">
-                            <div class="project-meta">
-                                <i class="bi bi-cpu"></i> 
-                                <span>Teknik: <strong>{{ $proj->teknik ?: '-' }}</strong></span>
-                            </div>
-                            <div class="project-meta">
-                                <i class="bi bi-lightbulb"></i>
-                                <span>Skill Set: <strong>{{ $proj->metode ?: '-' }}</strong></span>
-                            </div>
-                            <div class="project-meta">
-                                <i class="bi bi-box-seam"></i> 
-                                <span>Material: <strong>{{ $proj->material ?: '-' }}</strong></span>
-                            </div>
-                        </div>
-
-                        <p class="narasi-preview mb-0">
-                            {{ $proj->narasi }}
-                        </p>
+                        @else
+                            <div class="kosong"><span><i class="bi bi-image fs-3 d-block mb-1"></i>Belum ada foto</span></div>
+                        @endif
                     </div>
-                    
+                    <div class="karya-isi">
+                        <span class="chip {{ $proj->tipe_proyek == 'Perancangan' ? 'chip-pink' : 'chip-lav' }}">{{ $proj->tipe_proyek }}</span>
+                        <h3>{{ $proj->nama_proyek }}</h3>
+                        <dl class="karya-meta">
+                            <dt>Teknik</dt><dd>{{ $proj->teknik ?: '-' }}</dd>
+                            <dt>Skill Set</dt><dd>{{ $proj->metode ?: '-' }}</dd>
+                            <dt>Material</dt><dd>{{ $proj->material ?: '-' }}</dd>
+                        </dl>
+                        <p class="karya-narasi">{{ $proj->narasi }}</p>
+                    </div>
                     @if(!$isLocked)
-                        <div class="card-footer bg-white border-top-0 p-4 pt-0">
-                            <a href="{{ route('mahasiswa.project.edit', $proj->project_id) }}" class="btn btn-sm btn-outline-dark w-100 rounded-pill fw-bold py-2">
-                                Edit Rincian
-                            </a>
+                        <div class="karya-aksi">
+                            <a href="{{ route('mahasiswa.project.edit', $proj->project_id) }}" class="btn btn-light btn-sm">Edit</a>
+                            <form action="{{ route('mahasiswa.project.destroy', $proj->project_id) }}" method="POST" class="d-flex flex-grow-1" onsubmit="return confirmSubmit(this, { title: 'Hapus karya ini?', message: 'Karya beserta fotonya dihapus permanen dan tidak bisa dikembalikan.', confirmText: 'Ya, hapus', icon: 'bi-trash3' })">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="btn btn-outline-danger btn-sm w-100">Hapus</button>
+                            </form>
                         </div>
                     @endif
-                </div>
+                </article>
             </div>
         @endforeach
     </div>
@@ -148,18 +109,15 @@
     <div class="mt-4">
         {{ $projects->links('pagination::bootstrap-5') }}
     </div>
-@endif
 
-@if(!$isLocked && $projects->total() > 0)
-    <div class="mt-5 p-4 bg-dark text-white shadow-sm rounded-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-        <div>
-            <h5 class="fw-bold mb-1">Sudah Selesai Menyusun?</h5>
-            <p class="text-white-50 small mb-0">Pastikan semua data sudah benar sebelum Anda mendaftar ke Topik Dosen.</p>
+    @if(!$isLocked)
+        <div class="panel-tinta p-4 mt-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+                <h2 class="h4 mb-1">Sudah selesai menyusun?</h2>
+                <p class="text-muted small mb-0">Periksa sekali lagi. Begitu mengajukan topik, portofolio terkunci sampai ada keputusan.</p>
+            </div>
+            <a href="{{ route('mahasiswa.topik.index') }}" class="btn btn-light flex-shrink-0">Jelajahi topik</a>
         </div>
-        <a href="{{ route('mahasiswa.topik.index') }}" class="btn btn-light btn-sm px-4 py-2 rounded-pill fw-bold text-dark">
-            Cari Topik TA <i class="bi bi-arrow-right ms-1"></i>
-        </a>
-    </div>
+    @endif
 @endif
-
 @endsection

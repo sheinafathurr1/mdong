@@ -44,7 +44,7 @@ class MobilePwaTest extends TestCase
         $manifest = json_decode(file_get_contents(public_path('manifest.json')), true);
 
         $this->assertIsArray($manifest, 'manifest.json harus JSON yang valid');
-        $this->assertSame('Pra-TA Kriya', $manifest['short_name']);
+        $this->assertSame('SIHIR KRIYA', $manifest['short_name']);
         $this->assertSame('standalone', $manifest['display']);
         $this->assertNotEmpty($manifest['start_url']);
 
