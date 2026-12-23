@@ -1,6 +1,6 @@
 {{--
     Layout halaman masuk/daftar/reset SIHIR KRIYA.
-    Kiri: "sampul" tinta dengan logo SIHIR KRIYA, logo CAATIS & KTF, dan tagline portal.
+    Kiri: "sampul" tinta dengan logo SIHIR KRIYA, logo KTF & CAATIS, dan tagline portal.
     Kanan: halaman kertas berisi formulir (@section('content')).
 --}}
 <!DOCTYPE html>
@@ -92,8 +92,8 @@
     <div class="auth">
         <aside class="auth-sampul" aria-label="SIHIR KRIYA">
             <div class="auth-mitra">
-                <img src="{{ asset('brand/caatis.png') }}" alt="CAATIS" width="152" height="30">
                 <img src="{{ asset('brand/ktf-terang.png') }}" alt="Kriya Tekstil &amp; Fashion" width="121" height="30">
+                <img src="{{ asset('brand/caatis.png') }}" alt="CAATIS" width="152" height="30">
             </div>
 
             <div class="auth-logo">

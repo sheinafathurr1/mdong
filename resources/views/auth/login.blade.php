@@ -20,13 +20,16 @@
     }
     .role-btn:hover { border-color: var(--ink); }
     .role-btn:hover .role-panah { transform: translateX(4px); color: var(--ink); }
+    /* Tile melengkung seperti pintu ("pilih pintu masukmu"), isinya emblem rasi bintang. */
     .role-tanda {
-        width: 52px; height: 52px; border-radius: 14px;
+        width: 56px; height: 64px;
+        border-radius: 28px 28px 12px 12px;
         display: grid; place-items: center;
-        font-family: var(--font-display); font-size: 1.6rem; line-height: 1;
     }
-    .role-btn.mahasiswa .role-tanda { background: var(--pink-soft); color: var(--pink-ink); }
-    .role-btn.dosen .role-tanda { background: var(--ink); color: #fffcf6; }
+    .role-tanda .emblem-peran { display: block; transition: transform 0.18s ease-out; }
+    .role-btn.mahasiswa .role-tanda { background: var(--pink-soft); color: var(--pink-ink); --aksen: var(--pink); }
+    .role-btn.dosen .role-tanda { background: var(--ink); color: #fffcf6; --aksen: var(--pink-glow); }
+    .role-btn:hover .emblem-peran, .role-btn:focus-visible .emblem-peran { transform: translateY(-2px) scale(1.04); }
     .role-judul { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.2; display: block; }
     .role-ket { font-size: 0.86rem; color: var(--muted); display: block; margin-top: 0.15rem; }
     .role-panah { color: var(--muted); font-size: 1.15rem; transition: transform 0.15s ease, color 0.15s ease; }
@@ -37,8 +40,13 @@
     }
     .petunjuk-nim .sparkle { color: var(--pink); margin-top: 0.2rem; }
     @media (max-width: 991.98px) {
-        .role-tanda { width: 46px; height: 46px; font-size: 1.4rem; }
+        .role-tanda { width: 50px; height: 58px; border-radius: 25px 25px 11px 11px; }
+        .role-tanda .emblem-peran { width: 36px; height: 36px; }
         .role-judul { font-size: 1.2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .role-tanda .emblem-peran { transition: none; }
+        .role-btn:hover .emblem-peran, .role-btn:focus-visible .emblem-peran { transform: none; }
     }
 </style>
 @endpush
@@ -68,7 +76,7 @@
 
         <div class="d-grid gap-3">
             <button type="button" class="role-btn mahasiswa" onclick="showForm('mahasiswa')">
-                <span class="role-tanda" aria-hidden="true">M</span>
+                <span class="role-tanda" aria-hidden="true">@include('partials.emblem-peran', ['peran' => 'mahasiswa'])</span>
                 <span>
                     <span class="role-judul">Mahasiswa</span>
                     <span class="role-ket">Masuk dengan NIM — portofolio, topik, dan status pengajuan.</span>
@@ -77,7 +85,7 @@
             </button>
 
             <button type="button" class="role-btn dosen" onclick="showForm('dosen')">
-                <span class="role-tanda" aria-hidden="true">D</span>
+                <span class="role-tanda" aria-hidden="true">@include('partials.emblem-peran', ['peran' => 'dosen'])</span>
                 <span>
                     <span class="role-judul">Dosen &amp; Prodi</span>
                     <span class="role-ket">Review pengajuan, kelola topik, dan atur periode.</span>
