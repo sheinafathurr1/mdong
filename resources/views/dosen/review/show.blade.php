@@ -2,128 +2,124 @@
 
 @section('title', 'Tinjau Portofolio')
 
+@push('styles')
+<style>
+    .lembar-karya { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; margin-bottom: 1.5rem; }
+    .lembar-karya header { display: flex; align-items: baseline; gap: 0.85rem; padding: 1.25rem 1.5rem; border-bottom: 1px dashed var(--border-strong); }
+    .lembar-karya header .no { font-family: var(--font-display); font-size: 1.6rem; color: var(--lav-ink); line-height: 1; }
+    .lembar-karya header h3 { font-size: 1.3rem; margin: 0; flex: 1; min-width: 0; }
+    .galeri { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; padding: 1rem; background: var(--surface-2); }
+    .galeri a:first-child { grid-column: 1 / -1; }
+    .galeri img { width: 100%; height: 110px; object-fit: cover; border-radius: var(--r-sm); display: block; }
+    .galeri a:first-child img { height: 340px; }
+    .galeri a:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; border-radius: var(--r-sm); }
+    .lembar-karya .isi { padding: 1.5rem; }
+    .lembar-karya dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+    .lembar-karya dt { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 0.2rem; }
+    .lembar-karya dd { margin: 0; font-weight: 600; }
+    .lembar-karya .narasi { line-height: 1.75; max-width: 70ch; white-space: pre-line; }
+    @media (max-width: 575.98px) {
+        .galeri { grid-template-columns: repeat(2, 1fr); }
+        .galeri a:first-child img { height: 220px; }
+        .lembar-karya dl { grid-template-columns: 1fr; }
+    }
+    .profil-dl { display: grid; gap: 0.9rem; margin: 0; }
+    .profil-dl dt { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .profil-dl dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+</style>
+@endpush
+
 @section('content')
-<div class="mb-4">
-    <a href="{{ route('dosen.review.index') }}" class="text-decoration-none text-muted mb-3 d-inline-block hover-translate-x">
-        <i class="bi bi-arrow-left me-1"></i> Kembali ke Antrean
-    </a>
-</div>
+@php $mhs = $application->mahasiswa; @endphp
+
+<a href="{{ route('dosen.review.index') }}" class="btn-kembali"><i class="bi bi-arrow-left"></i> Kembali ke antrean</a>
 
 @if(session('error'))
-    <div class="alert alert-danger border-0 p-3 rounded-4 mb-4 shadow-sm d-flex align-items-center">
-        <i class="bi bi-exclamation-triangle-fill fs-4 me-3 text-danger"></i>
-        <div class="fw-bold text-dark">{{ session('error') }}</div>
-    </div>
+    <div class="alert alert-danger mb-4 d-flex gap-2 align-items-start" role="alert"><i class="bi bi-exclamation-triangle mt-1"></i><div>{{ session('error') }}</div></div>
 @endif
 
 <div class="row g-4">
-    <div class="col-lg-4">
-        <div class="card border border-light-subtle shadow-sm rounded-4 position-sticky" style="top: 100px;">
-            <div class="card-body p-4 p-md-5 text-center border-bottom">
-                
-                @if($application->mahasiswa->visual_path)
-                    <img src="{{ asset('storage/' . $application->mahasiswa->visual_path) }}" alt="Foto Profil" class="rounded-circle object-fit-cover shadow-sm mx-auto mb-4" width="100" height="100" style="border: 3px solid #f8fafc;">
+    <div class="col-lg-4 order-lg-2">
+        <aside class="panel-tinta panel-tinta-bintang p-4 position-sticky" style="top: 96px;">
+            <div class="text-center mb-4">
+                @if($mhs->visual_path)
+                    <img src="{{ asset('storage/' . $mhs->visual_path) }}" alt="Foto profil {{ $mhs->nama }}" class="rounded-circle object-fit-cover mb-3" width="88" height="88" style="border: 3px solid var(--ink-3);">
                 @else
-                    <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4 shadow-sm" style="width: 100px; height: 100px; font-size: 2.5rem; font-weight: bold; border: 3px solid #f8fafc;">
-                        {{ substr($application->mahasiswa->nama, 0, 1) }}
-                    </div>
+                    <span class="avatar-huruf mx-auto mb-3" style="width: 88px; height: 88px; font-size: 2.2rem;" aria-hidden="true">{{ mb_strtoupper(mb_substr($mhs->nama, 0, 1)) }}</span>
                 @endif
-                
-                <h4 class="fw-bold text-dark mb-1">{{ $application->mahasiswa->nama }}</h4>
-                <p class="text-muted mb-4">{{ $application->mahasiswa->nim }} — {{ $application->mahasiswa->program_studi }}</p>
-                
-                <div class="d-flex justify-content-center gap-2 mb-3">
-                    <button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-bold" data-bs-toggle="modal" data-bs-target="#profilModal">
-                        <i class="bi bi-person-vcard me-1"></i> Lihat Profil
-                    </button>
-                </div>
+                <h2 class="h4 mb-1">{{ $mhs->nama }}</h2>
+                <p class="small mb-3 tabular" style="color: var(--ink-muted);">{{ $mhs->nim }} · {{ $mhs->program_studi }}</p>
+                <button type="button" class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#profilModal">
+                    <i class="bi bi-person-vcard me-1"></i> Lihat profil
+                </button>
             </div>
-            
-            <div class="card-body p-4 p-md-5 bg-light rounded-bottom-4">
-                <h6 class="fw-bold text-uppercase small text-muted mb-3 text-center">Keputusan Review</h6>
-                
+
+            <div class="pt-4" style="border-top: 1px solid var(--ink-3);">
+                <span class="eyebrow mb-3">Keputusan review</span>
+                <p class="small mb-3" style="color: var(--ink-muted);">Topik: <span style="color: var(--ink-text);">{{ $application->topik->nama_topik }}</span></p>
+
                 @if($application->status === 'APPLIED')
-                    <form action="{{ route('dosen.review.update', $application->application_id) }}" method="POST">
+                    <form action="{{ route('dosen.review.update', $application->application_id) }}" method="POST" class="d-grid gap-2">
                         @csrf
                         @method('PUT')
-                        
-                        <div class="d-grid gap-3">
-                            <button type="submit" name="status" value="APPROVED" class="btn btn-dark py-3 rounded-pill fw-bold shadow-sm" onclick="return confirmSubmit(this, { title: 'Setujui Aplikasi Ini?', message: 'Mahasiswa ini akan resmi menjadi bimbingan Anda dan kuota bimbingan akan terpotong 1.', confirmText: 'Ya, Setujui', confirmClass: 'btn-dark', icon: 'bi-check-circle-fill', iconWrapClass: 'bg-success-subtle text-success' })">
-                                <i class="bi bi-check-circle-fill me-2"></i> Terima Aplikasi
-                            </button>
-
-                            <button type="submit" name="status" value="REJECTED" class="btn btn-outline-danger py-2 rounded-pill fw-bold bg-white" onclick="return confirmSubmit(this, { title: 'Tolak Aplikasi Ini?', message: 'Mahasiswa akan diberi tahu dan dapat mendaftar ke dosen lain.', confirmText: 'Ya, Tolak', icon: 'bi-x-circle-fill' })">
-                                <i class="bi bi-x-circle me-1"></i> Tolak Aplikasi
-                            </button>
-                        </div>
+                        <button type="submit" name="status" value="APPROVED" class="btn btn-aksi btn-lg" onclick="return confirmSubmit(this, { title: 'Terima mahasiswa ini?', message: 'Mahasiswa ini resmi menjadi bimbinganmu dan kuota bimbingan berkurang 1. Keputusan tidak bisa dibatalkan.', confirmText: 'Ya, terima', confirmClass: 'btn-aksi', icon: 'bi-check-circle', iconWrapClass: 'bg-success-subtle text-success' })">
+                            <i class="bi bi-check2-circle me-1"></i> Terima
+                        </button>
+                        <button type="submit" name="status" value="REJECTED" class="btn btn-outline-danger" style="--bs-btn-color: #f2a7a2; --bs-btn-border-color: #6b3532; --bs-btn-hover-bg: var(--danger); --bs-btn-hover-color: #fff;" onclick="return confirmSubmit(this, { title: 'Tolak pengajuan ini?', message: 'Mahasiswa diberi tahu dan bisa mengajukan diri ke topik lain.', confirmText: 'Ya, tolak', icon: 'bi-x-circle' })">
+                            Tolak
+                        </button>
                     </form>
                 @else
-                    <div class="text-center">
-                        <span class="badge {{ $application->status === 'REJECTED' ? 'bg-danger' : 'bg-success' }} fs-6 px-4 py-2 rounded-pill">
-                            Status: {{ $application->status }}
-                        </span>
-                        <p class="small text-muted mt-3 mb-0">Aplikasi ini sudah direview pada {{ \Carbon\Carbon::parse($application->tanggal_response)->format('d M Y') }}.</p>
-                    </div>
+                    <span class="chip {{ $application->status === 'REJECTED' ? 'chip-pink' : 'chip-hijau' }}">
+                        {{ $application->status === 'REJECTED' ? 'Ditolak' : 'Diterima' }}
+                    </span>
+                    <p class="small mt-3 mb-0" style="color: var(--ink-muted);">Diputuskan pada {{ \Carbon\Carbon::parse($application->tanggal_response)->locale('id')->translatedFormat('d M Y') }}.</p>
                 @endif
             </div>
-        </div>
+        </aside>
     </div>
 
-    <div class="col-lg-8">
-        <h4 class="fw-extrabold text-dark mb-4">Portofolio Karya</h4>
-        
-        @if($application->mahasiswa->projects->isEmpty())
-            <div class="alert alert-warning border-warning rounded-4 p-4 shadow-sm text-center">
-                <i class="bi bi-exclamation-triangle-fill fs-3 text-warning mb-2 d-block"></i>
-                <div class="fw-bold text-dark">Portofolio Kosong</div>
-                <p class="mb-0 text-muted small">Mahasiswa ini belum mengunggah proyek apa pun ke dalam sistem.</p>
+    <div class="col-lg-8 order-lg-1">
+        <header class="mb-4">
+            <span class="eyebrow mb-2">Portofolio karya</span>
+            <h1 class="h2 mb-0">{{ $mhs->projects->count() }} karya diunggah</h1>
+        </header>
+
+        @if($mhs->projects->isEmpty())
+            <div class="kosong-state">
+                <span class="sparkle" aria-hidden="true"></span>
+                <h2 class="h4">Portofolio kosong</h2>
+                <p>Mahasiswa ini belum mengunggah karya apa pun.</p>
             </div>
         @else
-            @foreach($application->mahasiswa->projects as $index => $proj)
-                <div class="card border border-light-subtle shadow-sm rounded-4 mb-4 overflow-hidden">
-                    <div class="bg-dark text-white px-4 py-3 d-flex justify-content-between align-items-center">
-                        <div class="fw-bold">
-                            <span class="text-white-50 me-2">#{{ $index + 1 }}</span> {{ $proj->nama_proyek }}
-                        </div>
-                        <span class="badge bg-white text-dark rounded-pill shadow-sm">{{ $proj->tipe_proyek }}</span>
-                    </div>
-                    
+            @foreach($mhs->projects as $index => $proj)
+                <article class="lembar-karya">
+                    <header>
+                        <span class="no">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                        <h3>{{ $proj->nama_proyek }}</h3>
+                        <span class="chip {{ $proj->tipe_proyek === 'Perancangan' ? 'chip-pink' : 'chip-lav' }}">{{ $proj->tipe_proyek }}</span>
+                    </header>
+
                     @if($proj->photos->isNotEmpty())
-                        <div class="p-3 bg-light border-bottom">
-                            <div class="row g-2">
-                                @foreach($proj->photos as $foto)
-                                    <div class="{{ $loop->first ? 'col-12' : 'col-6 col-md-3' }}">
-                                        <a href="{{ asset('storage/' . $foto->path) }}" target="_blank" rel="noopener noreferrer" title="Lihat foto ukuran penuh">
-                                            <img src="{{ asset('storage/' . $foto->path) }}" alt="Foto {{ $loop->iteration }} {{ $proj->nama_proyek }}" class="w-100 rounded-3 object-fit-cover" style="height: {{ $loop->first ? '320px' : '110px' }};" loading="lazy">
-                                        </a>
-                                    </div>
-                                @endforeach
-                            </div>
+                        <div class="galeri">
+                            @foreach($proj->photos as $foto)
+                                <a href="{{ asset('storage/' . $foto->path) }}" target="_blank" rel="noopener noreferrer" title="Buka foto ukuran penuh">
+                                    <img src="{{ asset('storage/' . $foto->path) }}" alt="Foto {{ $loop->iteration }} karya {{ $proj->nama_proyek }}" loading="lazy">
+                                </a>
+                            @endforeach
                         </div>
                     @endif
 
-                    <div class="card-body p-4 p-md-5">
-                        <div class="row g-4 mb-4 pb-4 border-bottom">
-                            <div class="col-md-4">
-                                <div class="text-muted small fw-bold text-uppercase mb-1">Teknik</div>
-                                <div class="fw-medium text-dark">{{ $proj->teknik ?: '-' }}</div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="text-muted small fw-bold text-uppercase mb-1">Metode / Skill Set</div>
-                                <div class="fw-medium text-dark">{{ $proj->metode ?: '-' }}</div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="text-muted small fw-bold text-uppercase mb-1">Material</div>
-                                <div class="fw-medium text-dark">{{ $proj->material ?: '-' }}</div>
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <div class="text-muted small fw-bold text-uppercase mb-2">Narasi & Penjelasan</div>
-                            <p class="text-dark mb-0" style="line-height: 1.8;">{{ $proj->narasi }}</p>
-                        </div>
+                    <div class="isi">
+                        <dl>
+                            <div><dt>Teknik</dt><dd>{{ $proj->teknik ?: '-' }}</dd></div>
+                            <div><dt>Metode / Skill Set</dt><dd>{{ $proj->metode ?: '-' }}</dd></div>
+                            <div><dt>Material</dt><dd>{{ $proj->material ?: '-' }}</dd></div>
+                        </dl>
+                        <div class="stat-label mb-2">Narasi karya</div>
+                        <p class="narasi mb-0">{{ $proj->narasi }}</p>
                     </div>
-                </div>
+                </article>
             @endforeach
         @endif
     </div>
@@ -131,79 +127,51 @@
 
 <div class="modal fade" id="profilModal" tabindex="-1" aria-labelledby="profilModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
-            <div class="modal-header bg-dark text-white border-0 p-4">
-                <h5 class="modal-title fw-bold d-flex align-items-center" id="profilModalLabel">
-                    <i class="bi bi-person-badge fs-4 me-2 text-white-50"></i> Profil Lengkap Mahasiswa
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title font-display fs-4" id="profilModalLabel">Profil mahasiswa</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
-            
-            <div class="modal-body p-0">
-                <div class="row g-0">
-                    <div class="col-md-5 bg-light p-4 p-md-5 text-center border-end">
-                        @if($application->mahasiswa->visual_path)
-                            <img src="{{ asset('storage/' . $application->mahasiswa->visual_path) }}" alt="Foto Profil" class="rounded-circle object-fit-cover shadow-sm mb-3" width="120" height="120" style="border: 4px solid #ffffff;">
-                        @else
-                            <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3 shadow-sm" style="width: 120px; height: 120px; font-size: 3rem; font-weight: bold; border: 4px solid #ffffff;">
-                                {{ substr($application->mahasiswa->nama, 0, 1) }}
-                            </div>
-                        @endif
-                        <h5 class="fw-bold text-dark mb-1">{{ $application->mahasiswa->nama }}</h5>
-                        <p class="text-muted mb-0">{{ $application->mahasiswa->nim }}</p>
-                        <hr class="my-4">
-                        <div class="text-start">
-                            <div class="mb-3">
-                                <small class="text-muted fw-bold d-block text-uppercase" style="font-size: 0.7rem;">Program Studi</small>
-                                <span class="fw-bold text-dark">{{ $application->mahasiswa->program_studi }}</span>
-                            </div>
-                            <div class="mb-3">
-                                <small class="text-muted fw-bold d-block text-uppercase" style="font-size: 0.7rem;">Angkatan</small>
-                                <span class="fw-bold text-dark">{{ $application->mahasiswa->angkatan }}</span>
-                            </div>
-                            <div>
-                                <small class="text-muted fw-bold d-block text-uppercase" style="font-size: 0.7rem;">Kelas</small>
-                                <span class="fw-bold text-dark">{{ $application->mahasiswa->kelas ?? 'Belum Diatur' }}</span>
-                            </div>
+            <div class="modal-body">
+                <div class="row g-4">
+                    <div class="col-md-5">
+                        <div class="text-center mb-3">
+                            @if($mhs->visual_path)
+                                <img src="{{ asset('storage/' . $mhs->visual_path) }}" alt="Foto profil {{ $mhs->nama }}" class="rounded-circle object-fit-cover mb-3" width="110" height="110">
+                            @else
+                                <span class="avatar-huruf mx-auto mb-3" style="width: 110px; height: 110px; font-size: 2.6rem;" aria-hidden="true">{{ mb_strtoupper(mb_substr($mhs->nama, 0, 1)) }}</span>
+                            @endif
+                            <div class="fw-bold fs-5">{{ $mhs->nama }}</div>
+                            <div class="text-muted tabular">{{ $mhs->nim }}</div>
                         </div>
+                        <dl class="profil-dl p-3 rounded-3" style="background: var(--surface-2);">
+                            <div><dt>Program studi</dt><dd>{{ $mhs->program_studi }}</dd></div>
+                            <div><dt>Angkatan</dt><dd>{{ $mhs->angkatan }}</dd></div>
+                            <div><dt>Kelas</dt><dd>{{ $mhs->kelas ?? 'Belum diatur' }}</dd></div>
+                        </dl>
                     </div>
-
-                    <div class="col-md-7 p-4 p-md-5">
-                        <h6 class="fw-bold text-dark mb-4 border-bottom pb-2">Informasi Kontak & Akun</h6>
-                        
-                        <div class="row g-4">
-                            <div class="col-12">
-                                <small class="text-muted fw-bold d-block text-uppercase mb-1" style="font-size: 0.7rem;"><i class="bi bi-envelope me-1"></i> Email Kampus</small>
-                                <div class="fw-medium text-dark">{{ $application->mahasiswa->email }}</div>
+                    <div class="col-md-7">
+                        <h3 class="h5 mb-3">Kontak & akun</h3>
+                        <dl class="profil-dl">
+                            <div><dt>Email</dt><dd>{{ \App\Support\ImportMahasiswa::pakaiEmailSementara($mhs->email) ? 'Belum diisi' : $mhs->email }}</dd></div>
+                            <div><dt>Username</dt><dd>{{ $mhs->username }}</dd></div>
+                            <div><dt>Nomor WhatsApp</dt><dd>{{ $mhs->no_tlp ?? 'Belum diisi' }}</dd></div>
+                            <div>
+                                <dt>Media sosial / LinkedIn</dt>
+                                <dd>
+                                    @if($mhs->url_sosmed)
+                                        <a href="{{ $mhs->url_sosmed }}" target="_blank" rel="noopener noreferrer">Buka tautan <i class="bi bi-box-arrow-up-right small"></i></a>
+                                    @else
+                                        <span class="text-muted fst-italic fw-normal">Belum ditambahkan</span>
+                                    @endif
+                                </dd>
                             </div>
-                            
-                            <div class="col-12">
-                                <small class="text-muted fw-bold d-block text-uppercase mb-1" style="font-size: 0.7rem;"><i class="bi bi-person me-1"></i> Username Sistem</small>
-                                <div class="fw-medium text-dark">{{ $application->mahasiswa->username }}</div>
-                            </div>
-
-                            <div class="col-12">
-                                <small class="text-muted fw-bold d-block text-uppercase mb-1" style="font-size: 0.7rem;"><i class="bi bi-telephone me-1"></i> Nomor Telepon / WA</small>
-                                <div class="fw-medium text-dark">{{ $application->mahasiswa->no_tlp ?? 'Belum diisi' }}</div>
-                            </div>
-
-                            <div class="col-12">
-                                <small class="text-muted fw-bold d-block text-uppercase mb-1" style="font-size: 0.7rem;"><i class="bi bi-link-45deg me-1"></i> Tautan Sosmed / LinkedIn</small>
-                                @if($application->mahasiswa->url_sosmed)
-                                    <a href="{{ $application->mahasiswa->url_sosmed }}" target="_blank" rel="noopener noreferrer" class="fw-bold text-primary text-decoration-none">
-                                        Kunjungi Tautan <i class="bi bi-box-arrow-up-right ms-1" style="font-size: 0.8rem;"></i>
-                                    </a>
-                                @else
-                                    <div class="fw-medium text-muted fst-italic">Belum ditambahkan</div>
-                                @endif
-                            </div>
-                        </div>
+                        </dl>
                     </div>
                 </div>
             </div>
-            
-            <div class="modal-footer bg-light border-0 p-3">
-                <button type="button" class="btn btn-dark rounded-pill px-4" data-bs-dismiss="modal">Tutup Profil</button>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Tutup</button>
             </div>
         </div>
     </div>

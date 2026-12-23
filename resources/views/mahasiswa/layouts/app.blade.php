@@ -1,144 +1,87 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>@yield('title', 'Portal Mahasiswa') - Pra-TA Kriya</title>
-    
-    @include('partials.pwa-head')
+@extends('layouts.shell')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+@php $user = Auth::guard('mahasiswa')->user(); @endphp
 
-    @include('partials.app-shell-styles')
-</head>
-<body>
+@section('portal', 'Portal Mahasiswa')
+@section('profil-url', route('mahasiswa.profile.index'))
+@section('beranda-url', route('mahasiswa.dashboard'))
+@section('peran', 'Mahasiswa')
 
-    <div class="d-flex">
-        <nav id="sidebar" class="d-flex flex-column shadow-sm" aria-label="Menu samping">
-            <div class="sidebar-brand">
-                <a href="{{ route('mahasiswa.dashboard') }}" class="d-flex align-items-center gap-2 text-decoration-none text-reset">
-                    <div class="brand-icon"><i class="bi bi-palette-fill"></i></div>
-                    <span>Pra-TA Kriya</span>
-                </a>
-                <button type="button" class="sidebar-close" aria-label="Tutup menu"><i class="bi bi-x-lg"></i></button>
-            </div>
-            
-            <div class="p-3 overflow-y-auto">
-                <div class="small text-muted fw-bold text-uppercase tracking-wide mb-2 px-3" style="font-size: 0.7rem; letter-spacing: 1px;">Menu Utama</div>
-                <ul class="nav nav-pills flex-column mb-auto">
-                    <li class="nav-item">
-                        <a href="{{ route('mahasiswa.dashboard') }}" class="nav-link {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}">
-                            <i class="bi bi-grid-fill"></i> Dashboard
-                        </a>
-                    </li>
-                    <li class="nav-item mt-3">
-                        <div class="small text-muted fw-bold text-uppercase tracking-wide mb-2 px-3" style="font-size: 0.7rem; letter-spacing: 1px;">Persiapan</div>
-                    </li>
-                    <li class="nav-item">
-                        <a href="{{ route('mahasiswa.project.index') }}" class="nav-link {{ request()->routeIs('mahasiswa.project.*') ? 'active' : '' }}">
-                            <i class="bi bi-collection-fill"></i> Portofolio Karya
-                        </a>
-                    </li>
-                    <li class="nav-item mt-3">
-                        <div class="small text-muted fw-bold text-uppercase tracking-wide mb-2 px-3" style="font-size: 0.7rem; letter-spacing: 1px;">Pendaftaran</div>
-                    </li>
-                    <li class="nav-item">
-                        <a href="{{ route('mahasiswa.topik.index') }}" class="nav-link {{ request()->routeIs('mahasiswa.topik.*') ? 'active' : '' }}">
-                            <i class="bi bi-search"></i> Eksplorasi Topik
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="{{ route('mahasiswa.application.status') }}" class="nav-link {{ request()->routeIs('mahasiswa.application.*') ? 'active' : '' }}">
-                            <i class="bi bi-file-earmark-check-fill"></i> Status Pengajuan
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            
-            <div class="mt-auto p-3 border-top">
-                <div class="bg-light rounded-4 p-3 text-center border border-dashed">
-                    <i class="bi bi-headset fs-4 text-muted mb-2 d-block"></i>
-                    <h6 class="fw-bold mb-1" style="font-size: 0.85rem;">Butuh Bantuan?</h6>
-                    <p class="text-muted small mb-0" style="font-size: 0.75rem;">Hubungi Admin Prodi Kriya.</p>
-                </div>
-            </div>
-        </nav>
+@section('nav')
+    <ul class="nav flex-column">
+        <li class="nav-item">
+            <a href="{{ route('mahasiswa.dashboard') }}" class="nav-link {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}" @if(request()->routeIs('mahasiswa.dashboard')) aria-current="page" @endif>
+                <i class="bi bi-house-door"></i> Beranda
+            </a>
+        </li>
+    </ul>
 
-        <div id="content-wrapper" class="w-100">
-            
-            <nav class="navbar navbar-expand-lg navbar-glass py-3 px-4">
-                <div class="container-fluid p-0 d-flex justify-content-between align-items-center flex-nowrap gap-2">
+    <div class="sidebar-label">Persiapan</div>
+    <ul class="nav flex-column">
+        <li class="nav-item">
+            <a href="{{ route('mahasiswa.project.index') }}" class="nav-link {{ request()->routeIs('mahasiswa.project.*') ? 'active' : '' }}" @if(request()->routeIs('mahasiswa.project.*')) aria-current="page" @endif>
+                <i class="bi bi-collection"></i> Portofolio Karya
+            </a>
+        </li>
+    </ul>
 
-                    <button class="btn btn-light d-md-none border shadow-sm rounded-3 flex-shrink-0" type="button" id="sidebarToggle" aria-controls="sidebar" aria-label="Buka menu">
-                        <i class="bi bi-list fs-5"></i>
-                    </button>
+    <div class="sidebar-label">Pendaftaran</div>
+    <ul class="nav flex-column">
+        <li class="nav-item">
+            <a href="{{ route('mahasiswa.topik.index') }}" class="nav-link {{ request()->routeIs('mahasiswa.topik.*') ? 'active' : '' }}" @if(request()->routeIs('mahasiswa.topik.*')) aria-current="page" @endif>
+                <i class="bi bi-compass"></i> Eksplorasi Topik
+            </a>
+        </li>
+        <li class="nav-item">
+            <a href="{{ route('mahasiswa.application.status') }}" class="nav-link {{ request()->routeIs('mahasiswa.application.*') ? 'active' : '' }}" @if(request()->routeIs('mahasiswa.application.*')) aria-current="page" @endif>
+                <i class="bi bi-hourglass-split"></i> Status Pengajuan
+            </a>
+        </li>
+    </ul>
 
-                    <div class="topbar-title flex-grow-1">
-                        <h5 class="fw-bold mb-0 text-dark text-truncate">@yield('title')</h5>
-                    </div>
+    <div class="sidebar-label">Akun</div>
+    <ul class="nav flex-column">
+        <li class="nav-item">
+            <a href="{{ route('mahasiswa.profile.index') }}" class="nav-link {{ request()->routeIs('mahasiswa.profile.*') ? 'active' : '' }}" @if(request()->routeIs('mahasiswa.profile.*')) aria-current="page" @endif>
+                <i class="bi bi-person-gear"></i> Pengaturan Akun
+            </a>
+        </li>
+    </ul>
+@endsection
 
-                    <div class="dropdown ms-auto flex-shrink-0">
-                        @php $user = Auth::guard('mahasiswa')->user(); @endphp
-                        <button class="btn user-profile-btn dropdown-toggle border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            @if($user->visual_path)
-                                <img src="{{ asset('storage/' . $user->visual_path) }}" alt="Avatar" class="user-avatar object-fit-cover">
-                            @else
-                                <div class="user-avatar">{{ substr($user->nama, 0, 1) }}</div>
-                            @endif
-                            <span class="d-none d-sm-inline">{{ explode(' ', $user->nama)[0] }}</span>
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 mt-2 p-2" style="min-width: 220px;">
-                            <li class="px-3 py-2">
-                                <span class="d-block fw-bold text-dark">{{ $user->nama }}</span>
-                                <span class="d-block small text-muted">NIM: {{ $user->nim }}</span>
-                            </li>
-                            <li><hr class="dropdown-divider my-2"></li>
-                            <li><a class="dropdown-item rounded-3 py-2 fw-medium text-secondary" href="{{ route('mahasiswa.profile.index') }}"><i class="bi bi-person-gear me-2"></i> Pengaturan Akun</a></li>
-                            <li hidden data-pwa-install><button type="button" class="dropdown-item rounded-3 py-2 fw-medium text-secondary"><i class="bi bi-phone me-2"></i> Pasang Aplikasi</button></li>
-                            <li>
-                                <form action="{{ route('logout') }}" method="POST" class="m-0 p-0">
-                                    @csrf
-                                    <button type="submit" class="dropdown-item rounded-3 py-2 fw-bold text-danger">
-                                        <i class="bi bi-box-arrow-right me-2"></i> Keluar
-                                    </button>
-                                </form>
-                            </li>
-                        </ul>
-                    </div>
+@section('menu-pengguna')
+    <button class="btn user-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu akun {{ $user->nama }}">
+        @if($user->visual_path)
+            <img src="{{ asset('storage/' . $user->visual_path) }}" alt="" class="user-avatar">
+        @else
+            <span class="user-avatar" aria-hidden="true">{{ mb_substr($user->nama, 0, 1) }}</span>
+        @endif
+        <span class="d-none d-sm-inline">{{ explode(' ', $user->nama)[0] }}</span>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end mt-2 p-2" style="min-width: 240px;">
+        <li class="px-3 py-2">
+            <span class="d-block fw-bold">{{ $user->nama }}</span>
+            <span class="d-block small text-muted tabular">NIM {{ $user->nim }}</span>
+        </li>
+        <li><hr class="dropdown-divider my-2"></li>
+        <li><a class="dropdown-item rounded-2 py-2" href="{{ route('mahasiswa.profile.index') }}"><i class="bi bi-person-gear me-2"></i> Pengaturan Akun</a></li>
+        <li hidden data-pwa-install><button type="button" class="dropdown-item rounded-2 py-2"><i class="bi bi-phone me-2"></i> Pasang Aplikasi</button></li>
+        <li>
+            <form action="{{ route('logout') }}" method="POST" class="m-0 p-0">
+                @csrf
+                <button type="submit" class="dropdown-item rounded-2 py-2 fw-semibold text-danger">
+                    <i class="bi bi-box-arrow-right me-2"></i> Keluar
+                </button>
+            </form>
+        </li>
+    </ul>
+@endsection
 
-                </div>
-            </nav>
-
-            <main class="main-content">
-                @yield('content')
-            </main>
-            
-            <footer class="app-footer mt-auto py-4 px-4 border-top bg-white">
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted fw-medium">
-                    <div>&copy; {{ date('Y') }} CoE CAATIS Telkom University. All rights reserved.</div>
-                    <div class="mt-2 mt-md-0">Pra-Tugas Akhir S1 Kriya</div>
-                </div>
-            </footer>
-        </div>
-    </div>
-
+@section('navigasi-bawah')
     @include('partials.app-shell-mobile', ['bottomNav' => [
-        ['route' => 'mahasiswa.dashboard', 'active' => 'mahasiswa.dashboard', 'icon' => 'bi-house', 'label' => 'Beranda'],
+        ['route' => 'mahasiswa.dashboard', 'active' => 'mahasiswa.dashboard', 'icon' => 'bi-house-door', 'label' => 'Beranda'],
         ['route' => 'mahasiswa.project.index', 'active' => 'mahasiswa.project.*', 'icon' => 'bi-collection', 'label' => 'Portofolio'],
         ['route' => 'mahasiswa.topik.index', 'active' => 'mahasiswa.topik.*', 'icon' => 'bi-compass', 'label' => 'Topik'],
-        ['route' => 'mahasiswa.application.status', 'active' => 'mahasiswa.application.*', 'icon' => 'bi-file-earmark-check', 'label' => 'Status'],
+        ['route' => 'mahasiswa.application.status', 'active' => 'mahasiswa.application.*', 'icon' => 'bi-hourglass-split', 'label' => 'Status'],
     ]])
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-
-    @include('partials.confirm-modal')
-    @include('partials.pwa-script')
-
-    @stack('scripts')
-</body>
-</html>
+@endsection

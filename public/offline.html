@@ -3,70 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0f172a">
-    <title>Offline - Pra-TA Kriya</title>
+    <meta name="theme-color" content="#15131a">
+    <title>Offline · SIHIR KRIYA</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
     <style>
-        :root { color-scheme: light; }
+        @font-face { font-family: "Figtree"; src: url("/fonts/figtree-var.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+        @font-face { font-family: "Gloock"; src: url("/fonts/gloock-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+        :root { color-scheme: dark; }
         * { box-sizing: border-box; }
         body {
             margin: 0;
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem max(1.5rem, env(safe-area-inset-bottom));
-            background: #f8fafc;
-            color: #0f172a;
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-        }
-        .card {
-            width: 100%;
-            max-width: 420px;
-            background: #ffffff;
-            border-radius: 24px;
-            padding: 2.5rem 1.75rem;
+            background-color: #15131a;
+            background-image: repeating-linear-gradient(90deg, rgba(255, 252, 246, 0.028) 0 1px, transparent 1px 7px),
+                              repeating-linear-gradient(0deg, rgba(255, 252, 246, 0.022) 0 1px, transparent 1px 7px);
+            color: #fffcf6;
+            font-family: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
             text-align: center;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
         }
-        .logo {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 1.5rem;
-            border-radius: 18px;
-            background: #0f172a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        h1 { font-size: 1.35rem; font-weight: 800; margin: 0 0 0.5rem; }
-        p { color: #64748b; line-height: 1.6; margin: 0 0 1.75rem; font-size: 0.95rem; }
+        main { max-width: 380px; }
+        img { width: 120px; height: auto; margin-bottom: 1.75rem; }
+        h1 { font-family: "Gloock", Georgia, serif; font-weight: 400; font-size: 2rem; line-height: 1.15; margin: 0 0 0.6rem; }
+        p { color: #cfc8d8; line-height: 1.6; margin: 0 0 1.75rem; }
         button {
             width: 100%;
+            min-height: 48px;
             border: 0;
-            border-radius: 999px;
-            padding: 0.9rem 1rem;
+            border-radius: 12px;
             font: inherit;
             font-weight: 700;
-            color: #ffffff;
-            background: #0f172a;
+            color: #fffcf6;
+            background: #2c7a5b;
             cursor: pointer;
         }
-        button:active { transform: scale(0.98); }
-        .hint { margin-top: 1rem; font-size: 0.8rem; color: #94a3b8; }
+        button:hover { background: #22654b; }
+        button:focus-visible { outline: 2px solid #7fcbaa; outline-offset: 3px; }
+        .hint { margin-top: 1rem; font-size: 0.82rem; color: #8e869a; }
     </style>
 </head>
 <body>
-    <main class="card">
-        <div class="logo" aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 16 16" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12.433 10.07C14.133 10.585 16 11.15 16 8a8 8 0 1 0-8 8c1.996 0 1.826-1.504 1.649-3.08-.124-1.101-.252-2.237.351-2.92.465-.527 1.42-.237 2.433.07zM8 5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4.5 3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM5 6.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm.5 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
-            </svg>
-        </div>
-        <h1>Anda sedang offline</h1>
-        <p>Pra-TA Kriya butuh koneksi internet untuk menampilkan data terbaru. Periksa Wi-Fi atau data seluler Anda, lalu coba lagi.</p>
+    <main>
+        <img src="/brand/sihir-kriya-putih.webp" alt="SIHIR KRIYA" width="120" height="122">
+        <h1>Mantranya terputus sejenak</h1>
+        <p>Kamu sedang offline. SIHIR KRIYA butuh internet untuk menampilkan data terbaru. Periksa Wi-Fi atau data seluler, lalu coba lagi.</p>
         <button type="button" onclick="location.reload()">Coba Lagi</button>
-        <div class="hint">Halaman akan dimuat ulang otomatis saat koneksi kembali.</div>
+        <div class="hint">Halaman dimuat ulang otomatis saat koneksi kembali.</div>
     </main>
     <script>
         window.addEventListener('online', function () { location.reload(); });

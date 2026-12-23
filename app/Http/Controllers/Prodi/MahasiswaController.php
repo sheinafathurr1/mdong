@@ -8,9 +8,11 @@ use App\Models\Application;
 use App\Models\Mahasiswa;
 use App\Models\ProjectPhoto;
 use App\Models\TopikInterest;
+use App\Support\ImportMahasiswa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 
 // Modul Admin Prodi: kelola akun mahasiswa (cari, edit data, reset password, hapus akun).
 class MahasiswaController extends Controller
@@ -40,6 +42,39 @@ class MahasiswaController extends Controller
             'daftarAngkatan' => Mahasiswa::query()->distinct()->orderByDesc('angkatan')->pluck('angkatan')->filter()->values(),
             'registrasiDibuka' => (bool) config('prata.registrasi_mahasiswa'),
         ]);
+    }
+
+    /**
+     * Buat akun mahasiswa sekaligus dari file rekap prodi (.xlsx/.csv).
+     * Username = NIM, password awal "password". NIM yang sudah punya akun dilewati.
+     */
+    public function import(Request $request, ImportMahasiswa $import)
+    {
+        $request->validate([
+            'file' => ['required', 'file', 'max:5120', 'extensions:xlsx,csv'],
+        ], [
+            'file.required' => 'Pilih file Excel (.xlsx) atau CSV terlebih dahulu.',
+            'file.max' => 'Ukuran file maksimal 5 MB.',
+            'file.extensions' => 'Format file harus .xlsx atau .csv.',
+        ]);
+
+        $file = $request->file('file');
+
+        try {
+            $hasil = $import->dariFile($file->getRealPath(), $file->getClientOriginalName());
+        } catch (RuntimeException $e) {
+            return back()->withErrors(['file' => $e->getMessage()]);
+        }
+
+        $pesan = "{$hasil['dibuat']} akun baru dibuat";
+        if ($hasil['sudah_ada']) {
+            $pesan .= ", {$hasil['sudah_ada']} NIM sudah punya akun (tidak diubah)";
+        }
+        $pesan .= '. Mahasiswa login dengan NIM dan password awal "password".';
+
+        return redirect()->route('dosen.prodi.mahasiswa.index')
+            ->with('success', $pesan)
+            ->with('import_dilewati', $hasil['dilewati']);
     }
 
     public function edit($id)

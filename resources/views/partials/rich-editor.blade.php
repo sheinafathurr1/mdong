@@ -6,12 +6,13 @@
 --}}
 <link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet">
 <style>
-    .rich-editor-wrap .ql-toolbar.ql-snow { border: 0; border-bottom: 1px solid #e2e8f0; border-radius: 12px 12px 0 0; background: #f1f5f9; }
-    .rich-editor-wrap .ql-container.ql-snow { border: 0; border-radius: 0 0 12px 12px; background: #f8fafc; font-family: inherit; font-size: 0.95rem; }
-    .rich-editor-wrap { border: 2px solid #f1f5f9; border-radius: 14px; transition: border-color .2s; }
-    .rich-editor-wrap:focus-within { border-color: #0f172a; }
+    .rich-editor-wrap .ql-toolbar.ql-snow { border: 0; border-bottom: 1px solid var(--border); border-radius: 10px 10px 0 0; background: var(--surface-2); }
+    .rich-editor-wrap .ql-container.ql-snow { border: 0; border-radius: 0 0 10px 10px; background: var(--surface); font-family: inherit; font-size: 0.95rem; }
+    .rich-editor-wrap { border: 1px solid var(--border-strong); border-radius: 11px; transition: border-color .15s, box-shadow .15s; }
+    .rich-editor-wrap:focus-within { border-color: var(--green); box-shadow: var(--ring); }
     .rich-editor-wrap .ql-editor { min-height: 160px; line-height: 1.7; }
-    .rich-editor-wrap.is-invalid { border-color: #dc3545; }
+    .rich-editor-wrap.is-invalid { border-color: var(--danger); }
+    .rich-editor-wrap .ql-editor.ql-blank::before { color: #9a92a3; font-style: normal; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
 <script>
@@ -40,7 +41,8 @@
             const initial = textarea.value.trim();
             if (initial !== '') {
                 if (/<\s*(p|br|ul|ol|li|strong|em|u)[\s>\/]/i.test(initial)) {
-                    quill.clipboard.dangerouslyPasteHTML(initial); // sudah disanitasi server
+                    // setContents tidak memindahkan fokus/kursor, jadi halaman tidak ikut menggulir saat dibuka.
+                    quill.setContents(quill.clipboard.convert(initial), 'silent'); // sudah disanitasi server
                 } else {
                     quill.setText(initial); // data lama berupa teks polos
                 }

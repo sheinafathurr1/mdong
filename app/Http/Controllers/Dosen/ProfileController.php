@@ -80,6 +80,8 @@ class ProfileController extends Controller
         $user->password = $request->password; // dihash otomatis lewat mutator model
         $user->save();
 
+        $request->session()->forget('perlu_ganti_password');
+
         return back()->with('success', 'Password berhasil diganti.');
     }
 }

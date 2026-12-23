@@ -34,6 +34,16 @@ class AppServiceProvider extends ServiceProvider
             ];
         });
 
+        // Batas percobaan login. Satu angkatan bisa login bersamaan dari Wi-Fi kampus
+        // (IP sama), jadi batas per IP longgar; tebakan password untuk satu akun
+        // (NIM/username) tetap dibatasi 5 kali per menit.
+        RateLimiter::for('login', function (Request $request) {
+            return [
+                Limit::perMinute(60)->by('login-ip|' . $request->ip()),
+                Limit::perMinute(5)->by('login-akun|' . $request->ip() . '|' . strtolower(trim((string) $request->input('username')))),
+            ];
+        });
+
         // Sisipkan role ke URL reset password supaya form reset tahu broker
         // (mahasiswa/dosen) mana yang harus dipakai saat token diproses.
         ResetPassword::createUrlUsing(function ($notifiable, string $token) {

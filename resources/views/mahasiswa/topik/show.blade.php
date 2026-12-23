@@ -1,119 +1,96 @@
 @extends('mahasiswa.layouts.app')
 
-@section('title', 'Detail Topik Dosen')
+@section('title', 'Detail Topik')
 
 @section('content')
-<div class="row justify-content-center">
+@php $sisa = $topik->limit_bimbingan - $topik->limit_applied; @endphp
+
+<a href="{{ route('mahasiswa.topik.index') }}" class="btn-kembali">
+    <i class="bi bi-arrow-left"></i> Kembali ke daftar topik
+</a>
+
+@if(session('error'))
+    <div class="alert alert-danger mb-4 d-flex align-items-start gap-2" role="alert">
+        <i class="bi bi-exclamation-octagon mt-1"></i>
+        <div>{{ session('error') }}</div>
+    </div>
+@endif
+
+<div class="row g-4">
     <div class="col-lg-8">
-        
-        <div class="mb-4">
-            <a href="{{ route('mahasiswa.topik.index') }}" class="text-decoration-none text-muted mb-3 d-inline-block hover-translate-x">
-                <i class="bi bi-arrow-left me-1"></i> Kembali ke Daftar Topik
-            </a>
-        </div>
+        <article class="kartu p-4 p-lg-5">
+            <span class="eyebrow mb-2">Topik interest</span>
+            <h1 class="mb-4" style="font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.4rem);">{{ $topik->nama_topik }}</h1>
 
-        @if(session('error'))
-            <div class="alert alert-danger bg-danger text-white border-0 p-3 rounded-4 mb-4 d-flex align-items-center shadow-sm">
-                <i class="bi bi-exclamation-octagon-fill fs-4 me-3"></i>
-                <div>{{ session('error') }}</div>
-            </div>
-        @endif
+            <section class="mb-4">
+                <h2 class="stat-label mb-2">Deskripsi</h2>
+                <div class="rich-content">{!! $topik->deskripsi_html !!}</div>
+            </section>
 
-        <div class="card border border-light-subtle shadow-sm rounded-4 overflow-hidden mb-5">
-            <div class="bg-dark text-white p-4 p-md-5">
-                <span class="badge bg-white text-dark mb-3 px-3 py-2 rounded-pill fw-bold shadow-sm">Rincian Topik</span>
-                <h2 class="fw-extrabold mb-3">{{ $topik->nama_topik }}</h2>
-                <div class="d-flex align-items-center">
-                </div>
-            </div>
-
-            <div class="card-body p-4 p-md-5">
-                <div class="mb-5">
-                    <h6 class="fw-bold text-muted text-uppercase tracking-wide small mb-3">Deskripsi Topik</h6>
-                    <div class="text-dark rich-content" style="line-height: 1.8;">{!! $topik->deskripsi_html !!}</div>
-                </div>
-
-                <div class="mb-5">
-                    <h6 class="fw-bold text-muted text-uppercase tracking-wide small mb-3">Persyaratan / Kriteria</h6>
-                    <div class="bg-light p-4 rounded-4 border text-dark fw-medium rich-content" style="line-height: 1.6;">
-                        @if($topik->requirement)
-                            {!! $topik->requirement_html !!}
-                        @else
-                            Tidak ada persyaratan khusus untuk topik ini.
-                        @endif
-                    </div>
-                </div>
-
-                <div class="mb-5">
-                    @include('partials.topik-tags', ['topik' => $topik])
-                </div>
-
-                @if($topik->file_presentasi)
-                    <div class="mb-5">
-                        <h6 class="fw-bold text-muted text-uppercase tracking-wide small mb-3">Slide Presentasi Topik</h6>
-                        <a href="{{ asset('storage/' . $topik->file_presentasi) }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-bold">
-                            <i class="bi bi-file-earmark-slides-fill me-2"></i> Lihat Slide Presentasi ({{ strtoupper(pathinfo($topik->file_presentasi, PATHINFO_EXTENSION)) }})
-                        </a>
-                    </div>
-                @endif
-
-                <div class="row g-3 g-md-4 mb-5 pb-4 border-bottom">
-                    <div class="col-4">
-                        <div class="text-muted small fw-bold text-uppercase mb-2" style="font-size: 0.7rem;">Total Kuota</div>
-                        <div class="fs-4 fw-bold text-dark lh-sm">{{ $topik->limit_bimbingan }} <span class="d-block d-sm-inline fs-6 fw-semibold opacity-75">Mahasiswa</span></div>
-                    </div>
-                    <div class="col-4">
-                        <div class="text-muted small fw-bold text-uppercase mb-2" style="font-size: 0.7rem;">Slot Tersedia</div>
-                        @php $sisa = $topik->limit_bimbingan - $topik->limit_applied; @endphp
-                        <div class="fs-4 fw-bold lh-sm {{ $sisa > 0 ? 'text-success' : 'text-danger' }}">{{ $sisa }} <span class="d-block d-sm-inline fs-6 fw-semibold opacity-75">Mahasiswa</span></div>
-                    </div>
-                    <div class="col-4">
-                        <div class="text-muted small fw-bold text-uppercase mb-2" style="font-size: 0.7rem;">Antrean Reservasi</div>
-                        <div class="fs-4 fw-bold {{ $reservasiPenuh ? 'text-danger' : 'text-dark' }}">{{ $topik->reservasi_applied }} / {{ $topik->limit_reservasi }}</div>
-                    </div>
-                </div>
-
-                <div class="text-center">
-                    @if($hasApplication)
-                        <div class="alert alert-light border rounded-3 p-3 text-muted fw-medium small mb-0">
-                            <i class="bi bi-lock-fill me-1"></i> Anda sudah memiliki aplikasi aktif. Tidak dapat mendaftar topik lain saat ini.
-                        </div>
-                    @elseif($isRejectedFromThisTopic)
-                        <div class="alert alert-danger border-danger rounded-3 p-3 text-danger fw-medium small mb-4">
-                            <i class="bi bi-x-octagon-fill me-1"></i> Mohon maaf, portofolio Anda sebelumnya dinilai belum sesuai dengan kriteria topik ini. Anda tidak dapat mendaftar ulang pada topik yang sama.
-                        </div>
-                        <a href="{{ route('mahasiswa.topik.index') }}" class="btn btn-outline-danger fw-bold rounded-pill px-5 py-3">
-                            <i class="bi bi-search me-1"></i> Cari Topik Lainnya
-                        </a>
-                    @elseif(!$hasPortofolio)
-                        <div class="alert alert-warning border-warning rounded-3 p-3 text-dark fw-medium small mb-3">
-                            <i class="bi bi-exclamation-triangle-fill me-1 text-warning"></i> Portofolio belum diisi. Anda wajib mengisi minimal 1 proyek sebelum mendaftar.
-                        </div>
-                        <a href="{{ route('mahasiswa.project.create') }}" class="btn btn-outline-dark fw-bold rounded-pill px-5 py-3">Isi Portofolio Sekarang</a>
-                    @elseif($sisa <= 0)
-                        <div class="alert alert-danger border-danger rounded-3 p-3 text-danger fw-medium small mb-0">
-                            <i class="bi bi-x-circle-fill me-1"></i> Kuota untuk topik ini sudah penuh.
-                        </div>
-                    @elseif($reservasiPenuh)
-                        <div class="alert alert-danger border-danger rounded-3 p-3 text-danger fw-medium small mb-0">
-                            <i class="bi bi-x-circle-fill me-1"></i> Antrean (kuota reservasi) untuk topik ini sudah penuh. Silakan cari topik lain atau coba lagi nanti.
-                        </div>
+            <section class="mb-4 p-3 p-md-4 rounded-3" style="background: var(--surface-2);">
+                <h2 class="stat-label mb-2">Persyaratan / kriteria</h2>
+                <div class="rich-content">
+                    @if($topik->requirement)
+                        {!! $topik->requirement_html !!}
                     @else
-                        <form action="{{ route('mahasiswa.topik.apply', $topik->topik_id) }}" method="POST" onsubmit="return confirmSubmit(this, { title: 'Daftar ke Topik Ini?', message: 'Data portofolio Anda akan dikirim secara anonim ke dosen pemilik topik.', confirmText: 'Ya, Daftar Sekarang', confirmClass: 'btn-dark', icon: 'bi-send-check-fill', iconWrapClass: 'bg-dark-subtle text-dark' })">
-                            @csrf
-                            <button type="submit" class="btn btn-dark btn-lg fw-bold rounded-pill px-5 py-3 shadow-lg w-100">
-                                <i class="bi bi-send-check-fill me-2"></i> Apply Topik Ini
-                            </button>
-                        </form>
-                        <div class="form-text mt-3 small text-muted">
-                            Dengan mengklik apply, profil dan portofolio Anda akan masuk ke antrean review dosen.
-                        </div>
+                        Tidak ada persyaratan khusus untuk topik ini.
                     @endif
                 </div>
+            </section>
 
-            </div>
-        </div>
+            <section class="mb-4">
+                @include('partials.topik-tags', ['topik' => $topik])
+            </section>
 
+            @if($topik->file_presentasi)
+                <section>
+                    <h2 class="stat-label mb-2">Slide presentasi</h2>
+                    <a href="{{ asset('storage/' . $topik->file_presentasi) }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+                        <i class="bi bi-file-earmark-slides me-2"></i>Lihat Slide Presentasi ({{ strtoupper(pathinfo($topik->file_presentasi, PATHINFO_EXTENSION)) }})
+                    </a>
+                </section>
+            @endif
+        </article>
+    </div>
+
+    <div class="col-lg-4">
+        <aside class="kartu position-sticky" style="top: 88px;" aria-label="Kuota dan pengajuan">
+            @include('partials.benang', ['terisi' => $topik->limit_applied, 'total' => $topik->limit_bimbingan, 'label' => 'Kuota bimbingan terisi'])
+
+            <dl class="row small mt-3 mb-4 g-0">
+                <dt class="col-7 text-muted fw-normal">Slot tersedia</dt>
+                <dd class="col-5 text-end fw-bold mb-1 {{ $sisa > 0 ? 'text-success' : 'text-danger' }}">{{ max($sisa, 0) }} mahasiswa</dd>
+                <dt class="col-7 text-muted fw-normal">Antrean review</dt>
+                <dd class="col-5 text-end fw-bold mb-0 {{ $reservasiPenuh ? 'text-danger' : '' }}">{{ $topik->reservasi_applied }} / {{ $topik->limit_reservasi }}</dd>
+            </dl>
+
+            @if($hasApplication)
+                <div class="segel">
+                    <span class="segel-lilin" aria-hidden="true"><i class="bi bi-lock"></i></span>
+                    <div><strong>Pengajuan terkunci</strong><p>Kamu sudah punya pengajuan aktif, jadi belum bisa mengajukan ke topik lain.</p></div>
+                </div>
+            @elseif($isRejectedFromThisTopic)
+                <div class="alert alert-danger small mb-3">
+                    Portofoliomu sebelumnya dinilai belum sesuai kriteria topik ini, jadi tidak bisa mengajukan ulang ke topik yang sama.
+                </div>
+                <a href="{{ route('mahasiswa.topik.index') }}" class="btn btn-outline-danger w-100">Cari topik lain</a>
+            @elseif(!$hasPortofolio)
+                <div class="alert alert-warning small mb-3">
+                    Portofolio masih kosong. Isi minimal 1 karya sebelum mengajukan.
+                </div>
+                <a href="{{ route('mahasiswa.project.create') }}" class="btn btn-aksi w-100">Isi portofolio sekarang</a>
+            @elseif($sisa <= 0)
+                <div class="alert alert-danger small mb-0">Kuota topik ini sudah penuh.</div>
+            @elseif($reservasiPenuh)
+                <div class="alert alert-danger small mb-0">Antrean review topik ini penuh. Cari topik lain atau coba lagi nanti.</div>
+            @else
+                <form action="{{ route('mahasiswa.topik.apply', $topik->topik_id) }}" method="POST" onsubmit="return confirmSubmit(this, { title: 'Ajukan diri ke topik ini?', message: 'Portofoliomu dikirim ke dosen pemilik topik untuk direview. Selama direview, kamu tidak bisa mengajukan ke topik lain.', confirmText: 'Ya, ajukan', confirmClass: 'btn-aksi', icon: 'bi-send-check', iconWrapClass: 'bg-success-subtle text-success' })">
+                    @csrf
+                    <button type="submit" class="btn btn-aksi btn-lg w-100">Ajukan ke topik ini</button>
+                </form>
+                <p class="form-text mt-2 mb-0">Portofolio dikirim anonim. Satu pengajuan aktif dalam satu waktu.</p>
+            @endif
+        </aside>
     </div>
 </div>
 @endsection

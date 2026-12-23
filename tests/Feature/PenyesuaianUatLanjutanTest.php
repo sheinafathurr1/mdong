@@ -103,7 +103,7 @@ class PenyesuaianUatLanjutanTest extends TestCase
         $this->actingAs($mhs, 'mahasiswa')->post(route('mahasiswa.project.store'), [
             'nama_proyek' => [0 => 'Tanpa Foto', 2 => 'Dengan Foto'],
             'tipe_proyek' => [0 => 'Perancangan', 2 => 'Analisa'],
-            'metode' => [0 => 'CLO 3D', 2 => 'KAJIAN BATIK'],
+            'metode' => [0 => 'CLO 3D', 2 => 'KAJIAN WASTRA'],
             'narasi' => [0 => 'Narasi A', 2 => 'Narasi B'],
             'photos' => [2 => [
                 UploadedFile::fake()->image('besar.jpg', 3000, 2000),
@@ -130,7 +130,7 @@ class PenyesuaianUatLanjutanTest extends TestCase
             ->assertSee('storage/' . $dengan->photos[0]->path)
             ->assertSee('2 foto')
             ->assertSee('Skill Set')
-            ->assertSee('KAJIAN BATIK');
+            ->assertSee('KAJIAN WASTRA');
     }
 
     public function test_maksimal_lima_foto_per_proyek(): void
@@ -230,17 +230,17 @@ class PenyesuaianUatLanjutanTest extends TestCase
             'deskripsi' => '<p>Deskripsi</p>',
             'limit_bimbingan' => 3,
             'teknik' => ['REKALATAR - ECO PRINT', 'REKALATAR - BATIK'],
-            'metode' => ['KAJIAN BATIK'],
+            'metode' => ['KAJIAN WASTRA'],
         ])->assertRedirect(route('dosen.dashboard'));
 
         $topik = TopikInterest::firstOrFail();
         // Disimpan mengikuti urutan daftar baku
         $this->assertSame(['REKALATAR - BATIK', 'REKALATAR - ECO PRINT'], $topik->teknik);
-        $this->assertSame(['KAJIAN BATIK'], $topik->metode);
+        $this->assertSame(['KAJIAN WASTRA'], $topik->metode);
 
         $mhs = $this->mahasiswa('2100006');
         $this->actingAs($mhs, 'mahasiswa')->get(route('mahasiswa.topik.show', $topik->topik_id))
-            ->assertOk()->assertSee('REKALATAR - ECO PRINT')->assertSee('KAJIAN BATIK');
+            ->assertOk()->assertSee('REKALATAR - ECO PRINT')->assertSee('KAJIAN WASTRA');
         $this->actingAs($mhs, 'mahasiswa')->get(route('mahasiswa.topik.index'))
             ->assertOk()->assertSee('REKALATAR - BATIK');
 

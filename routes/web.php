@@ -38,7 +38,7 @@ Route::get('/', [AuthController::class, 'home'])->name('home');
 // AREA AUTENTIKASI
 // ==========================================
 Route::get('/login', [AuthController::class, 'index'])->name('login');
-Route::post('/login', [AuthController::class, 'authenticate'])->middleware('throttle:5,1');
+Route::post('/login', [AuthController::class, 'authenticate'])->middleware('throttle:login');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Registrasi akun mahasiswa (bisa ditutup lewat REGISTRASI_MAHASISWA=false)
@@ -142,6 +142,7 @@ Route::middleware(['role:dosen'])
 
                 // Kelola akun mahasiswa (edit data, reset password, hapus akun)
                 Route::get('/mahasiswa', [ProdiMahasiswaController::class, 'index'])->name('mahasiswa.index');
+                Route::post('/mahasiswa/import', [ProdiMahasiswaController::class, 'import'])->name('mahasiswa.import');
                 Route::get('/mahasiswa/{id}/edit', [ProdiMahasiswaController::class, 'edit'])->name('mahasiswa.edit');
                 Route::put('/mahasiswa/{id}', [ProdiMahasiswaController::class, 'update'])->name('mahasiswa.update');
                 Route::put('/mahasiswa/{id}/password', [ProdiMahasiswaController::class, 'resetPassword'])->name('mahasiswa.password');
