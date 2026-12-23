@@ -134,4 +134,65 @@ class PolesTampilanTest extends TestCase
             ->assertSee('data-segel="segel-diterima-' . $aplikasi->getKey() . '"', false)
             ->assertSee('Diterima &amp; final', false);
     }
+
+    public function test_halaman_tinjau_portofolio_menampilkan_tombol_link_portofolio_dari_profil(): void
+    {
+        $periode = Periode::create([
+            'nama_kode' => 'PRA TA GENAP 2026/2027',
+            'start_date' => now()->subDays(5)->toDateString(),
+            'end_date' => now()->addDays(30)->toDateString(),
+            'is_active' => true,
+        ]);
+        $dosen = Dosen::create([
+            'username' => 'dosen_uji_link',
+            'email' => 'link@campus.ac.id',
+            'password' => 'password123',
+            'nama' => 'Dosen Uji Link',
+            'kode' => 'LNK',
+            'program_studi' => 'S1 Kriya',
+            'is_admin' => 'NO',
+        ]);
+        $topik = TopikInterest::create([
+            'dosen_id' => $dosen->dosen_id,
+            'periode_id' => $periode->periode_id,
+            'nama_topik' => 'Wastra Uji Link',
+            'deskripsi' => '<p>Deskripsi</p>',
+            'limit_bimbingan' => 3,
+            'limit_applied' => 2,
+            'reservasi_applied' => 0,
+        ]);
+        $buatPengaju = function (string $nim, ?string $link) use ($topik) {
+            $mhs = Mahasiswa::create([
+                'username' => 'mhs_' . $nim,
+                'email' => $nim . '@student.campus.ac.id',
+                'password' => 'password123',
+                'nama' => 'Mahasiswa ' . $nim,
+                'nim' => $nim,
+                'program_studi' => 'S1 Kriya',
+                'kelas' => 'KR-48-01',
+                'angkatan' => '2024',
+                'url_sosmed' => $link,
+            ]);
+
+            return Application::create(['mahasiswa_id' => $mhs->mahasiswa_id, 'topik_id' => $topik->topik_id, 'status' => 'APPLIED', 'tanggal_submit' => now()]);
+        };
+
+        $denganLink = $buatPengaju('9990000000011', 'https://www.behance.net/contoh-fiktif');
+        $this->actingAs($dosen, 'dosen')->get(route('dosen.review.show', $denganLink->getKey()))
+            ->assertOk()
+            ->assertSee('Buka portofolio')
+            ->assertSee('href="https://www.behance.net/contoh-fiktif"', false)
+            ->assertSee('behance.net');
+
+        $tanpaLink = $buatPengaju('9990000000012', null);
+        $this->actingAs($dosen, 'dosen')->get(route('dosen.review.show', $tanpaLink->getKey()))
+            ->assertOk()
+            ->assertDontSee('Buka portofolio')
+            ->assertSee('Mahasiswa belum menambahkan link di profilnya.');
+
+        $skemaLain = $buatPengaju('9990000000013', 'ftp://contoh.test/berkas');
+        $this->actingAs($dosen, 'dosen')->get(route('dosen.review.show', $skemaLain->getKey()))
+            ->assertOk()
+            ->assertDontSee('href="ftp://contoh.test/berkas"', false);
+    }
 }

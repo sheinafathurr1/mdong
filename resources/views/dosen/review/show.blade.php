@@ -26,6 +26,8 @@
     .profil-dl { display: grid; gap: 0.9rem; margin: 0; }
     .profil-dl dt { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
     .profil-dl dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+    .link-portofolio-host { color: var(--ink-muted); overflow-wrap: anywhere; }
+    @media (max-width: 575.98px) { .aksi-profil .btn { min-height: 44px; display: inline-flex; align-items: center; } }
 </style>
 @endpush
 
@@ -49,9 +51,26 @@
                 @endif
                 <h2 class="h4 mb-1">{{ $mhs->nama }}</h2>
                 <p class="small mb-3 tabular" style="color: var(--ink-muted);">{{ $mhs->nim }} · {{ $mhs->program_studi }}</p>
-                <button type="button" class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#profilModal">
-                    <i class="bi bi-person-vcard me-1"></i> Lihat profil
-                </button>
+                @php
+                    // Link dari profil mahasiswa (kolom "Media sosial / LinkedIn"); hanya http/https yang dijadikan tautan.
+                    $linkPortofolio = $mhs->url_sosmed && preg_match('#^https?://#i', $mhs->url_sosmed) ? $mhs->url_sosmed : null;
+                    $hostPortofolio = $linkPortofolio ? preg_replace('/^www\./i', '', (string) parse_url($linkPortofolio, PHP_URL_HOST)) : null;
+                @endphp
+                <div class="aksi-profil d-flex flex-wrap justify-content-center gap-2">
+                    @if($linkPortofolio)
+                        <a href="{{ $linkPortofolio }}" target="_blank" rel="noopener noreferrer" class="btn btn-aksi btn-sm" title="Buka {{ $linkPortofolio }} di tab baru">
+                            <i class="bi bi-box-arrow-up-right me-1"></i> Buka portofolio
+                        </a>
+                    @endif
+                    <button type="button" class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#profilModal">
+                        <i class="bi bi-person-vcard me-1"></i> Lihat profil
+                    </button>
+                </div>
+                @if($linkPortofolio)
+                    <p class="link-portofolio-host small mt-2 mb-0">{{ $hostPortofolio ?: $linkPortofolio }}</p>
+                @else
+                    <p class="small mt-2 mb-0" style="color: var(--ink-muted);">Mahasiswa belum menambahkan link di profilnya.</p>
+                @endif
             </div>
 
             <div class="pt-4" style="border-top: 1px solid var(--ink-3);">
@@ -159,8 +178,8 @@
                             <div>
                                 <dt>Media sosial / LinkedIn</dt>
                                 <dd>
-                                    @if($mhs->url_sosmed)
-                                        <a href="{{ $mhs->url_sosmed }}" target="_blank" rel="noopener noreferrer">Buka tautan <i class="bi bi-box-arrow-up-right small"></i></a>
+                                    @if($linkPortofolio)
+                                        <a href="{{ $linkPortofolio }}" target="_blank" rel="noopener noreferrer">{{ $hostPortofolio ?: 'Buka tautan' }} <i class="bi bi-box-arrow-up-right small"></i></a>
                                     @else
                                         <span class="text-muted fst-italic fw-normal">Belum ditambahkan</span>
                                     @endif
