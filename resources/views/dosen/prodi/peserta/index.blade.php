@@ -63,7 +63,7 @@
 
 @if(!$periode)
     <div class="kosong-state">
-        <span class="sparkle" aria-hidden="true"></span>
+        @include('partials.ilustrasi-kosong', ['varian' => 'rasi'])
         <h2 class="h4">Belum ada periode akademik</h2>
         <p>Buat periode terlebih dahulu di menu Setting Periode.</p>
         <a href="{{ route('dosen.prodi.periode.index') }}" class="btn btn-aksi">Buka Setting Periode</a>

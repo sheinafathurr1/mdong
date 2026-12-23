@@ -20,7 +20,7 @@
 
 @elseif(!$topik)
     <div class="kosong-state mb-4">
-        <span class="sparkle" aria-hidden="true"></span>
+        @include('partials.ilustrasi-kosong', ['varian' => 'tulis'])
         <h2 class="h4">Topik interest belum ditulis</h2>
         <p>Periode <strong>{{ $periodeAktif->nama_kode }}</strong> sedang berjalan. Tulis topik dan kuota bimbinganmu supaya mahasiswa bisa mulai mengajukan diri.</p>
         <a href="{{ route('dosen.topik.create') }}" class="btn btn-aksi btn-lg">Tulis topik interest</a>

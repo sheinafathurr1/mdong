@@ -130,7 +130,7 @@
                         <td class="px-3 ps-4">
                             <div class="d-flex align-items-center gap-3">
                                 @if($mhs->visual_path)
-                                    <img src="{{ asset('storage/' . $mhs->visual_path) }}" alt="" class="akun-avatar">
+                                    <img src="{{ asset('storage/' . $mhs->visual_path) }}" alt="" class="akun-avatar" loading="lazy" decoding="async">
                                 @else
                                     <span class="avatar-huruf" style="width: 40px; height: 40px; font-size: 1rem;" aria-hidden="true">{{ mb_strtoupper(mb_substr($mhs->nama, 0, 1)) }}</span>
                                 @endif

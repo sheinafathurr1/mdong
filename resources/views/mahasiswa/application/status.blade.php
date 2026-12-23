@@ -11,7 +11,7 @@
 
 @if(!$aplikasi)
     <div class="kosong-state">
-        <span class="sparkle" aria-hidden="true"></span>
+        @include('partials.ilustrasi-kosong', ['varian' => 'rasi'])
         <h2 class="h4">Belum ada pengajuan</h2>
         <p>Kamu belum mengajukan diri ke topik mana pun. Lengkapi portofolio, lalu pilih satu topik interest dosen.</p>
         <div class="d-flex flex-wrap justify-content-center gap-2">
@@ -63,8 +63,15 @@
     <div class="row g-4">
         <div class="col-md-6">
             <section class="panel-tinta panel-tinta-bintang p-4 p-lg-5 h-100 d-flex flex-column" aria-labelledby="judul-topik">
-                <span class="eyebrow mb-3">Topik pilihan</span>
-                <h2 id="judul-topik" class="h3 mb-4">{{ $aplikasi->topik->nama_topik }}</h2>
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                    <div class="min-w-0">
+                        <span class="eyebrow mb-3">Topik pilihan</span>
+                        <h2 id="judul-topik" class="h3 mb-4">{{ $aplikasi->topik->nama_topik }}</h2>
+                    </div>
+                    @if($status === 'APPROVED')
+                        @include('partials.segel-diterima', ['kunci' => 'segel-diterima-' . $aplikasi->getKey()])
+                    @endif
+                </div>
                 <div class="mt-auto pt-3 small text-muted" style="border-top: 1px solid var(--ink-line);">
                     <i class="bi bi-calendar-check me-2"></i>Diajukan {{ $tgl ?? '-' }}
                 </div>

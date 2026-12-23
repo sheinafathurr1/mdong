@@ -63,8 +63,10 @@
                 targetForm.appendChild(hidden);
             }
 
+            var tombolForm = targetButton || targetForm.querySelector('button[type="submit"], button:not([type])');
             modal.hide();
             targetForm.submit();
+            if (window.sihirTombolMemuat && tombolForm) window.sihirTombolMemuat(tombolForm);
         });
 
         modalEl.addEventListener('hidden.bs.modal', function () {

@@ -48,7 +48,7 @@
     <div class="tab-pane fade show active" id="menunggu" role="tabpanel" aria-labelledby="menunggu-tab">
         @if($menunggu->isEmpty())
             <div class="kosong-state">
-                <span class="sparkle" aria-hidden="true"></span>
+                @include('partials.ilustrasi-kosong', ['varian' => 'rasi'])
                 <h2 class="h4">Antrean kosong</h2>
                 <p>Belum ada mahasiswa baru yang mengajukan diri ke topikmu.</p>
             </div>

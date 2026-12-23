@@ -87,7 +87,7 @@
 
         @if($mhs->projects->isEmpty())
             <div class="kosong-state">
-                <span class="sparkle" aria-hidden="true"></span>
+                @include('partials.ilustrasi-kosong', ['varian' => 'karya'])
                 <h2 class="h4">Portofolio kosong</h2>
                 <p>Mahasiswa ini belum mengunggah karya apa pun.</p>
             </div>
@@ -104,7 +104,7 @@
                         <div class="galeri">
                             @foreach($proj->photos as $foto)
                                 <a href="{{ asset('storage/' . $foto->path) }}" target="_blank" rel="noopener noreferrer" title="Buka foto ukuran penuh">
-                                    <img src="{{ asset('storage/' . $foto->path) }}" alt="Foto {{ $loop->iteration }} karya {{ $proj->nama_proyek }}" loading="lazy">
+                                    <img src="{{ asset('storage/' . $foto->path) }}" alt="Foto {{ $loop->iteration }} karya {{ $proj->nama_proyek }}" loading="lazy" decoding="async">
                                 </a>
                             @endforeach
                         </div>
