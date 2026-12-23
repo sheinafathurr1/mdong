@@ -10,25 +10,28 @@
  * Bootstrap 5.3 supaya komponen bawaan ikut bertema.
  */
 
+/* Onest (isi) dan Bricolage Grotesque (judul), lisensi SIL OFL 1.1 (lihat public/fonts/OFL-*.txt).
+   File judul adalah instance statis Bricolage pada opsz 96, wdth 90, wght 640: satu file
+   kecil yang selalu tampil ramping-tebal di semua ukuran, tanpa perlu atur bobot per elemen. */
 @font-face {
-    font-family: "Figtree";
-    src: url("../fonts/figtree-var.woff2") format("woff2");
-    font-weight: 300 900;
+    font-family: "Onest";
+    src: url("../fonts/onest-var.woff2") format("woff2");
+    font-weight: 100 900;
     font-style: normal;
     font-display: swap;
 }
 @font-face {
-    font-family: "Gloock";
-    src: url("../fonts/gloock-400.woff2") format("woff2");
-    font-weight: 400;
+    font-family: "Bricolage SIHIR";
+    src: url("../fonts/bricolage-sihir.woff2") format("woff2");
+    font-weight: 100 900;
     font-style: normal;
     font-display: swap;
 }
 
 :root {
     /* --- Font --- */
-    --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-display: "Gloock", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-sans: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Bricolage SIHIR", "Arial Narrow", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
 
     /* --- Tinta (sampul) --- */
     --ink: #15131a;
@@ -174,10 +177,13 @@ h1, h2, h3, .h1, .h2, .h3, .font-display {
     font-family: var(--font-display);
     font-weight: 400 !important;
     font-synthesis: none;
-    letter-spacing: -0.012em;
+    letter-spacing: 0;
     line-height: 1.15;
     text-wrap: balance;
 }
+/* Font judul ramping: rapatkan hanya di ukuran besar, biarkan normal di judul kecil. */
+h1, .h1 { letter-spacing: -0.018em; }
+h2, .h2 { letter-spacing: -0.01em; }
 h4, h5, h6, .h4, .h5, .h6 { font-weight: 700; letter-spacing: -0.005em; }
 p { text-wrap: pretty; }
 .fw-black { font-weight: 850 !important; }

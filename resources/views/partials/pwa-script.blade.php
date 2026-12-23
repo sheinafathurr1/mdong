@@ -21,7 +21,7 @@
         background: var(--surface, #fffcf6); color: var(--text, #1c1922); border-radius: 16px; border: 1px solid var(--border, #e3d9c6); padding: 1.5rem; width: 100%; max-width: 420px;
         box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
     }
-    .pwa-guide-card h5 { font-family: var(--font-display, Georgia, serif); font-weight: 400; margin: 0 0 0.35rem; font-size: 1.35rem; }
+    .pwa-guide-card h5 { font-family: var(--font-display, sans-serif); font-weight: 400; margin: 0 0 0.35rem; font-size: 1.35rem; }
     .pwa-guide-card p { color: var(--muted, #675f70); font-size: 0.9rem; margin: 0 0 1rem; }
     .pwa-guide-card ol { padding-left: 1.2rem; margin: 0 0 1.25rem; font-size: 0.92rem; }
     .pwa-guide-card li { margin-bottom: 0.5rem; }

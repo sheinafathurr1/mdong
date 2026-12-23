@@ -10,7 +10,7 @@
  *
  * Naikkan VERSION setiap kali isi PRECACHE atau logika di file ini berubah.
  */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const STATIC_CACHE = `sihir-static-${VERSION}`;
 const RUNTIME_CACHE = `sihir-runtime-${VERSION}`;
 const IMAGE_CACHE = `sihir-images-${VERSION}`;
@@ -25,8 +25,8 @@ const PRECACHE = [
     `${BASE}icons/icon-512.png`,
     `${BASE}icons/favicon-32.png`,
     `${BASE}brand/sihir-kriya-putih.webp`,
-    `${BASE}fonts/figtree-var.woff2`,
-    `${BASE}fonts/gloock-400.woff2`,
+    `${BASE}fonts/onest-var.woff2`,
+    `${BASE}fonts/bricolage-sihir.woff2`,
 ];
 
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
