@@ -135,5 +135,6 @@
     </script>
     @stack('scripts')
     @include('partials.pwa-script')
+    @include('partials.rasa-halus')
 </body>
 </html>

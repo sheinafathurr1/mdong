@@ -33,7 +33,7 @@
 
 @if($bimbingans->isEmpty())
     <div class="kosong-state">
-        <span class="sparkle" aria-hidden="true"></span>
+        @include('partials.ilustrasi-kosong', ['varian' => 'rasi'])
         <h2 class="h4">Belum ada mahasiswa bimbingan</h2>
         <p>Mahasiswa muncul di sini setelah kamu menerima pengajuannya di menu Review.</p>
         <a href="{{ route('dosen.review.index') }}" class="btn btn-aksi">Cek antrean review</a>
@@ -44,7 +44,7 @@
             @php $mhs = $app->mahasiswa; $wa = preg_replace('/[^0-9]/', '', $mhs->no_tlp ?? ''); @endphp
             <li>
                 @if($mhs->visual_path)
-                    <img src="{{ asset('storage/' . $mhs->visual_path) }}" alt="" class="foto">
+                    <img src="{{ asset('storage/' . $mhs->visual_path) }}" alt="" class="foto" loading="lazy" decoding="async">
                 @else
                     <span class="avatar-huruf" style="width: 52px; height: 52px; font-size: 1.3rem;" aria-hidden="true">{{ mb_strtoupper(mb_substr($mhs->nama, 0, 1)) }}</span>
                 @endif

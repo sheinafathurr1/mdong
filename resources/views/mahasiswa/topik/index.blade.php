@@ -79,7 +79,7 @@
 
 @if($topiks->isEmpty())
     <div class="kosong-state">
-        <span class="sparkle" aria-hidden="true"></span>
+        @include('partials.ilustrasi-kosong', ['varian' => (request('search') || request('ketersediaan') == 'tersedia') ? 'cari' : 'rasi'])
         @if(request('search') || request('ketersediaan') == 'tersedia')
             <h2 class="h4">Tidak ada topik yang cocok</h2>
             <p>

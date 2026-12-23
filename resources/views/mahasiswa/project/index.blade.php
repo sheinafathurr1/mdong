@@ -59,7 +59,7 @@
 
 @if($projects->isEmpty())
     <div class="kosong-state">
-        <span class="sparkle" aria-hidden="true"></span>
+        @include('partials.ilustrasi-kosong', ['varian' => 'karya'])
         <h2 class="h4">Belum ada karya</h2>
         <p>Dosen menilai pengajuanmu dari portofolio. Unggah karya perancangan atau analisis terbaikmu, lengkap dengan foto dan narasinya.</p>
         @if(!$isLocked)
@@ -74,7 +74,7 @@
                 <article class="karya">
                     <div class="karya-foto">
                         @if($sampul)
-                            <img src="{{ asset('storage/' . $sampul->path) }}" alt="Foto karya {{ $proj->nama_proyek }}" loading="lazy">
+                            <img src="{{ asset('storage/' . $sampul->path) }}" alt="Foto karya {{ $proj->nama_proyek }}" loading="lazy" decoding="async">
                             @if($proj->photos->count() > 1)
                                 <span class="chip chip-tinta jumlah"><i class="bi bi-images"></i> {{ $proj->photos->count() }} foto</span>
                             @endif

@@ -119,7 +119,7 @@
     @endif
 @empty
     <div class="kosong-state">
-        <span class="sparkle" aria-hidden="true"></span>
+        @include('partials.ilustrasi-kosong', ['varian' => 'tulis'])
         <h2 class="h4">Belum ada topik</h2>
         <p>Kamu belum pernah menulis topik interest. Jika periode sedang aktif, tulis topik pertamamu sekarang.</p>
         @if($canCreate)
