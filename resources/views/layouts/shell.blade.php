@@ -32,8 +32,8 @@
 
         <div class="sidebar-foot">
             <div class="logo-mitra">
-                <img src="{{ asset('brand/caatis.png') }}" alt="CAATIS" width="111" height="22">
                 <img src="{{ asset('brand/ktf-terang.png') }}" alt="Kriya Tekstil &amp; Fashion" width="89" height="22">
+                <img src="{{ asset('brand/caatis.png') }}" alt="CAATIS" width="111" height="22">
             </div>
             @yield('bantuan', 'Butuh bantuan? Hubungi Admin Prodi Kriya.')
         </div>
