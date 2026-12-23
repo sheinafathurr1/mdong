@@ -88,7 +88,7 @@
                     @csrf
                     <button type="submit" class="btn btn-aksi btn-lg w-100">Ajukan ke topik ini</button>
                 </form>
-                <p class="form-text mt-2 mb-0">Portofolio dikirim anonim. Satu pengajuan aktif dalam satu waktu.</p>
+                <p class="form-text mt-2 mb-0">Portofolio dan profilmu dibaca dosen pemilik topik. Satu pengajuan aktif dalam satu waktu.</p>
             @endif
         </aside>
     </div>
